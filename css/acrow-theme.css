@@ -496,31 +496,23 @@
       height: 100%;
       object-fit: cover;
       z-index: 0;
-      filter: contrast(1.10) saturate(1.18) brightness(1.02);
+      filter: contrast(1.05) saturate(1.10) brightness(1.02);
       transform: translate3d(0, 0, 0);
       -webkit-transform: translate3d(0, 0, 0);
       backface-visibility: hidden;
       will-change: transform;
-      image-rendering: -webkit-optimize-contrast;
-      image-rendering: crisp-edges;
+      image-rendering: auto;
     }
     .hero::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0, 26, 51, 0.42) 0%, rgba(0, 15, 30, 0.25) 45%, rgba(0, 15, 30, 0.65) 100%);
+      background: linear-gradient(180deg, rgba(0, 26, 51, 0.40) 0%, rgba(0, 15, 30, 0.20) 45%, rgba(0, 15, 30, 0.60) 100%);
       z-index: 1;
       pointer-events: none;
     }
     .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(0, 0, 0, 0.12) 1px, transparent 1px);
-      background-size: 3px 3px;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0.6;
+      display: none;
     }
     .hero .container {
       position: relative;
