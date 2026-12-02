@@ -1,0 +1,18 @@
+# ==========================================
+# Robots.txt — ACROW DZ
+# Website: https://acrow-dz.com
+# ==========================================
+
+User-agent: *
+Allow: /
+
+# Private / Dev directories
+Disallow: /scratch/
+Disallow: /_archive/
+Disallow: /acrow project/
+Disallow: /*.bak$
+Disallow: /*.py$
+Disallow: /*.bat$
+
+# Sitemap index
+Sitemap: https://acrow-dz.com/sitemap.xml

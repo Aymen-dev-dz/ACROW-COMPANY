@@ -21,11 +21,11 @@
   to = "/index.html"
   status = 200
 
-# 404 Fallback Page
+# Fallback to Home
 [[redirects]]
   from = "/*"
-  to = "/404.html"
-  status = 404
+  to = "/index.html"
+  status = 200
 
 # Global Security Headers
 [[headers]]
@@ -49,6 +49,16 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, must-revalidate"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, must-revalidate"
 
 [[headers]]
   for = "/static/*"

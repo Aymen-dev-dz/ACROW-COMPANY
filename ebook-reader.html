@@ -1,9 +1,20 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>ACROW DZ — Catalogue 3D Flipbook Interactif</title>
+  <meta name="description" content="Consultez les catalogues et manuels techniques ACROW DZ en liseuse 3D interactive : coffrages modulaires, étaiements et échafaudages.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://acrow-dz.com/ebook-reader.html">
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="fr_DZ">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ACROW DZ — Catalogues Techniques & E-Books 3D">
+  <meta property="og:description" content="Consultez les manuels d'ingénierie et guides de montage des systèmes de coffrage et d'échafaudage ACROW en Algérie.">
+  <meta property="og:url" content="https://acrow-dz.com/ebook-reader.html">
+  <meta property="og:image" content="https://acrow-dz.com/assets/images/og-preview.jpg">
   
   <link rel="icon" type="image/png" href="assets/images/logo.png">
 
@@ -37,7 +48,7 @@
       --theater-bg: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%);
       --theater-glow: radial-gradient(ellipse at center, rgba(0, 51, 102, 0.08) 0%, rgba(204, 0, 0, 0.04) 50%, transparent 75%);
       --text-main: #0f172a;
-      --text-muted: #64748b;
+      --text-muted: #475569;
       --page-shadow: drop-shadow(0 20px 40px rgba(0, 26, 51, 0.22)) drop-shadow(0 4px 12px rgba(0, 26, 51, 0.12));
     }
 
@@ -77,7 +88,7 @@
       justify-content: space-between;
       padding: 0 18px;
       z-index: 100;
-      box-shadow: 0 4px 20px rgba(0, 26, 51, 0.12);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
       position: relative;
     }
 
@@ -122,13 +133,13 @@
     .badge-3d {
       background: linear-gradient(135deg, var(--accent-red) 0%, #990000 100%);
       color: #fff;
-      font-size: 0.65rem;
+      font-size: 0.78rem;
       font-weight: 800;
       padding: 3px 10px;
       border-radius: 50px;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      box-shadow: 0 2px 8px rgba(204, 0, 0, 0.3);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
@@ -167,7 +178,7 @@
       border-color: var(--accent-red);
       color: #fff;
       transform: scale(1.08);
-      box-shadow: 0 2px 10px rgba(204, 0, 0, 0.35);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
     }
     .nav-arrow-btn:disabled {
       opacity: 0.35;
@@ -181,6 +192,12 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .page-total-wrap {
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .page-input-num {
       width: 44px;
@@ -195,9 +212,9 @@
       transition: border-color 0.2s;
     }
     .page-input-num:focus {
-      outline: none;
+      outline: 2px solid var(--accent-red);
+      outline-offset: -1px;
       border-color: var(--accent-red);
-      box-shadow: 0 0 8px rgba(204, 0, 0, 0.35);
     }
 
     /* RIGHT CONTROLS */
@@ -205,6 +222,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .tool-icon-btn {
@@ -227,13 +245,13 @@
       border-color: var(--primary-blue);
       color: #fff;
       transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(0, 51, 102, 0.18);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
     .tool-icon-btn.active {
       background: var(--accent-red);
       border-color: var(--accent-red);
       color: #fff;
-      box-shadow: 0 0 10px rgba(204, 0, 0, 0.35);
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
     }
 
     .btn-devis-cta {
@@ -244,7 +262,7 @@
       border-radius: 50px;
       font-weight: 700;
       font-size: 0.84rem;
-      box-shadow: 0 4px 14px rgba(204, 0, 0, 0.32);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -254,7 +272,7 @@
     .btn-devis-cta:hover {
       background: linear-gradient(135deg, #a80000 0%, var(--accent-red) 100%);
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(204, 0, 0, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
       color: #fff !important;
     }
 
@@ -278,7 +296,7 @@
       border-color: var(--accent-red);
       color: #fff;
       transform: translateY(-1px);
-      box-shadow: 0 4px 14px rgba(204, 0, 0, 0.4);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
     }
 
     /* ==========================================
@@ -372,9 +390,9 @@
     .page-footer-num {
       position: absolute;
       bottom: 8px;
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: #64748b;
+      color: #475569;
       letter-spacing: 0.5px;
       z-index: 12;
       pointer-events: none;
@@ -400,14 +418,14 @@
       cursor: pointer;
       z-index: 40;
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 6px 18px rgba(0, 26, 51, 0.15);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
     }
     .floating-arrow:hover {
       background: var(--accent-red);
       border-color: var(--accent-red);
       color: #fff;
       transform: translateY(-50%) scale(1.12);
-      box-shadow: 0 8px 24px rgba(204, 0, 0, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
     }
     .floating-arrow.prev { left: 20px; }
     .floating-arrow.next { right: 20px; }
@@ -424,7 +442,7 @@
       color: #e2e8f0;
       padding: 6px 18px;
       border-radius: 50px;
-      font-size: 0.76rem;
+      font-size: 0.80rem;
       font-weight: 600;
       z-index: 20;
       display: flex;
@@ -438,7 +456,7 @@
       background: rgba(255, 255, 255, 0.92);
       color: var(--primary-blue);
       border-color: #cbd5e1;
-      box-shadow: 0 4px 15px rgba(0, 26, 51, 0.12);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
     }
 
     /* THUMBNAILS DRAWER */
@@ -464,7 +482,7 @@
     body.light-theme .thumbnails-drawer {
       background: rgba(255, 255, 255, 0.98);
       border-right: 1.5px solid #cbd5e1;
-      box-shadow: 10px 0 30px rgba(0, 26, 51, 0.12);
+      box-shadow: 10px 0 30px rgba(0, 0, 0, 0.12);
     }
     .thumbnails-drawer.open {
       transform: translateX(0);
@@ -474,13 +492,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      color: var(--primary-blue);
+      color: #ffffff;
       font-weight: 800;
       font-size: 0.92rem;
       padding-bottom: 10px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.15);
     }
     body.light-theme .thumb-drawer-header {
+      color: var(--primary-blue);
       border-bottom-color: #e2e8f0;
     }
 
@@ -500,7 +519,7 @@
     }
     .thumb-card.active {
       border-color: var(--accent-red);
-      box-shadow: 0 0 12px rgba(204, 0, 0, 0.4);
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
     }
     .thumb-card canvas {
       width: 100%;
@@ -510,7 +529,7 @@
       background: #f1f5f9;
     }
     .thumb-label {
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: #475569;
       margin-top: 4px;
@@ -662,7 +681,7 @@
       justify-content: space-between;
       padding: 0 12px;
       z-index: 100;
-      box-shadow: 0 -4px 16px rgba(0, 26, 51, 0.08);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
       padding-bottom: max(6px, env(safe-area-inset-bottom));
     }
     body:not(.light-theme) .mobile-reader-bar {
@@ -738,7 +757,7 @@
     <!-- Left: Logo & Title -->
     <div class="toolbar-left">
       <a href="index.html#produits" id="logoLink" title="ACROW DZ — Retour aux Catalogues" style="display:flex; align-items:center; text-decoration:none;">
-        <img src="assets/images/logo.png" alt="ACROW DZ — Coffrage & Échafaudage" class="logo-navbar" />
+        <img src="assets/images/logo.svg" alt="ACROW DZ — Coffrage & Échafaudage" class="logo-navbar" />
       </a>
       <div class="book-meta">
         <span class="book-title-text" id="bookTitleDisplay">Chargement du catalogue...</span>
@@ -799,7 +818,7 @@
       </a>
 
       <!-- Fullscreen Toggle -->
-      <button class="tool-icon-btn" id="fullscreenToggleBtn" title="Plein écran (F)">
+      <button class="tool-icon-btn" id="fullscreenToggleBtn" title="Plein Écran (F)">
         <i class="bi bi-arrows-fullscreen"></i>
       </button>
 
@@ -842,8 +861,8 @@
     <!-- Thumbnails Drawer -->
     <aside class="thumbnails-drawer" id="thumbnailsDrawer">
       <div class="thumb-drawer-header">
-        <span style="color:var(--primary-blue)"><i class="bi bi-grid-fill me-1"></i> Miniatures</span>
-        <button class="btn-close-app" id="closeDrawerBtn" style="padding:2px 8px; font-size:0.75rem;">✕</button>
+        <span class="thumb-header-label"><i class="bi bi-grid-fill me-1"></i> Miniatures</span>
+        <button class="btn-close-app" id="closeDrawerBtn" style="padding:2px 8px; font-size:0.75rem;" aria-label="Fermer les miniatures"><i class="bi bi-x-lg"></i></button>
       </div>
       <div id="thumbnailsList" style="display:flex; flex-direction:column; gap:10px;"></div>
     </aside>
@@ -852,7 +871,7 @@
     <div class="book-theater-loader" id="theaterLoader">
       <div class="theater-spinner"></div>
       <div style="background:#ffffff; padding:6px 16px; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.3); display:inline-flex;">
-        <img src="assets/images/logo.png" alt="ACROW DZ — Coffrage & Échafaudage" class="logo-navbar" style="height:32px;">
+        <img src="assets/images/logo.svg" alt="ACROW DZ — Coffrage & Échafaudage" class="logo-navbar" style="height:32px;">
       </div>
       <div class="loader-title" id="loaderBookTitle">Catalogue Technique ACROW DZ</div>
       <div class="loader-sub" id="loaderStatusText">Chargement du fichier vectoriel haute fidélité...</div>
@@ -872,6 +891,9 @@
         </button>
         <button class="mob-icon-circle" id="mobZoomInBtn" title="Zoom +">
           <i class="bi bi-zoom-in"></i>
+        </button>
+        <button class="mob-icon-circle" id="mobThemeBtn" title="Theme sombre / clair">
+          <i class="bi bi-brightness-high" id="mobThemeIcon"></i>
         </button>
         <button class="mob-icon-circle" id="mobThumbsBtn" title="Vignettes">
           <i class="bi bi-grid-fill"></i>
@@ -928,6 +950,10 @@
       const icon = document.getElementById('themeIcon');
       if (icon) {
         icon.className = isLight ? 'bi bi-moon-stars-fill' : 'bi bi-brightness-high';
+      }
+      const mobIcon = document.getElementById('mobThemeIcon');
+      if (mobIcon) {
+        mobIcon.className = isLight ? 'bi bi-moon-stars-fill' : 'bi bi-brightness-high';
       }
     }
 
@@ -1320,6 +1346,7 @@
     const mobZoomInBtn = document.getElementById('mobZoomInBtn');
     const mobZoomOutBtn = document.getElementById('mobZoomOutBtn');
     const mobThumbsBtn = document.getElementById('mobThumbsBtn');
+    const mobThemeBtn = document.getElementById('mobThemeBtn');
 
     if (mobPrevBtn) mobPrevBtn.addEventListener('click', flipPrev);
     if (mobNextBtn) mobNextBtn.addEventListener('click', flipNext);
@@ -1344,6 +1371,17 @@
             initThumbnailsSequentially();
           }
         }
+      });
+    }
+    if (mobThemeBtn) {
+      mobThemeBtn.addEventListener('click', () => {
+        document.body.classList.toggle('light-theme');
+        const isLight = document.body.classList.contains('light-theme');
+        localStorage.setItem('acrow_reader_theme', isLight ? 'light' : 'dark');
+        updateThemeIcon(isLight);
+        // also update mob icon
+        const mobIcon = document.getElementById('mobThemeIcon');
+        if (mobIcon) mobIcon.className = isLight ? 'bi bi-moon-stars-fill' : 'bi bi-brightness-high';
       });
     }
 

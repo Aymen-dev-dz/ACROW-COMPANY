@@ -6,6 +6,24 @@
   <title>Demande de Devis — ACROW DZ | Coffrage & Échafaudage</title>
   <meta name="description" content="Demandez un devis personnalisé pour la vente, location ou étude technique de matériel de coffrage et échafaudage en Algérie. Réponse sous 24h.">
   <meta name="theme-color" content="#003366">
+  <meta name="robots" content="index, follow">
+  <meta name="keywords" content="devis coffrage algerie, devis echafaudage algerie, location coffrage algerie devis, acrow dz devis, prix coffrage algerie">
+  <link rel="canonical" href="https://acrow-dz.com/devis.html">
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:locale" content="fr_DZ">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Demande de Devis — ACROW DZ | Coffrage & Échafaudage en Algérie">
+  <meta property="og:description" content="Demandez un devis personnalisé pour la vente, location ou étude technique de matériel de coffrage et échafaudage en Algérie. Réponse technico-commerciale sous 24h.">
+  <meta property="og:url" content="https://acrow-dz.com/devis.html">
+  <meta property="og:site_name" content="ACROW DZ">
+  <meta property="og:image" content="https://acrow-dz.com/assets/images/og-preview.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Demande de Devis — ACROW DZ | Coffrage & Échafaudage en Algérie">
+  <meta name="twitter:description" content="Demandez votre chiffrage pour coffrage modulaire, étaiement et échafaudage en Algérie. 58 Wilayas.">
+  <meta name="twitter:image" content="https://acrow-dz.com/assets/images/og-preview.jpg">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/images/logo.png">
@@ -18,7 +36,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -41,18 +59,19 @@
       /* Neutres et Surfaces */
       --light-bg: #f8fafc;
       --text-dark: #0f172a;
-      --text-muted: #64748b;
+      --text-muted: #475569;
       --white: #ffffff;
       --border-color: #e2e8f0;
     }
 
     /* Utilitaires de Couleurs Harmonisées ACROW DZ */
     .text-primary { color: var(--primary-blue) !important; }
-    .bg-primary { background-color: var(--primary-blue) !important; }
+    .bg-primary { background-color: rgba(0, 51, 102, var(--bs-bg-opacity, 1)) !important; }
     .text-danger { color: var(--accent-red) !important; }
-    .bg-danger { background-color: var(--accent-red) !important; }
+    .bg-danger { background-color: rgba(204, 0, 0, var(--bs-bg-opacity, 1)) !important; }
+    .text-success { color: #166534 !important; }
 
-    * { box-sizing: border-box; transition: all 0.2s ease-in-out; }
+    * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -65,87 +84,120 @@
       flex-direction: column;
     }
     h1, h2, h3, h4, h5, .brand-font {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Montserrat', sans-serif;
       letter-spacing: -0.02em;
     }
 
-    /* NAVBAR */
+    /* NAVBAR (Harmonisée avec index.html) */
     .modern-navbar {
-      background: rgba(255, 255, 255, 0.96) !important;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: 0 4px 20px rgba(0, 51, 102, 0.06);
-      padding: 0.5rem 0;
-      border-bottom: 1px solid rgba(0, 51, 102, 0.08);
+      background: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      box-shadow: 0 2px 16px rgba(0, 26, 51, 0.04);
+      padding: 0.35rem 0;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
       z-index: 1030;
-      transition: all 0.25s ease;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .modern-navbar .container {
+      min-height: 54px;
     }
     .logo-navbar {
-      height: 52px;
-      max-height: 56px;
+      height: 35px;
+      max-height: 36px;
+      width: auto;
       object-fit: contain;
-      filter: drop-shadow(0 2px 6px rgba(0, 51, 102, 0.08));
+      image-rendering: -webkit-optimize-contrast;
       transition: transform 0.25s ease;
     }
     .navbar-brand:hover .logo-navbar {
       transform: scale(1.02);
     }
-    .nav-link {
-      font-family: 'Outfit', sans-serif;
-      font-weight: 600;
-      font-size: 0.93rem;
-      letter-spacing: -0.01em;
-      color: var(--primary-blue) !important;
-      position: relative;
-      padding: 0.45rem 0.82rem !important;
-      border-radius: 10px;
-      transition: all 0.22s ease;
+    @media (max-width: 991.98px) {
+      .logo-navbar {
+        height: 31px;
+        max-height: 32px;
+      }
     }
-    .nav-link::after {
-      content: "";
-      position: absolute;
-      bottom: 2px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 2.5px;
-      background: var(--accent-red);
-      transition: width 0.25s ease;
-      border-radius: 4px;
+    @media (max-width: 575.98px) {
+      .logo-navbar {
+        height: 27px;
+        max-height: 28px;
+      }
+    }
+    .navbar-nav {
+      gap: 4px;
+    }
+    .nav-link {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.86rem;
+      letter-spacing: 0.01em;
+      color: #1e293b !important;
+      position: relative;
+      padding: 0.44rem 0.90rem !important;
+      border-radius: 50px;
+      transition: color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
     }
     .nav-link:hover {
-      color: var(--accent-red) !important;
-      background: rgba(0, 51, 102, 0.04);
+      color: #cc0000 !important;
+      background: rgba(204, 0, 0, 0.06);
     }
-    .nav-link:hover::after {
-      width: 24px;
+    .nav-link.active {
+      color: #003366 !important;
+      background: rgba(0, 51, 102, 0.08);
+      font-weight: 700;
     }
     .nav-pill-badge {
       background: linear-gradient(135deg, var(--accent-red), #990000);
       color: #ffffff;
-      font-size: 0.64rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 50px;
       margin-left: 6px;
-      box-shadow: 0 2px 6px rgba(204, 0, 0, 0.3);
       display: inline-block;
       vertical-align: middle;
     }
 
-    /* PAGE HEADER BANNER */
+    /* PAGE HEADER BANNER (Éditorial Sombre ACROW DZ) */
     .page-hero {
-      background: linear-gradient(135deg, #001a33 0%, #003366 60%, #004d99 100%);
+      background: radial-gradient(ellipse at 20% 0%, #0d2240 0%, #061120 65%, #030914 100%);
       color: #fff;
-      padding: 120px 0 60px;
+      padding: 112px 0 68px;
       position: relative;
       overflow: hidden;
+    }
+    .devis-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ff6b6b;
+      margin-bottom: 12px;
+    }
+    .devis-eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: #cc0000;
+      display: inline-block;
+    }
+    .page-hero h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 900;
+      line-height: 1.18;
+      color: #ffffff;
     }
     .page-hero::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 80% 20%, rgba(204, 0, 0, 0.25), transparent 50%);
+      background: radial-gradient(circle at 85% 20%, rgba(204, 0, 0, 0.18), transparent 52%);
     }
     .page-hero .container { position: relative; z-index: 2; }
 
@@ -164,37 +216,17 @@
     /* FORM CONTAINER */
     .devis-card {
       background: #fff;
-      border-radius: 24px;
+      border-radius: 20px;
       padding: 40px;
-      box-shadow: 0 20px 50px rgba(0, 51, 102, 0.1);
-      border: 1px solid rgba(0, 51, 102, 0.08);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(0, 51, 102, 0.12);
       position: relative;
       margin-top: -40px;
       margin-bottom: 60px;
     }
-    .devis-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 6px;
-      background: linear-gradient(90deg, var(--accent-red), var(--primary-blue));
-      border-top-left-radius: 24px;
-      border-top-right-radius: 24px;
-    }
-
-    .section-subtitle-tag {
-      display: inline-block;
-      background: rgba(204, 0, 0, 0.1);
-      color: var(--accent-red);
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 4px 14px;
-      border-radius: 30px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 12px;
+    .devis-card h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      font-weight: 800;
     }
 
     .form-label {
@@ -203,28 +235,61 @@
       font-size: 0.92rem;
       margin-bottom: 6px;
     }
-    .form-control, .form-select {
-      border-radius: 12px;
+    .form-control {
+      display: block;
+      width: 100%;
+      border-radius: 10px;
       padding: 12px 16px;
-      border: 1.5px solid #d1d5db;
+      border: 1.5px solid #cbd5e1;
       font-size: 0.95rem;
-      transition: all 0.25s;
+      line-height: 1.5;
+      color: var(--text-dark);
+      background-color: #ffffff;
+      transition: border-color 0.25s, box-shadow 0.25s;
     }
-    .form-control:focus, .form-select:focus {
-      border-color: var(--accent-red);
-      box-shadow: 0 0 0 4px rgba(204, 0, 0, 0.12);
+    .acrow-select {
+      display: inline-block;
+      width: 100%;
+      height: 48.4px;
+      border-radius: 10px;
+      padding: 10px 40px 10px 14px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--text-dark);
+      background-color: #ffffff;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23003366' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 14px 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      appearance: none !important;
+      -webkit-appearance: none !important;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .acrow-select::picker-icon {
+      display: none !important;
+    }
+    .form-control:focus, .acrow-select:focus {
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
       outline: none;
     }
 
     .input-icon-group {
       position: relative;
     }
+    .input-icon-group .form-control {
+      padding-right: 42px;
+    }
     .input-icon-group i {
       position: absolute;
       right: 16px;
       top: 50%;
       transform: translateY(-50%);
-      color: #9ca3af;
+      color: #64748b;
       pointer-events: none;
     }
     .input-icon-group textarea + i {
@@ -236,13 +301,13 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 14px 18px;
-      background: #f8fafc;
-      border: 2px solid #e2e8f0;
-      border-radius: 14px;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
       cursor: pointer;
       font-weight: 600;
-      color: #334155;
+      color: #1e293b;
       transition: all 0.2s;
       width: 100%;
     }
@@ -250,17 +315,16 @@
       border-color: var(--accent-red);
       background: #fff5f5;
       color: var(--accent-red);
-      box-shadow: 0 4px 14px rgba(204, 0, 0, 0.12);
     }
     .option-card-input { display: none; }
 
     /* UPLOAD DROPZONE */
     .dropzone-box {
       border: 2px dashed #cbd5e1;
-      border-radius: 16px;
+      border-radius: 12px;
       padding: 28px;
       text-align: center;
-      background: #f8fafc;
+      background: transparent;
       cursor: pointer;
       transition: all 0.25s;
     }
@@ -279,24 +343,24 @@
       background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
       color: #fff;
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       border-radius: 50px;
       padding: 16px 36px;
       border: none;
-      box-shadow: 0 10px 25px rgba(204, 0, 0, 0.35);
-      transition: all 0.3s;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .btn-submit-devis:hover {
-      background: linear-gradient(135deg, #990000 0%, #770000 100%);
-      transform: translateY(-3px);
-      box-shadow: 0 14px 30px rgba(204, 0, 0, 0.45);
+      background: linear-gradient(135deg, #a80000 0%, #770000 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
       color: #fff;
     }
 
     .btn-whatsapp-direct {
-      background: #25d366;
+      background: #15803d;
       color: #fff;
-      font-weight: 600;
+      font-weight: 700;
       border-radius: 50px;
       padding: 14px 28px;
       border: none;
@@ -306,7 +370,7 @@
       gap: 10px;
     }
     .btn-whatsapp-direct:hover {
-      background: #1eb956;
+      background: #166534;
       color: #fff;
       transform: translateY(-2px);
     }
@@ -316,8 +380,16 @@
       background: #fff;
       border-radius: 18px;
       padding: 24px;
-      border: 1px solid rgba(0, 51, 102, 0.08);
-      box-shadow: 0 8px 24px rgba(0, 51, 102, 0.06);
+      border: 1px solid rgba(0, 51, 102, 0.1);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+      margin-bottom: 24px;
+    }
+    .info-card-dark {
+      background: linear-gradient(135deg, #001a33, #003366);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
       margin-bottom: 24px;
     }
     .info-icon-badge {
@@ -334,16 +406,9 @@
 
     /* FOOTER */
     .footer-modern {
-      background: linear-gradient(135deg, #001a33, #003366, #0055aa);
-      background-size: 300% 300%;
-      animation: gradientMove 8s ease infinite;
+      background: linear-gradient(135deg, #001224 0%, #001e3d 100%);
       color: #fff;
       margin-top: auto;
-    }
-    @keyframes gradientMove {
-      0% {background-position: 0% 50%;}
-      50% {background-position: 100% 50%;}
-      100% {background-position: 0% 50%;}
     }
     .footer-link {
       position: relative;
@@ -379,7 +444,7 @@
   <nav class="navbar navbar-expand-lg fixed-top modern-navbar">
     <div class="container">
       <a class="navbar-brand p-0" href="index.html#hero">
-        <img src="assets/images/logo.png" alt="ACROW DZ" class="logo-navbar">
+        <img src="assets/images/logo.svg" alt="ACROW DZ" class="logo-navbar">
       </a>
 
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -391,13 +456,13 @@
           <li class="nav-item"><a class="nav-link" href="index.html#hero">Accueil</a></li>
           <li class="nav-item"><a class="nav-link" href="index.html#about">À propos</a></li>
           <li class="nav-item"><a class="nav-link" href="index.html#services">Services</a></li>
-          <li class="nav-item"><a class="nav-link text-danger fw-bold" href="index.html#produits"><i class="bi bi-book-half me-1"></i>Produits</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#produits">Produits</a></li>
           <li class="nav-item"><a class="nav-link" href="index.html#projets">Projets</a></li>
           <li class="nav-item"><a class="nav-link" href="index.html#clients">Clients</a></li>
           <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
         </ul>
-        <a href="devis.html" class="btn btn-danger ms-lg-3 rounded-pill px-4 py-2 shadow-sm fw-bold">
-          <i class="bi bi-file-earmark-text-fill me-1"></i> <span>Demander un devis</span>
+        <a href="devis.html" class="btn ms-lg-3 rounded-pill px-4 py-2 fw-bold text-white" style="background:#cc0000; box-shadow:0 6px 18px rgba(204,0,0,0.25); font-size:0.84rem;">
+          <i class="bi bi-file-earmark-text-fill me-1"></i> <span>Devis gratuit</span>
         </a>
       </div>
     </div>
@@ -408,26 +473,26 @@
     <div class="container text-center text-lg-start">
       <div class="row align-items-center">
         <div class="col-lg-8">
-          <span class="badge bg-danger rounded-pill px-3 py-2 mb-3">Service Commercial & Études Techniques</span>
-          <h1 class="fw-bold display-5 mb-3">Demande de <span class="text-danger">Devis Gratuit</span></h1>
-          <p class="lead opacity-90 mb-0">
+          <div class="devis-eyebrow justify-content-center justify-content-lg-start">Service Commercial &amp; Études Techniques</div>
+          <h1 class="mb-3">Demande de <span style="color: #ff6b6b;">Devis Gratuit</span></h1>
+          <p class="lead opacity-90 mb-0" style="color:#cbd5e1; max-width:640px;">
             Études sur-mesure, offres chiffrées de vente et location pour coffrage et échafaudage sur toute l'Algérie.
           </p>
         </div>
         <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
           <div class="d-inline-flex flex-column gap-2 text-start bg-white text-dark p-3 rounded-4 shadow">
             <div class="d-flex align-items-center gap-2">
-              <i class="bi bi-telephone-inbound-fill text-danger fs-4"></i>
+              <i class="bi bi-envelope-fill text-danger fs-4"></i>
               <div>
-                <small class="text-muted d-block">Assistance rapide</small>
-                <strong>028 23 09 45</strong>
+                <small class="text-muted d-block">Email Commercial</small>
+                <strong>acrow-dz@acrow.co</strong>
               </div>
             </div>
             <div class="d-flex align-items-center gap-2 border-top pt-2">
               <i class="bi bi-whatsapp text-success fs-4"></i>
               <div>
                 <small class="text-muted d-block">WhatsApp Commercial</small>
-                <strong>+213 28 23 09 45</strong>
+                <strong>Chat en direct</strong>
               </div>
             </div>
           </div>
@@ -444,7 +509,6 @@
       <!-- FORM COLUMN -->
       <div class="col-lg-8">
         <div class="devis-card">
-          <span class="section-subtitle-tag"><i class="bi bi-file-earmark-check me-1"></i> Formulaire de chiffrage</span>
           <h2 class="fw-bold mb-3" style="color: var(--primary-blue);">Détails de votre projet</h2>
           <p class="text-muted mb-4">
             Veuillez renseigner les éléments techniques ci-dessous. Notre bureau d'études étudiera votre demande et vous répondra sous 24h ouvrées.
@@ -455,7 +519,7 @@
             <div class="d-flex align-items-center">
               <i class="bi bi-check-circle-fill fs-3 me-3 text-success"></i>
               <div>
-                <h5 class="alert-heading fw-bold mb-1">Votre demande a été enregistrée avec succès !</h5>
+                <h3 class="h5 alert-heading fw-bold mb-1">Votre demande a été enregistrée avec succès !</h3>
                 <p class="mb-0">Nos ingénieurs technico-commerciaux vous contacteront avec une proposition chiffrée détaillée.</p>
               </div>
             </div>
@@ -467,28 +531,28 @@
             <div class="mb-4">
               <label class="form-label d-block">Type de prestation souhaitée *</label>
               <div class="row g-2">
-                <div class="col-6 col-lg-4">
+                <div class="col-12 col-sm-6 col-lg-4">
                   <input type="radio" name="prestation" id="prest_mfg" value="Metal Formwork & Scaffolding Manufacturing" class="option-card-input" checked>
                   <label for="prest_mfg" class="option-card-label">
                     <i class="bi bi-hammer text-danger fs-5"></i>
                     <span>Fabrication Métallique</span>
                   </label>
                 </div>
-                <div class="col-6 col-lg-4">
+                <div class="col-12 col-sm-6 col-lg-4">
                   <input type="radio" name="prestation" id="prest_etude" value="Engineering & Project Analysis" class="option-card-input">
                   <label for="prest_etude" class="option-card-label">
-                    <i class="bi bi-pencil-ruler text-info fs-5"></i>
+                    <i class="bi bi-compass-fill text-primary fs-5"></i>
                     <span>Bureau d'Études</span>
                   </label>
                 </div>
-                <div class="col-6 col-lg-4">
+                <div class="col-12 col-sm-6 col-lg-4">
                   <input type="radio" name="prestation" id="prest_install" value="Innovative System Solutions & Installation" class="option-card-input">
                   <label for="prest_install" class="option-card-label">
                     <i class="bi bi-gear-wide-connected text-success fs-5"></i>
                     <span>Montage sur Site</span>
                   </label>
                 </div>
-                <div class="col-6 col-lg-6">
+                <div class="col-12 col-sm-6 col-lg-6">
                   <input type="radio" name="prestation" id="prest_sales_rental" value="Sales & Rental Services" class="option-card-input">
                   <label for="prest_sales_rental" class="option-card-label">
                     <i class="bi bi-cart-check text-primary fs-5"></i>
@@ -498,7 +562,7 @@
                 <div class="col-12 col-lg-6">
                   <input type="radio" name="prestation" id="prest_maint" value="Maintenance & Reconditioning" class="option-card-input">
                   <label for="prest_maint" class="option-card-label">
-                    <i class="bi bi-arrow-repeat text-warning fs-5"></i>
+                    <i class="bi bi-arrow-repeat fs-5" style="color: #b45309;"></i>
                     <span>Maintenance &amp; Reconditionnement</span>
                   </label>
                 </div>
@@ -506,9 +570,9 @@
             </div>
 
             <!-- Coordonnées Demandeur -->
-            <h5 class="fw-bold text-dark border-bottom pb-2 mb-3 mt-4">
+            <h3 class="h5 fw-bold text-dark border-bottom pb-2 mb-3 mt-4">
               <i class="bi bi-person-lines-fill text-danger me-2"></i>Coordonnées de l'entreprise
-            </h5>
+            </h3>
 
             <div class="row g-3 mb-3">
               <div class="col-md-6">
@@ -545,26 +609,24 @@
             </div>
 
             <!-- Spécifications Techniques -->
-            <h5 class="fw-bold text-dark border-bottom pb-2 mb-3 mt-4">
+            <h3 class="h5 fw-bold text-dark border-bottom pb-2 mb-3 mt-4">
               <i class="bi bi-tools text-danger me-2"></i>Spécifications du Matériel
-            </h5>
+            </h3>
 
             <div class="row g-3 mb-3">
               <div class="col-md-6">
-                <label class="form-label">Famille de matériel *</label>
-                <div class="input-icon-group">
-                  <select name="materiel" class="form-select" required>
-                    <option value="">Sélectionnez un système...</option>
-                    <option value="Échafaudage tubulaire & d'accès">Échafaudage tubulaire & d'accès</option>
-                    <option value="Coffrage métallique modulable (Murs/Voiles)">Coffrage métallique modulable (Murs/Voiles)</option>
-                    <option value="Coffrage de poteaux (Circulaires / Rectangulaires)">Coffrage de poteaux (Circulaires / Rectangulaires)</option>
-                    <option value="Coffrage de dalles & tables (Alu-Deck / Flex)">Coffrage de dalles & tables (Alu-Deck / Flex)</option>
-                    <option value="Étaiement lourd & Tours d'étaiement">Étaiement lourd & Tours d'étaiement</option>
-                    <option value="Systèmes grimpants & Voiles de grande hauteur">Systèmes grimpants & Voiles de grande hauteur</option>
-                    <option value="Accessoires, poutres H20 & étais télescopiques">Accessoires, poutres H20 & étais télescopiques</option>
-                    <option value="Autre système spécifique">Autre système spécifique</option>
-                  </select>
-                </div>
+                <label class="form-label" for="materielSelect">Famille de matériel *</label>
+                <select id="materielSelect" name="materiel" class="acrow-select" required>
+                  <option value="">Sélectionnez un système...</option>
+                  <option value="Échafaudage tubulaire & d'accès">Échafaudage tubulaire</option>
+                  <option value="Coffrage métallique modulable (Murs/Voiles)">Coffrage modulaire (Voiles)</option>
+                  <option value="Coffrage de poteaux (Circulaires / Rectangulaires)">Coffrage poteaux (Circ./Rect.)</option>
+                  <option value="Coffrage de dalles & tables (Alu-Deck / Flex)">Coffrage dalles (Alu-Deck)</option>
+                  <option value="Étaiement lourd & Tours d'étaiement">Étaiement lourd &amp; Tours</option>
+                  <option value="Systèmes grimpants & Voiles de grande hauteur">Systèmes grimpants</option>
+                  <option value="Accessoires, poutres H20 & étais télescopiques">Accessoires &amp; Poutres H20</option>
+                  <option value="Autre système spécifique">Autre système spécifique</option>
+                </select>
               </div>
 
               <div class="col-md-6">
@@ -604,14 +666,14 @@
 
             <!-- Fichier joint -->
             <div class="mb-4">
-              <label class="form-label">Joindre un plan ou cahier des charges (Optionnel)</label>
-              <div class="dropzone-box" id="fileDropzone" onclick="document.getElementById('fileInput').click()">
-                <i class="bi bi-cloud-arrow-up-fill dropzone-icon"></i>
-                <h6 class="fw-bold mb-1">Glissez-déposez vos fichiers ici, ou cliquez pour parcourir</h6>
+              <span class="form-label d-block">Joindre un plan ou cahier des charges (Optionnel)</span>
+              <label for="fileInput" class="dropzone-box d-block w-100" id="fileDropzone">
+                <i class="bi bi-cloud-arrow-up-fill dropzone-icon d-block"></i>
+                <span class="fw-bold d-block mb-1">Glissez-déposez vos fichiers ici, ou cliquez pour parcourir</span>
                 <small class="text-muted d-block">Formats supportés : PDF, DWG, DXF, JPG, PNG (Max: 25 Mo)</small>
-                <div id="fileSelectedName" class="badge bg-primary mt-2 d-none p-2"></div>
+                <span id="fileSelectedName" class="badge bg-primary mt-2 d-none p-2"></span>
                 <input type="file" id="fileInput" name="file" class="d-none" accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png">
-              </div>
+              </label>
             </div>
 
             <div class="d-grid gap-3 pt-3">
@@ -629,9 +691,9 @@
         
         <!-- Engagements Card -->
         <div class="info-card">
-          <h5 class="fw-bold text-primary mb-3">
+          <h3 class="h5 fw-bold text-primary mb-3">
             <i class="bi bi-shield-fill-check text-danger me-2"></i>Pourquoi ACROW DZ ?
-          </h5>
+          </h3>
           <ul class="list-unstyled mb-0 d-flex flex-column gap-3">
             <li class="d-flex align-items-start gap-3">
               <div class="info-icon-badge"><i class="bi bi-clock-history"></i></div>
@@ -659,9 +721,9 @@
 
         <!-- Coordonnées Card -->
         <div class="info-card">
-          <h5 class="fw-bold text-primary mb-3">
+          <h3 class="h5 fw-bold text-primary mb-3">
             <i class="bi bi-geo-alt-fill text-danger me-2"></i>Siège & Parc Matériel
-          </h5>
+          </h3>
           <p class="text-muted small mb-3">
             Venez découvrir nos équipements et échanger avec nos experts directement à notre siège.
           </p>
@@ -671,7 +733,7 @@
           </div>
           <div class="mb-3">
             <strong class="d-block text-dark">Téléphone standard :</strong>
-            <a href="tel:+21328230945" class="text-danger fw-bold text-decoration-none">028 23 09 45</a>
+            <span class="text-muted small">Standard accessible via WhatsApp</span>
           </div>
           <div class="mb-3">
             <strong class="d-block text-dark">Email commercial :</strong>
@@ -686,12 +748,12 @@
         </div>
 
         <!-- Catalogues Promotion -->
-        <div class="info-card bg-primary text-white" style="background: linear-gradient(135deg, #001a33, #003366) !important;">
-          <h5 class="fw-bold mb-2"><i class="bi bi-book-half text-danger me-2"></i>Catalogues Techniques</h5>
-          <p class="small opacity-85 mb-3">
+        <div class="info-card-dark">
+          <h3 class="h5 fw-bold mb-2 text-white"><i class="bi bi-book-half me-2" style="color: #ff4d5a;"></i>Catalogues Techniques</h3>
+          <p class="small mb-3" style="color: rgba(255, 255, 255, 0.85);">
             Consultez nos 20 manuels officiels en version numérique E-Book haute définition avec plans de montage.
           </p>
-          <a href="index.html#ebooks" class="btn btn-outline-light btn-sm rounded-pill px-3 py-2">
+          <a href="index.html#produits" class="btn btn-outline-light btn-sm rounded-pill px-3 py-2">
             <i class="bi bi-eye-fill me-1"></i> Ouvrir la bibliothèque E-Books
           </a>
         </div>
@@ -706,33 +768,35 @@
     <div class="container">
       <div class="row g-4">
         <div class="col-md-4">
-          <img src="assets/images/logo.png" alt="ACROW DZ" style="height:60px;" class="mb-3">
-          <p class="small opacity-75">
+          <div style="background:#fff; display:inline-flex; align-items:center; padding:6px 14px; border-radius:10px; margin-bottom:20px; box-shadow: 0 4px 16px rgba(0,0,0,0.3);">
+            <img src="assets/images/logo.svg" alt="ACROW DZ" style="height:30px; width:auto; object-fit:contain;">
+          </div>
+          <p class="small" style="color: rgba(255, 255, 255, 0.8);">
             ACROW DZ — Vente, location et études techniques de matériel de coffrage et échafaudage en Algérie. Solutions fiables et sécurisées pour le BTP et l'industrie.
           </p>
         </div>
 
         <div class="col-md-2">
-          <h6 class="text-uppercase fw-bold mb-3 text-danger">Navigation</h6>
+          <h3 class="h6 text-uppercase fw-bold mb-3" style="color: #f87171;">Navigation</h3>
           <ul class="list-unstyled d-flex flex-column gap-2 small">
             <li><a href="index.html#hero" class="footer-link">Accueil</a></li>
             <li><a href="index.html#services" class="footer-link">Services</a></li>
             <li><a href="index.html#produits" class="footer-link">Produits</a></li>
-            <li><a href="index.html#ebooks" class="footer-link">E-Books (20)</a></li>
+            <li><a href="index.html#produits" class="footer-link">E-Books (20)</a></li>
             <li><a href="index.html#projets" class="footer-link">Projets</a></li>
             <li><a href="index.html#contact" class="footer-link">Contact</a></li>
           </ul>
         </div>
 
         <div class="col-md-3">
-          <h6 class="text-uppercase fw-bold mb-3 text-danger">Coordonnées</h6>
-          <p class="small mb-2"><i class="bi bi-geo-alt-fill me-2 text-danger"></i>Cité des Travailleurs, lot n°9 groupe 2, 16033 Dar El Beida, Alger</p>
-          <p class="small mb-2"><i class="bi bi-envelope-fill me-2 text-danger"></i>acrow-dz@acrow.co</p>
-          <p class="small mb-2"><i class="bi bi-telephone-fill me-2 text-danger"></i>028 23 09 45</p>
+          <h3 class="h6 text-uppercase fw-bold mb-3" style="color: #f87171;">Coordonnées</h3>
+          <p class="small mb-2"><i class="bi bi-geo-alt-fill me-2" style="color: #f87171;"></i>Cité des Travailleurs, lot n°9 groupe 2, 16033 Dar El Beida, Alger</p>
+          <p class="small mb-2"><i class="bi bi-envelope-fill me-2" style="color: #f87171;"></i>acrow-dz@acrow.co</p>
+          <p class="small mb-2"><i class="bi bi-whatsapp me-2" style="color: #4ade80;"></i>Assistance WhatsApp</p>
         </div>
 
         <div class="col-md-3">
-          <h6 class="text-uppercase fw-bold mb-3 text-danger">Suivez-nous</h6>
+          <h3 class="h6 text-uppercase fw-bold mb-3" style="color: #f87171;">Suivez-nous</h3>
           <div class="d-flex gap-2">
             <a href="https://www.facebook.com/acrow.co" target="_blank" class="social-icon"><i class="bi bi-facebook"></i></a>
             <a href="https://www.linkedin.com/company/acrow-formwork/" target="_blank" class="social-icon"><i class="bi bi-linkedin"></i></a>

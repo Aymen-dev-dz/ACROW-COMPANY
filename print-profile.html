@@ -26,7 +26,7 @@
       --light-bg: #f8fafc;
       --border-color: #e2e8f0;
       --text-dark: #0f172a;
-      --text-muted: #64748b;
+      --text-muted: #475569;
     }
 
     * {
@@ -76,7 +76,7 @@
       align-items: center;
       gap: 8px;
       transition: all 0.2s;
-      box-shadow: 0 4px 12px rgba(204, 0, 0, 0.35);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
 
     .btn-print:hover {
@@ -154,7 +154,7 @@
       margin-top: 20px;
       display: flex;
       justify-content: space-between;
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
@@ -223,7 +223,7 @@
     }
 
     .cover-title span {
-      color: var(--accent-red);
+      color: #ff7a84;
     }
 
     .cover-subtitle {
@@ -260,7 +260,7 @@
     }
 
     .cover-spec-num.red {
-      color: #ff4d4d;
+      color: #ff7a84;
     }
 
     .cover-spec-num.gold {
@@ -268,7 +268,7 @@
     }
 
     .cover-spec-lbl {
-      font-size: 0.7rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       color: rgba(255,255,255,0.7);
@@ -345,14 +345,15 @@
     }
 
     .content-box.border-red {
-      border-left: 4px solid var(--accent-red);
+      border-color: rgba(204, 0, 0, 0.28);
+      background: #fffafa;
     }
 
     .content-box.border-blue {
-      border-left: 4px solid var(--primary-blue);
+      border-color: rgba(0, 51, 102, 0.25);
     }
 
-    .content-box h4 {
+    .content-box h3 {
       font-size: 0.95rem;
       font-weight: 800;
       color: var(--primary-dark);
@@ -382,7 +383,7 @@
       padding: 8px 12px;
       font-weight: 700;
       text-transform: uppercase;
-      font-size: 0.72rem;
+      font-size: 0.78rem;
     }
 
     .table-custom td {
@@ -397,7 +398,7 @@
 
     .badge-pill {
       display: inline-block;
-      font-size: 0.68rem;
+      font-size: 0.78rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 4px;
@@ -410,7 +411,7 @@
     }
 
     .badge-pill.green {
-      background: #10b981;
+      background: #15803d;
     }
 
     /* Print media optimization */
@@ -508,13 +509,13 @@
 
       <div class="cards-2col">
         <div class="content-box border-red">
-          <h4><i class="bi bi-compass text-danger"></i> Bureau d'Études &amp; Ingénierie</h4>
+          <h3><i class="bi bi-compass text-danger"></i> Bureau d'Études &amp; Ingénierie</h3>
           <p>
             Équipe d'ingénieurs dédiée réalisant les calculs de résistance, notes de calcul selon l'Eurocode, plans de calepinage 2D/3D et phasages d'exécution précis pour garantir la sécurité et réduire le temps de cycle de coulage.
           </p>
         </div>
         <div class="content-box border-blue">
-          <h4><i class="bi bi-shield-check text-primary"></i> Sécurité &amp; Certifications</h4>
+          <h3><i class="bi bi-shield-check text-primary"></i> Sécurité &amp; Certifications</h3>
           <p>
             Parc de matériel rigoureusement inspecté et certifié ISO 9001, conforme aux normes européennes EN 12810/12811 (échafaudages) et EN 1065 (étais acier télescopiques). Traçabilité complète des aciers et composants.
           </p>
@@ -523,24 +524,24 @@
 
       <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; margin-bottom:16px;">
         <div class="content-box" style="padding:10px;">
-          <h4 style="font-size:0.75rem;"><i class="bi bi-hammer text-danger"></i> Fabrication</h4>
-          <p style="font-size:0.7rem; line-height:1.35;"><strong>Manufacturing:</strong> Systèmes durables de coffrage et échafaudage adaptés sur-mesure.</p>
+          <h3 style="font-size:0.75rem;"><i class="bi bi-hammer text-danger"></i> Fabrication</h3>
+          <p style="font-size:0.78rem; line-height:1.35;"><strong>Manufacturing:</strong> Systèmes durables de coffrage et échafaudage adaptés sur-mesure.</p>
         </div>
         <div class="content-box" style="padding:10px;">
-          <h4 style="font-size:0.75rem;"><i class="bi bi-pencil-ruler text-primary"></i> Ingénierie</h4>
-          <p style="font-size:0.7rem; line-height:1.35;"><strong>Engineering:</strong> Études détaillées, notes de calcul de charge et optimisation 3D.</p>
+          <h3 style="font-size:0.75rem;"><i class="bi bi-compass text-primary"></i> Ingénierie</h3>
+          <p style="font-size:0.78rem; line-height:1.35;"><strong>Engineering:</strong> Études détaillées, notes de calcul de charge et optimisation 3D.</p>
         </div>
         <div class="content-box" style="padding:10px;">
-          <h4 style="font-size:0.75rem;"><i class="bi bi-gear-wide-connected text-success"></i> Installation</h4>
-          <p style="font-size:0.7rem; line-height:1.35;"><strong>On-Site:</strong> Systèmes rentables avec supervision et assistance professionnelle.</p>
+          <h3 style="font-size:0.75rem;"><i class="bi bi-gear-wide-connected text-success"></i> Installation</h3>
+          <p style="font-size:0.78rem; line-height:1.35;"><strong>On-Site:</strong> Systèmes rentables avec supervision et assistance professionnelle.</p>
         </div>
         <div class="content-box" style="padding:10px;">
-          <h4 style="font-size:0.75rem;"><i class="bi bi-cart-check text-warning"></i> Vente &amp; Loc.</h4>
-          <p style="font-size:0.7rem; line-height:1.35;"><strong>Sales &amp; Rental:</strong> Matériel certifié disponible à l'achat ou en location flexible.</p>
+          <h3 style="font-size:0.75rem;"><i class="bi bi-cart-check text-warning"></i> Vente &amp; Loc.</h3>
+          <p style="font-size:0.78rem; line-height:1.35;"><strong>Sales &amp; Rental:</strong> Matériel certifié disponible à l'achat ou en location flexible.</p>
         </div>
         <div class="content-box" style="padding:10px;">
-          <h4 style="font-size:0.75rem;"><i class="bi bi-arrow-repeat text-info"></i> Maintenance</h4>
-          <p style="font-size:0.7rem; line-height:1.35;"><strong>Reconditioning:</strong> Remise en état, réparation et extension de durée de vie.</p>
+          <h3 style="font-size:0.75rem;"><i class="bi bi-arrow-repeat text-info"></i> Maintenance</h3>
+          <p style="font-size:0.78rem; line-height:1.35;"><strong>Reconditioning:</strong> Remise en état, réparation et extension de durée de vie.</p>
         </div>
       </div>
 
@@ -647,13 +648,13 @@
 
       <div class="cards-2col" style="margin-top:20px;">
         <div class="content-box">
-          <h4><i class="bi bi-box-seam text-danger"></i> Consommables &amp; Accessoires Certifiés</h4>
+          <h3><i class="bi bi-box-seam text-danger"></i> Consommables &amp; Accessoires Certifiés</h3>
           <p>
             Nous fournissons l'ensemble des accessoires normés indispensables : tiges de coffrage DW15 à haute résistance, écrous à ailettes, huile de décoffrage biodégradable, consoles de pignon, garde-corps provisoires et poutrelles bois H-20 certifiées EN 13377.
           </p>
         </div>
         <div class="content-box">
-          <h4><i class="bi bi-book-half text-primary"></i> 20 Catalogues Techniques E-Books</h4>
+          <h3><i class="bi bi-book-half text-primary"></i> 20 Catalogues Techniques E-Books</h3>
           <p>
             L'ensemble de nos manuels techniques est accessible en consultation interactive 3D haute définition sur notre portail web, avec tables de charge admissibles, abaques de flèche et plans de montage détaillés.
           </p>
@@ -686,7 +687,7 @@
 
       <div class="cards-2col">
         <div class="content-box border-red">
-          <h4><i class="bi bi-train-front text-danger"></i> Métro d'Alger — Lignes d'Extension</h4>
+          <h3><i class="bi bi-train-front text-danger"></i> Métro d'Alger — Lignes d'Extension</h3>
           <p>
             <strong>Client :</strong> COSIDER TP<br>
             <strong>Solution :</strong> Systèmes de coffrage pour stations souterraines, galeries d'accès et puits de ventilation avec coffrage unilatéral haute rigidité.
@@ -694,7 +695,7 @@
         </div>
 
         <div class="content-box border-blue">
-          <h4><i class="bi bi-buildings text-primary"></i> Marina Bay Alger — Front de Mer</h4>
+          <h3><i class="bi bi-buildings text-primary"></i> Marina Bay Alger — Front de Mer</h3>
           <p>
             <strong>Type :</strong> Complexe immobilier de luxe &amp; tours résidentielles<br>
             <strong>Solution :</strong> Système de coffrage de planchers Tableform et tours d'accès sécurisées à rotation continue.
@@ -702,7 +703,7 @@
         </div>
 
         <div class="content-box border-blue">
-          <h4><i class="bi bi-bridge text-primary"></i> Viaducs &amp; Ouvrages d'Art — Skikda</h4>
+          <h3><i class="bi bi-bridge text-primary"></i> Viaducs &amp; Ouvrages d'Art — Skikda</h3>
           <p>
             <strong>Type :</strong> Infrastructures autoroutières &amp; franchissements<br>
             <strong>Solution :</strong> Tours d'étaiement ultra-lourdes Combishore pour tabliers de ponts et coffrage de piles circulaires de grande hauteur.
@@ -710,7 +711,7 @@
         </div>
 
         <div class="content-box border-red">
-          <h4><i class="bi bi-droplet-half text-danger"></i> Station de Traitement El Othmania</h4>
+          <h3><i class="bi bi-droplet-half text-danger"></i> Station de Traitement El Othmania</h3>
           <p>
             <strong>Type :</strong> Ouvrage hydraulique &amp; bassins sous pression<br>
             <strong>Solution :</strong> Chevalets de coffrage unilatéral pour parois étanches de grande épaisseur sans perforation d'ancrage.
@@ -753,39 +754,39 @@
         <img src="assets/images/logo.png" alt="ACROW DZ">
       </div>
       <div class="cover-tagline">VOTRE PARTENAIRE TECHNIQUE DE RÉFÉRENCE</div>
-      <h2 style="font-size:2.4rem; font-weight:900; margin-bottom:16px;">Bâtissons Ensemble<br><span style="color:var(--accent-red);">Vos Grands Projets</span></h2>
+      <h2 style="font-size:2.4rem; font-weight:900; margin-bottom:16px;">Bâtissons Ensemble <br><span style="color:#ff7a84;">Vos Grands Projets</span></h2>
       <p style="font-size:0.96rem; color:rgba(255,255,255,0.85); line-height:1.7; max-width:85%;">
         Confiez vos études de coffrage et vos besoins en matériel à nos ingénieurs experts. Nous intervenons partout en Algérie avec rapidité, rigueur et garantie de résultat.
       </p>
     </div>
 
     <div style="background:rgba(255,255,255,0.08); padding:24px; border-radius:12px; border:1px solid rgba(255,255,255,0.18);">
-      <h4 style="color:#ff4d4d; font-size:1.15rem; font-weight:800; text-transform:uppercase; margin-bottom:16px;">
+      <h3 style="color:#ff8a93; font-size:1.15rem; font-weight:800; text-transform:uppercase; margin-bottom:16px;">
         <i class="bi bi-geo-alt-fill me-2"></i> Siège Social &amp; Dépôt Matériel ACROW DZ :
-      </h4>
+      </h3>
 
       <p style="font-size:0.9rem; color:#fff; margin-bottom:12px; line-height:1.6;">
-        <i class="fa-solid fa-location-dot" style="color:var(--accent-red); width:24px;"></i>
+        <i class="fa-solid fa-location-dot" style="color:#ff8a93; width:24px;"></i>
         <strong>Adresse :</strong> Cité des Travailleurs, lot n°9 groupe 2, 16033 Dar El Beida, Alger — Algérie
       </p>
 
       <p style="font-size:0.9rem; color:#fff; margin-bottom:12px;">
-        <i class="fa-solid fa-phone" style="color:var(--accent-red); width:24px;"></i>
+        <i class="fa-solid fa-phone" style="color:#ff8a93; width:24px;"></i>
         <strong>Téléphone Standard :</strong> 028 23 09 45
       </p>
 
       <p style="font-size:0.9rem; color:#fff; margin-bottom:12px;">
-        <i class="fa-solid fa-clock" style="color:var(--accent-red); width:24px;"></i>
+        <i class="fa-solid fa-clock" style="color:#ff8a93; width:24px;"></i>
         <strong>Horaires d'ouverture :</strong> Dimanche au Jeudi : 08h00 - 17h00
       </p>
 
       <p style="font-size:0.9rem; color:#fff; margin-bottom:12px;">
-        <i class="fa-solid fa-envelope" style="color:var(--accent-red); width:24px;"></i>
+        <i class="fa-solid fa-envelope" style="color:#ff8a93; width:24px;"></i>
         <strong>Email Commercial :</strong> acrow-dz@acrow.co
       </p>
 
       <p style="font-size:0.9rem; color:#fff;">
-        <i class="fa-solid fa-globe" style="color:var(--accent-red); width:24px;"></i>
+        <i class="fa-solid fa-globe" style="color:#ff8a93; width:24px;"></i>
         <strong>Site Web Officiel :</strong> https://acrow.co &bull; http://localhost:8080
       </p>
     </div>

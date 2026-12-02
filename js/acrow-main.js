@@ -1,0 +1,6043 @@
+﻿/**
+
+
+
+ * ACROW DZ — MOTEUR INTERACTIF PRINCIPAL (JS)
+
+
+
+ * Modules : Hero Video, Navigation Active, Kiosque 3D Coverflow, Projets Zen, Contact & FAQ
+
+
+
+ */
+
+
+
+
+
+
+
+// ==========================================================================
+
+
+
+// 1. CORE ENGINE & KIOSQUE 3D COVERFLOW
+
+
+
+// ==========================================================================
+
+
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+
+
+      // Ensure hero video plays immediately without showing any photo
+
+
+
+      const heroVideo = document.querySelector('.hero video.video-bg');
+
+
+
+      if (heroVideo) {
+
+
+
+        heroVideo.muted = true;
+
+
+
+        const playPromise = heroVideo.play();
+
+
+
+        if (playPromise !== undefined) {
+
+
+
+          playPromise.catch(() => {
+
+
+
+            document.addEventListener('touchstart', () => { heroVideo.play(); }, { once: true });
+
+
+
+            document.addEventListener('click', () => { heroVideo.play(); }, { once: true });
+
+
+
+          });
+
+
+
+        }
+
+
+
+      }
+
+
+
+
+
+
+
+      // 0. Dynamic Navbar Height Sync (eliminates any gap between navbar and hero)
+
+
+
+      function syncHeaderHeight() {
+
+
+
+        const header = document.getElementById("siteHeader");
+
+
+
+        if (header) {
+
+
+
+          const actualHeight = header.offsetHeight;
+
+
+
+          if (actualHeight > 0 && actualHeight < 150) {
+
+
+
+            document.documentElement.style.setProperty("--header-height-desktop", actualHeight + "px");
+
+
+
+            document.documentElement.style.setProperty("--header-height-mobile", actualHeight + "px");
+
+
+
+          }
+
+
+
+        }
+
+
+
+      }
+
+
+
+      syncHeaderHeight();
+
+
+
+      window.addEventListener("resize", syncHeaderHeight, { passive: true });
+
+
+
+
+
+
+
+      // Site Header scroll shrink & active nav tracking (Robust BoundingRect Scrollspy)
+
+
+
+      const siteHeader = document.getElementById("siteHeader");
+
+
+
+      const navLinks = document.querySelectorAll(".modern-navbar .nav-link");
+
+
+
+      const trackedSections = Array.from(document.querySelectorAll("header.hero, section[id]"))
+        .filter(sec => document.querySelector(`.modern-navbar .nav-link[href="#${sec.id}"]`));
+
+      function updateActiveNav() {
+        const headerOffset = 160;
+        let currentId = "hero";
+
+        if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 70)) {
+          currentId = "contact";
+        } else {
+          for (const section of trackedSections) {
+            const rect = section.getBoundingClientRect();
+            if (rect.top <= headerOffset) {
+              currentId = section.getAttribute("id");
+            }
+          }
+        }
+
+
+
+
+
+
+
+        if (!currentId && window.scrollY < 200) {
+
+
+
+          currentId = "hero";
+
+
+
+        }
+
+
+
+
+
+
+
+        navLinks.forEach(link => {
+
+
+
+          const href = link.getAttribute("href");
+
+
+
+          if (href === `#${currentId}`) {
+
+
+
+            link.classList.add("active");
+
+
+
+          } else {
+
+
+
+            link.classList.remove("active");
+
+
+
+          }
+
+
+
+        });
+
+
+
+      }
+
+
+
+
+
+
+
+      window.addEventListener("scroll", () => {
+
+
+
+        if (siteHeader) {
+
+
+
+          if (window.scrollY > 30) {
+
+
+
+            siteHeader.classList.add("scrolled");
+
+
+
+          } else {
+
+
+
+            siteHeader.classList.remove("scrolled");
+
+
+
+          }
+
+
+
+        }
+
+
+
+        updateActiveNav();
+
+
+
+      }, { passive: true });
+
+
+
+
+
+
+
+      updateActiveNav();
+
+
+
+
+
+
+
+      // Auto-close mobile navigation menu on link click AND tap outside
+
+
+
+      const mainNavbarCollapse = document.getElementById("mainNavbar");
+
+
+
+      if (mainNavbarCollapse && window.bootstrap) {
+
+
+
+        const bsCollapse = bootstrap.Collapse.getOrCreateInstance(mainNavbarCollapse, { toggle: false });
+
+
+
+        mainNavbarCollapse.querySelectorAll(".nav-link, .btn-devis-nav").forEach(item => {
+
+
+
+          item.addEventListener("click", () => {
+
+
+
+            if (window.innerWidth < 992 && mainNavbarCollapse.classList.contains("show")) {
+
+
+
+              bsCollapse.hide();
+
+
+
+            }
+
+
+
+          });
+
+
+
+        });
+
+
+
+
+
+
+
+        document.addEventListener("click", (e) => {
+
+
+
+          if (window.innerWidth < 992 && mainNavbarCollapse.classList.contains("show")) {
+
+
+
+            if (!mainNavbarCollapse.contains(e.target) && !e.target.closest(".navbar-toggler")) {
+
+
+
+              bsCollapse.hide();
+
+
+
+            }
+
+
+
+          }
+
+
+
+        });
+
+
+
+      }
+
+
+
+      // 1. Initialize AOS animation
+
+
+
+      if (window.AOS) {
+
+
+
+        AOS.init({ duration: 350, offset: 0, once: true, disable: true });
+
+
+
+      }
+
+
+
+
+
+
+
+            // 2. Swiper continuous infinite glide for clients
+
+
+
+      if (window.Swiper) {
+
+
+
+        new Swiper(".mySwiper", {
+
+
+
+          slidesPerView: 5,
+
+
+
+          spaceBetween: 24,
+
+
+
+          loop: true,
+
+
+
+          loopedSlides: 20,
+
+
+
+          speed: 3500,
+
+
+
+          autoplay: {
+
+
+
+            delay: 0,
+
+
+
+            disableOnInteraction: false,
+
+
+
+          },
+
+
+
+          freeMode: true,
+
+
+
+          freeModeMomentum: false,
+
+
+
+          allowTouchMove: false,
+
+
+
+          breakpoints: {
+
+
+
+            320: { slidesPerView: 2, spaceBetween: 15 },
+
+
+
+            768: { slidesPerView: 3, spaceBetween: 20 },
+
+
+
+            1024: { slidesPerView: 5, spaceBetween: 24 }
+
+
+
+          }
+
+
+
+        });
+
+
+
+      }
+
+
+
+
+
+
+
+      // 2b. Initialisation & Gestion du Kiosque 3D Coverflow (Slide Automatique + Sans Hover Rouge)
+
+
+
+      initKiosque3DCoverflow();
+
+
+
+
+
+
+
+      function initKiosque3DCoverflow() {
+
+
+
+        const ACROW_CATALOGS = [
+
+
+
+          {
+
+
+
+            id: 1,
+
+
+
+            title: "ACROW General Product Range",
+
+
+
+            sub: "Catalogue d'ensemble des solutions de coffrage et d'échafaudage ACROW",
+
+
+
+            category: "general",
+
+
+
+            categoryName: "Catalogue Général",
+
+
+
+            pdf: "pdf/acrow-product-range.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-product-range-cover.jpg",
+
+
+
+            norm: "ISO 9001 · EN 12812",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-layers-fill", label: "Gamme", val: "Coffrage & Échafaudage" },
+
+
+
+              { icon: "bi-shield-check", label: "Norme", val: "Certifié ISO & EN" },
+
+
+
+              { icon: "bi-buildings", label: "Production", val: "Usine 10 000 m²" },
+
+
+
+              { icon: "bi-truck", label: "Livraison", val: "58 Wilayas en direct" }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            id: 2,
+
+
+
+            title: "ACROW AluDeck Slab System",
+
+
+
+            sub: "Système de coffrage manuportable en aluminium pour dalles et poutres",
+
+
+
+            category: "slabs",
+
+
+
+            categoryName: "Dalles & Poutres",
+
+
+
+            pdf: "pdf/acrow-aludeck-slab-system.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-aludeck-slab-system-cover.jpg",
+
+
+
+            norm: "EN 12812 · Sécurité Sol",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-hammer", label: "Matériau", val: "Aluminium haute rigidité" },
+
+
+
+              { icon: "bi-arrows-expand", label: "Capacité", val: "Dalles jusqu'à 100 cm" },
+
+
+
+              { icon: "bi-lightning-charge-fill", label: "Décoffrage", val: "Tête précoce rapide" },
+
+
+
+              { icon: "bi-shield-check", label: "Sécurité", val: "100% monté depuis le sol" }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            id: 3,
+
+
+
+            title: "ACROW Flex Slab System",
+
+
+
+            sub: "Coffrage modulable à poutrelles bois H-20 pour dalles et géométries libres",
+
+
+
+            category: "slabs",
+
+
+
+            categoryName: "Dalles & Poutres",
+
+
+
+            pdf: "pdf/acrow-flex-slab-system.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-flex-slab-system-cover.webp",
+
+
+
+            norm: "EN 13377 · Bois H20",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-bounding-box-circles", label: "Poutrelles", val: "H20 bois certifiées" },
+
+
+
+              { icon: "bi-bezier2", label: "Flexibilité", val: "Formes libres & retombées" },
+
+
+
+              { icon: "bi-gem", label: "Finition", val: "Béton apparent architectural" },
+
+
+
+              { icon: "bi-arrow-up-down", label: "Étaiement", val: "Étais légers & tours lourdes" }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            id: 4,
+
+
+
+            title: "ACROW Eco-Form Panel",
+
+
+
+            sub: "Coffrage manuportable cadre acier avec contreplaqué bouleau haute longévité",
+
+
+
+            category: "walls",
+
+
+
+            categoryName: "Voiles & Murs",
+
+
+
+            pdf: "pdf/acrow-eco-form.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-eco-form-cover.jpg",
+
+
+
+            norm: "Pression 50 kN/m²",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-person-arms-up", label: "Manutention", val: "Manuportable sans grue" },
+
+
+
+              { icon: "bi-speedometer2", label: "Pression max", val: "50 kN/m² béton frais" },
+
+
+
+              { icon: "bi-shield-fill", label: "Cadre", val: "Acier galvanisé rigide" },
+
+
+
+              { icon: "bi-layers", label: "Contreplaqué", val: "Bouleau filmé 15 mm" }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            id: 5,
+
+
+
+            title: "ACROW Big Steel Panel",
+
+
+
+            sub: "Panneaux de coffrage grande surface tout acier pour infrastructures lourdes",
+
+
+
+            category: "walls",
+
+
+
+            categoryName: "Voiles Lourds",
+
+
+
+            pdf: "pdf/acrow-big-steel-panel.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-big-steel-panel-cover.jpg",
+
+
+
+            norm: "Pression 80 kN/m²",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-fullscreen", label: "Grand format", val: "Panneaux jusqu'à 6x2.4 m" },
+
+
+
+              { icon: "bi-speedometer", label: "Pression", val: "80 kN/m² très haute résistance" },
+
+
+
+              { icon: "bi-building-gear", label: "Usage", val: "Grands ouvrages & barrages" },
+
+
+
+              { icon: "bi-award", label: "Durabilité", val: "Acier structuré 300+ réemplois" }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            id: 6,
+
+
+
+            title: "ACROW Tech-Form System",
+
+
+
+            sub: "Système de coffrage universel léger manuportable pour voiles, colonnes et semelles",
+
+
+
+            category: "walls",
+
+
+
+            categoryName: "Voiles & Murs",
+
+
+
+            pdf: "pdf/acrow-tech-form.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-tech-form-cover.webp",
+
+
+
+            norm: "Conforme EN 12812",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-wrench", label: "Polyvalence", val: "Voiles, colonnes & semelles" },
+
+
+
+              { icon: "bi-feather", label: "Poids", val: "Facilement manuportable" },
+
+
+
+              { icon: "bi-sliders", label: "Modulation", val: "Multiples largeurs standards" },
+
+
+
+              { icon: "bi-check-all", label: "Accessoires", val: "Verrous & tiges rapides" }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            id: 7,
+
+
+
+            title: "ACROW H-20 & Soldier Wall",
+
+
+
+            sub: "Coffrage de voiles à poutrelles H20 et filières acier pour hauteurs exceptionnelles",
+
+
+
+            category: "walls",
+
+
+
+            categoryName: "Voiles & Murs",
+
+
+
+            pdf: "pdf/acrow-h20-wall-soldier.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-h20-wall-soldier-cover.webp",
+
+
+
+            norm: "Pression jusqu'à 90 kN/m²",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-arrow-up-right", label: "Hauteur", val: "Jusqu'à 12 mètres d'un seul jet" },
+
+
+
+              { icon: "bi-speedometer2", label: "Pression", val: "Calibrable 50 à 90 kN/m²" },
+
+
+
+              { icon: "bi-tree", label: "Poutrelles", val: "H20 bois d'ingénierie" },
+
+
+
+              { icon: "bi-shield-check", label: "Filières", val: "Soldier acier haute inertie" }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            id: 8,
+
+
+
+            title: "ACROW One-Side Shutter",
+
+
+
+            sub: "Cadres de butonnage unilatéral pour voiles contre terre et parois berlinoises",
+
+
+
+            category: "walls",
+
+
+
+            categoryName: "Coffrage Unilatéral",
+
+
+
+            pdf: "pdf/acrow-one-side-shutter.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-one-side-shutter-cover.webp",
+
+
+
+            norm: "Reprise d'effort sans tirant",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-sign-stop", label: "Type", val: "Coffrage unilatéral sans tirant" },
+
+
+
+              { icon: "bi-arrow-up", label: "Hauteur", val: "Jusqu'à 8.5 m sans grue spéciale" },
+
+
+
+              { icon: "bi-triangle", label: "Cadres", val: "Triangulation lourde rigide" },
+
+
+
+              { icon: "bi-cone-striped", label: "Chantier", val: "Sous-sols & parois moulées" }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            id: 9,
+
+
+
+            title: "ACROW V.M.C Column System",
+
+
+
+            sub: "Coffrage de poteaux modulables à section variable par système de moulin à vent",
+
+
+
+            category: "columns",
+
+
+
+            categoryName: "Poteaux & Colonnes",
+
+
+
+            pdf: "pdf/acrow-vmc-column-system.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-vmc-column-system-cover.webp",
+
+
+
+            norm: "Pression 80 kN/m²",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-aspect-ratio", label: "Sections", val: "De 20x20 cm à 105x105 cm" },
+
+
+
+              { icon: "bi-lightning", label: "Réglage", val: "Par pas de 5 cm sans outillage" },
+
+
+
+              { icon: "bi-shield-shaded", label: "Chanfrein", val: "Profilés goutte d'eau intégrés" },
+
+
+
+              { icon: "bi-safe", label: "Sécurité", val: "Plateforme de bétonnage intégrée" }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            id: 10,
+
+
+
+            title: "ACROW Circular Column",
+
+
+
+            sub: "Coffrage métallique cylindrique en deux demi-coquilles pour fûts parfaits",
+
+
+
+            category: "columns",
+
+
+
+            categoryName: "Poteaux Circulaires",
+
+
+
+            pdf: "pdf/acrow-circular-column.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-circular-column-cover.jpg",
+
+
+
+            norm: "Pression béton 100 kN/m²",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-circle", label: "Diamètres", val: "Ø 250 mm jusqu'à Ø 1500 mm" },
+
+
+
+              { icon: "bi-stars", label: "Aspect", val: "Béton brut glacé sans défaut" },
+
+
+
+              { icon: "bi-lock", label: "Fermeture", val: "Boulons rapides ou grenouillères" },
+
+
+
+              { icon: "bi-arrow-repeat", label: "Rotation", val: "Décoffrage en 5 minutes" }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            id: 11,
+
+
+
+            title: "ACROW Cup-Lock Scaffolding",
+
+
+
+            sub: "Système universel d'échafaudage et d'étaiement à verrouillage par coupelle",
+
+
+
+            category: "scaffolding",
+
+
+
+            categoryName: "Échafaudage & Étaiement",
+
+
+
+            pdf: "pdf/acrow-cup-lock-system.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-cup-lock-system-cover.webp",
+
+
+
+            norm: "EN 12810 · EN 12811",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-diagram-3", label: "Nœud", val: "Jusqu'à 4 pièces par coupelle" },
+
+
+
+              { icon: "bi-clock", label: "Rapidité", val: "Montage 3x plus rapide que tube" },
+
+
+
+              { icon: "bi-hammer", label: "Outil", val: "Simple coup de marteau requis" },
+
+
+
+              { icon: "bi-shield-check", label: "Usage", val: "Façade, tour d'étaiement & accès" }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            id: 12,
+
+
+
+            title: "ACROW Ring-Lock Shoring",
+
+
+
+            sub: "Échafaudage multidirectionnel à disque rosace 8 directions pour géométries complexes",
+
+
+
+            category: "scaffolding",
+
+
+
+            categoryName: "Échafaudage Rosace",
+
+
+
+            pdf: "pdf/acrow-ring-lock-system.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-ring-lock-system-cover.jpg",
+
+
+
+            norm: "EN 12810 · EN 12811",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-asterisk", label: "Rosace", val: "8 connexions à 360 degrés" },
+
+
+
+              { icon: "bi-speedometer2", label: "Capacité", val: "Jusqu'à 60 kN par montant" },
+
+
+
+              { icon: "bi-shield-lock", label: "Sécurité", val: "Garde-corps montage définitif" },
+
+
+
+              { icon: "bi-building", label: "Applications", val: "BTP, industrie & monuments" }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            id: 13,
+
+
+
+            title: "ACROW Combishore System",
+
+
+
+            sub: "Tours d'étaiement ultra-lourdes en profilés acier tubulaires pour charges exceptionnelles",
+
+
+
+            category: "scaffolding",
+
+
+
+            categoryName: "Étaiement Haute Charge",
+
+
+
+            pdf: "pdf/acrow-combishore-system.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-combishore-system-cover.jpg",
+
+
+
+            norm: "Charge admissible 100 kN/pied",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-box", label: "Capacité", val: "Jusqu'à 100 kN par poteau" },
+
+
+
+              { icon: "bi-arrows-vertical", label: "Hauteur", val: "Tours de plus de 25 mètres" },
+
+
+
+              { icon: "bi-link-45deg", label: "Assemblage", val: "Croisillons rigides clavetés" },
+
+
+
+              { icon: "bi-bridge", label: "Cible", val: "Tabliers de ponts & viaducs" }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            id: 14,
+
+
+
+            title: "Shorebrace Table Form",
+
+
+
+            sub: "Tables coffrantes pré-assemblées pour coulage rapide et répétitif de dalles",
+
+
+
+            category: "slabs",
+
+
+
+            categoryName: "Tables Coffrantes",
+
+
+
+            pdf: "pdf/acrow-shorebrace-table-form.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-shorebrace-table-form-cover.webp",
+
+
+
+            norm: "EN 12812 · Gain cadence",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-grid-3x3", label: "Surface", val: "Tables jusqu'à 30 m² par module" },
+
+
+
+              { icon: "bi-arrow-left-right", label: "Déplacement", val: "Chariot ou fourche de grue" },
+
+
+
+              { icon: "bi-stopwatch", label: "Productivité", val: "Cycle d'étage réduit à 3 jours" },
+
+
+
+              { icon: "bi-shield-check", label: "Sécurité", val: "Garde-corps périphériques intégrés" }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            id: 15,
+
+
+
+            title: "ACROW Bridge Table Form",
+
+
+
+            sub: "Système spécialisé de coffrage de tabliers et encorbellements d'ouvrages d'art",
+
+
+
+            category: "slabs",
+
+
+
+            categoryName: "Ponts & Ouvrages d'Art",
+
+
+
+            pdf: "pdf/acrow-bridge-table-form.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-bridge-table-form-cover.jpg",
+
+
+
+            norm: "Conforme Eurocodes Génie Civil",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-water", label: "Génie Civil", val: "Tabliers, corniches & poutres" },
+
+
+
+              { icon: "bi-bezier", label: "Profil", val: "Adaptation aux dévers et courbures" },
+
+
+
+              { icon: "bi-truck-flatbed", label: "Transmutation", val: "Avancement sur rails ou roues" },
+
+
+
+              { icon: "bi-check2-circle", label: "Rigidité", val: "Flèche calculée au millimètre" }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            id: 16,
+
+
+
+            title: "ACROW Prop Table Form",
+
+
+
+            sub: "Tables volantes avec étais télescopiques incorporés pour bâtiments tertiaires et logements",
+
+
+
+            category: "slabs",
+
+
+
+            categoryName: "Tables Coffrantes",
+
+
+
+            pdf: "pdf/acrow-prop-table-form.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-prop-table-form-cover.jpg",
+
+
+
+            norm: "EN 1065 / EN 12812",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-arrows-angle-expand", label: "Modularité", val: "Étais repliables au transfert" },
+
+
+
+              { icon: "bi-lightning-charge", label: "Transfert", val: "Translation sans démontage" },
+
+
+
+              { icon: "bi-house-check", label: "Projets", val: "Tours de logements & bureaux" },
+
+
+
+              { icon: "bi-cash-coin", label: "Économie", val: "Moins de main d'œuvre requise" }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            id: 17,
+
+
+
+            title: "ACROW Heavy Frame System",
+
+
+
+            sub: "Système d'échafaudage à cadres fermés haute robustesse pour ravalement et maçonnerie",
+
+
+
+            category: "scaffolding",
+
+
+
+            categoryName: "Échafaudage à Cadres",
+
+
+
+            pdf: "pdf/acrow-frame-system.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-frame-system-cover.jpg",
+
+
+
+            norm: "EN 12810 Classe 4",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-door-closed", label: "Cadre", val: "Portique en acier galvanisé" },
+
+
+
+              { icon: "bi-people", label: "Confort", val: "Planchers antidérapants 0.73 m" },
+
+
+
+              { icon: "bi-speedometer", label: "Vitesse", val: "Enclenchement immédiat" },
+
+
+
+              { icon: "bi-shield", label: "Garde-corps", val: "Montage sécurité totale" }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            id: 18,
+
+
+
+            title: "ACROW Vari-Form System",
+
+
+
+            sub: "Coffrage flexible à poutrelles et tendeurs pour voiles à courbure et géométries polygonales",
+
+
+
+            category: "walls",
+
+
+
+            categoryName: "Voiles & Poteaux",
+
+
+
+            pdf: "pdf/acrow-vari-form-system.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-vari-form-system-cover.webp",
+
+
+
+            norm: "Pression 60 kN/m²",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-sliders2", label: "Ajustable", val: "Tendeurs mécaniques gradués" },
+
+
+
+              { icon: "bi-slash-circle", label: "Courbures", val: "Rayon minimal de 2.50 m" },
+
+
+
+              { icon: "bi-tools", label: "Simplicité", val: "Pas besoin de coffrage bois perdu" },
+
+
+
+              { icon: "bi-building-check", label: "Béton", val: "Finition architecturale lisse" }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            id: 19,
+
+
+
+            title: "ACROW Aluminum Prop",
+
+
+
+            sub: "Étais télescopiques en aluminium haute résistance et légèreté exemplaire",
+
+
+
+            category: "props",
+
+
+
+            categoryName: "Étais Aluminium",
+
+
+
+            pdf: "pdf/acrow-alu-prop.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-alu-prop-cover.jpg",
+
+
+
+            norm: "Capacité jusqu'à 90 kN",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-feather", label: "Poids", val: "50% plus léger que l'acier" },
+
+
+
+              { icon: "bi-speedometer2", label: "Charge", val: "Jusqu'à 90 kN admissible" },
+
+
+
+              { icon: "bi-sliders", label: "Extension", val: "Réglage fin filetage protégé" },
+
+
+
+              { icon: "bi-person-check", label: "Manutention", val: "Portage aisé par 1 seul homme" }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            id: 20,
+
+
+
+            title: "ACROW European Steel Prop",
+
+
+
+            sub: "Étais métalliques télescopiques certifiés norme européenne EN 1065",
+
+
+
+            category: "props",
+
+
+
+            categoryName: "Étais Métalliques",
+
+
+
+            pdf: "pdf/acrow-european-prop.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-european-prop-cover.webp",
+
+
+
+            norm: "Conforme Norme EN 1065",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-patch-check", label: "Norme", val: "EN 1065 Classes B, D & E" },
+
+
+
+              { icon: "bi-shield-lock", label: "Sécurité", val: "Anti-déboîtement & anti-pincement" },
+
+
+
+              { icon: "bi-paint-bucket", label: "Finition", val: "Galvanisation ou laquage rouge" },
+
+
+
+              { icon: "bi-box-seam", label: "Parc", val: "Grand stock disponible à Alger" }
+
+
+
+            ]
+
+
+
+          }
+
+
+
+        ];
+
+
+
+
+
+
+
+        let currentCategory = 'all';
+
+
+
+        let filteredCatalogs = [...ACROW_CATALOGS];
+
+
+
+        let currentIndex = 0;
+
+
+
+
+
+
+
+        const stageContainer = document.getElementById('kioskStageContainer');
+
+
+
+        const stageTrack = document.getElementById('kioskStageTrack');
+
+
+
+        const prevBtn = document.getElementById('kioskPrevBtn');
+
+
+
+        const nextBtn = document.getElementById('kioskNextBtn');
+
+
+
+        const filterChips = document.querySelectorAll('.kiosk-filter-chip');
+
+
+
+        const dotsContainer = document.getElementById('kioskDotsContainer');
+
+
+
+
+
+
+
+        // HUD Elements
+
+
+
+        const hudPodium = document.getElementById('kioskHudPodium');
+
+
+
+        const hudIndex = document.getElementById('kioskHudIndex');
+
+
+
+        const hudCat = document.getElementById('kioskHudCat');
+
+
+
+        const hudNorm = document.getElementById('kioskHudNorm');
+
+
+
+        const hudTitle = document.getElementById('kioskHudTitle');
+
+
+
+        const hudSub = document.getElementById('kioskHudSub');
+
+
+
+        const hudSpecs = document.getElementById('kioskHudSpecs');
+
+
+
+        const readBtn = document.getElementById('kioskReadBtn');
+
+
+
+        const dlBtn = document.getElementById('kioskDlBtn');
+
+
+
+        const quoteBtn = document.getElementById('kioskQuoteBtn');
+
+
+
+
+
+
+
+        if (!stageTrack) return;
+
+
+
+
+
+
+
+        // Auto-Slide Timer Management
+
+
+
+        let autoSlideTimer = null;
+
+
+
+        const AUTOPLAY_DELAY = 3800; // 3.8s par slide
+
+
+
+
+
+
+
+        function startAutoSlide() {
+
+
+
+          stopAutoSlide();
+
+
+
+          autoSlideTimer = setInterval(() => {
+
+
+
+            goToIndex(currentIndex + 1, false);
+
+
+
+          }, AUTOPLAY_DELAY);
+
+
+
+        }
+
+
+
+
+
+
+
+        function stopAutoSlide() {
+
+
+
+          if (autoSlideTimer) {
+
+
+
+            clearInterval(autoSlideTimer);
+
+
+
+            autoSlideTimer = null;
+
+
+
+          }
+
+
+
+        }
+
+
+
+
+
+
+
+        // Render Coverflow Cards in DOM
+
+
+
+        function renderStage() {
+
+
+
+          filteredCatalogs = ACROW_CATALOGS.filter(c => currentCategory === 'all' || c.category === currentCategory);
+
+
+
+          if (currentIndex >= filteredCatalogs.length) currentIndex = 0;
+
+
+
+
+
+
+
+          // Render Books (SANS BANNIÈRE ROUGE, COUVERTURE NETTE & ÉPURÉE)
+
+
+
+          stageTrack.innerHTML = filteredCatalogs.map((cat, idx) => `
+
+
+
+            <div class="kiosk-book-card" data-index="${idx}" title="${cat.title}">
+
+
+
+              <div class="kiosk-book-inner">
+
+
+
+                <span class="kiosk-book-spine"></span>
+
+
+
+                <img src="${cat.cover}" alt="${cat.title}" class="kiosk-book-img" loading="lazy" />
+
+
+
+                <div class="kiosk-book-dimmer"></div>
+
+
+
+              </div>
+
+
+
+            </div>
+
+
+
+          `).join('');
+
+
+
+
+
+
+
+          // Clic sur un livre -> Affichage direct du catalogue
+
+
+
+          stageTrack.querySelectorAll('.kiosk-book-card').forEach(card => {
+
+
+
+            card.addEventListener('click', () => {
+
+
+
+              const idx = parseInt(card.getAttribute('data-index'), 10);
+
+
+
+              const clickedCat = filteredCatalogs[idx];
+
+
+
+              if (!clickedCat) return;
+
+
+
+
+
+
+
+              currentIndex = idx;
+
+
+
+              update3DTransforms();
+
+
+
+              updateHUD();
+
+
+
+              startAutoSlide();
+
+
+
+              openEbookModal(clickedCat.pdf, clickedCat.title);
+
+
+
+            });
+
+
+
+          });
+
+
+
+
+
+
+
+          // Render Dots
+
+
+
+          if (dotsContainer) {
+
+
+
+            dotsContainer.innerHTML = filteredCatalogs.map((_, idx) => `
+
+
+
+              <div class="kiosk-dot ${idx === currentIndex ? 'active' : ''}" data-index="${idx}"></div>
+
+
+
+            `).join('');
+
+
+
+
+
+
+
+            dotsContainer.querySelectorAll('.kiosk-dot').forEach(dot => {
+
+
+
+              dot.addEventListener('click', () => {
+
+
+
+                const idx = parseInt(dot.getAttribute('data-index'), 10);
+
+
+
+                goToIndex(idx, true);
+
+
+
+              });
+
+
+
+            });
+
+
+
+          }
+
+
+
+
+
+
+
+          update3DTransforms();
+
+
+
+          updateHUD();
+
+
+
+          startAutoSlide();
+
+
+
+        }
+
+
+
+
+
+
+
+        // Apply 3D Perspective Coordinates
+
+
+
+        function update3DTransforms() {
+
+
+
+          const cards = stageTrack.querySelectorAll('.kiosk-book-card');
+
+
+
+          const isMobile = window.innerWidth <= 768;
+
+
+
+          const isTablet = window.innerWidth > 768 && window.innerWidth <= 992;
+
+
+
+          
+
+
+
+          const xStep = isMobile ? 86 : (isTablet ? 115 : 150);
+
+
+
+          const zStep = isMobile ? -35 : -65;
+
+
+
+          const rotateAngle = isMobile ? 24 : 38;
+
+
+
+
+
+
+
+          cards.forEach((card, idx) => {
+
+
+
+            const diff = idx - currentIndex;
+
+
+
+            const absDiff = Math.abs(diff);
+
+
+
+
+
+
+
+            // Sur mobile: N'afficher que 3 livres (centre + 1 gauche + 1 droite) pour éviter tout débordement d'écran
+
+
+
+            const maxDiff = isMobile ? 1 : 2;
+
+
+
+            if (absDiff > maxDiff) {
+
+
+
+              card.style.display = 'none';
+
+
+
+              card.classList.remove('is-active');
+
+
+
+              return;
+
+
+
+            }
+
+
+
+
+
+
+
+            card.style.display = 'block';
+
+
+
+
+
+
+
+            if (diff === 0) {
+
+
+
+              // Active Center Book
+
+
+
+              card.classList.add('is-active');
+
+
+
+              card.style.transform = isMobile 
+
+
+
+                ? 'translate3d(0, 0, 50px) rotateY(0deg) scale(1.06)'
+
+
+
+                : 'translate3d(0, 0, 100px) rotateY(0deg) scale(1.06)';
+
+
+
+              card.style.zIndex = '100';
+
+
+
+              card.style.opacity = '1';
+
+
+
+            } else if (diff < 0) {
+
+
+
+              // Left Books
+
+
+
+              card.classList.remove('is-active');
+
+
+
+              const tx = isMobile ? -xStep : (diff * xStep) - 50;
+
+
+
+              const tz = absDiff * zStep;
+
+
+
+              const scale = isMobile ? 0.86 : (1 - absDiff * 0.08);
+
+
+
+              const opac = isMobile ? 0.55 : Math.max(0.35, 0.9 - absDiff * 0.25);
+
+
+
+
+
+
+
+              card.style.transform = `translate3d(${tx}px, 0, ${tz}px) rotateY(${rotateAngle}deg) scale(${scale})`;
+
+
+
+              card.style.zIndex = `${100 - absDiff}`;
+
+
+
+              card.style.opacity = `${opac}`;
+
+
+
+            } else {
+
+
+
+              // Right Books
+
+
+
+              card.classList.remove('is-active');
+
+
+
+              const tx = isMobile ? xStep : (diff * xStep) + 50;
+
+
+
+              const tz = absDiff * zStep;
+
+
+
+              const scale = isMobile ? 0.86 : (1 - absDiff * 0.08);
+
+
+
+              const opac = isMobile ? 0.55 : Math.max(0.35, 0.9 - absDiff * 0.25);
+
+
+
+
+
+
+
+              card.style.transform = `translate3d(${tx}px, 0, ${tz}px) rotateY(-${rotateAngle}deg) scale(${scale})`;
+
+
+
+              card.style.zIndex = `${100 - absDiff}`;
+
+
+
+              card.style.opacity = `${opac}`;
+
+
+
+            }
+
+
+
+          });
+
+
+
+
+
+
+
+          // Update Dots
+
+
+
+          if (dotsContainer) {
+
+
+
+            dotsContainer.querySelectorAll('.kiosk-dot').forEach((dot, idx) => {
+
+
+
+              if (idx === currentIndex) dot.classList.add('active');
+
+
+
+              else dot.classList.remove('active');
+
+
+
+            });
+
+
+
+          }
+
+
+
+        }
+
+
+
+
+
+
+
+        // Update Info HUD
+
+
+
+        function updateHUD() {
+
+
+
+          const cat = filteredCatalogs[currentIndex];
+
+
+
+          if (!cat) return;
+
+
+
+
+
+
+
+          const padIdx = (currentIndex + 1).toString().padStart(2, '0');
+
+
+
+          const total = filteredCatalogs.length.toString().padStart(2, '0');
+
+
+
+          if (hudIndex) hudIndex.textContent = `${padIdx} / ${total}`;
+
+
+
+          if (hudCat) hudCat.textContent = cat.categoryName;
+
+
+
+          if (hudNorm) hudNorm.innerHTML = `<i class="bi bi-patch-check-fill text-success me-1"></i> ${cat.norm}`;
+
+
+
+          if (hudTitle) hudTitle.textContent = cat.title;
+
+
+
+          if (hudSub) hudSub.textContent = cat.sub;
+
+
+
+
+
+
+
+          if (hudSpecs && cat.specs) {
+
+
+
+            hudSpecs.innerHTML = cat.specs.map(spec => `
+
+
+
+              <div class="kiosk-hud-spec-item">
+
+
+
+                <i class="bi ${spec.icon} kiosk-hud-spec-icon"></i>
+
+
+
+                <span class="kiosk-hud-spec-lbl">${spec.label}</span>
+
+
+
+                <span class="kiosk-hud-spec-val">${spec.val}</span>
+
+
+
+              </div>
+
+
+
+            `).join('');
+
+
+
+          }
+
+
+
+
+
+
+
+          if (readBtn) {
+
+
+
+            readBtn.onclick = () => {
+
+
+
+              openEbookModal(cat.pdf, cat.title);
+
+
+
+            };
+
+
+
+          }
+
+
+
+
+
+
+
+          if (dlBtn) {
+
+
+
+            dlBtn.href = cat.pdf;
+
+
+
+            dlBtn.setAttribute('download', cat.pdf.split('/').pop());
+
+
+
+          }
+
+
+
+
+
+
+
+          if (quoteBtn) {
+
+
+
+            quoteBtn.href = `devis.html?sujet=${encodeURIComponent('Étude 3D — ' + cat.title)}`;
+
+
+
+          }
+
+
+
+        }
+
+
+
+
+
+
+
+        function goToIndex(idx, userTriggered = true) {
+
+
+
+          if (idx < 0) idx = filteredCatalogs.length - 1;
+
+
+
+          if (idx >= filteredCatalogs.length) idx = 0;
+
+
+
+          currentIndex = idx;
+
+
+
+          update3DTransforms();
+
+
+
+          updateHUD();
+
+
+
+          if (userTriggered) {
+
+
+
+            startAutoSlide();
+
+
+
+          }
+
+
+
+        }
+
+
+
+
+
+
+
+        // Navigation Arrows
+
+
+
+        if (prevBtn) {
+
+
+
+          prevBtn.addEventListener('click', (e) => {
+
+
+
+            e.stopPropagation();
+
+
+
+            goToIndex(currentIndex - 1, true);
+
+
+
+          });
+
+
+
+        }
+
+
+
+        if (nextBtn) {
+
+
+
+          nextBtn.addEventListener('click', (e) => {
+
+
+
+            e.stopPropagation();
+
+
+
+            goToIndex(currentIndex + 1, true);
+
+
+
+          });
+
+
+
+        }
+
+
+
+
+
+
+
+        // Pause de l'auto-slide au survol de la souris
+
+
+
+        if (stageContainer) {
+
+
+
+          stageContainer.addEventListener('mouseenter', stopAutoSlide);
+
+
+
+          stageContainer.addEventListener('mouseleave', startAutoSlide);
+
+
+
+        }
+
+
+
+        if (hudPodium) {
+
+
+
+          hudPodium.addEventListener('mouseenter', stopAutoSlide);
+
+
+
+          hudPodium.addEventListener('mouseleave', startAutoSlide);
+
+
+
+        }
+
+
+
+
+
+
+
+        // Keyboard Navigation
+
+
+
+        window.addEventListener('keydown', (e) => {
+
+
+
+          const rect = stageTrack.getBoundingClientRect();
+
+
+
+          const inView = rect.top < window.innerHeight && rect.bottom > 0;
+
+
+
+          if (!inView) return;
+
+
+
+
+
+
+
+          if (e.key === 'ArrowLeft') {
+
+
+
+            e.preventDefault();
+
+
+
+            goToIndex(currentIndex - 1, true);
+
+
+
+          } else if (e.key === 'ArrowRight') {
+
+
+
+            e.preventDefault();
+
+
+
+            goToIndex(currentIndex + 1, true);
+
+
+
+          } else if (e.key === 'Enter') {
+
+
+
+            const cat = filteredCatalogs[currentIndex];
+
+
+
+            if (cat) openEbookModal(cat.pdf, cat.title);
+
+
+
+          }
+
+
+
+        });
+
+
+
+
+
+
+
+        // Touch Swipe avec protection du scroll vertical
+
+
+
+        let touchStartX = 0;
+
+
+
+        let touchStartY = 0;
+
+
+
+        let isTouching = false;
+
+
+
+
+
+
+
+        stageTrack.addEventListener('touchstart', (e) => {
+
+
+
+          stopAutoSlide();
+
+
+
+          if (e.touches && e.touches[0]) {
+
+
+
+            touchStartX = e.touches[0].clientX;
+
+
+
+            touchStartY = e.touches[0].clientY;
+
+
+
+            isTouching = true;
+
+
+
+          }
+
+
+
+        }, { passive: true });
+
+
+
+
+
+
+
+        stageTrack.addEventListener('touchend', (e) => {
+
+
+
+          if (!isTouching) return;
+
+
+
+          isTouching = false;
+
+
+
+          if (e.changedTouches && e.changedTouches[0]) {
+
+
+
+            const touchEndX = e.changedTouches[0].clientX;
+
+
+
+            const touchEndY = e.changedTouches[0].clientY;
+
+
+
+            const diffX = touchEndX - touchStartX;
+
+
+
+            const diffY = touchEndY - touchStartY;
+
+
+
+            if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 28) {
+
+
+
+              if (diffX > 0) goToIndex(currentIndex - 1, true);
+
+
+
+              else goToIndex(currentIndex + 1, true);
+
+
+
+            } else {
+
+
+
+              startAutoSlide();
+
+
+
+            }
+
+
+
+          }
+
+
+
+        }, { passive: true });
+
+
+
+
+
+
+
+        // Category Filter Chips
+
+
+
+        filterChips.forEach(chip => {
+
+
+
+          chip.addEventListener('click', () => {
+
+
+
+            filterChips.forEach(c => c.classList.remove('active'));
+
+
+
+            chip.classList.add('active');
+
+
+
+            currentCategory = chip.getAttribute('data-filter') || 'all';
+
+
+
+            currentIndex = 0;
+
+
+
+            renderStage();
+
+
+
+          });
+
+
+
+        });
+
+
+
+
+
+
+
+        // Resize listener
+
+
+
+        let resizeTimer;
+
+
+
+        window.addEventListener('resize', () => {
+
+
+
+          clearTimeout(resizeTimer);
+
+
+
+          resizeTimer = setTimeout(update3DTransforms, 80);
+
+
+
+        });
+
+
+
+
+
+
+
+        // Initial render
+
+
+
+        renderStage();
+
+
+
+      }
+
+
+
+
+
+
+
+      // 2c. Gestion du Slider Aéré des Projets Réalisés (Slide Auto + Navigation Flèches + Lightbox)
+
+
+
+      initZenProjectsSlider();
+
+
+
+
+
+
+
+      function initZenProjectsSlider() {
+
+
+
+        const track = document.getElementById('zenProjSliderTrack');
+
+
+
+        const prevBtn = document.getElementById('zenProjPrevBtn');
+
+
+
+        const nextBtn = document.getElementById('zenProjNextBtn');
+
+
+
+        const filterChips = document.querySelectorAll('.zen-proj-chip');
+
+
+
+        const cards = document.querySelectorAll('.zen-proj-card');
+
+
+
+        const sliderContainer = document.querySelector('.zen-proj-slider-container');
+
+
+
+
+
+
+
+        if (!track) return;
+
+
+
+
+
+
+
+        // Navigation Flèches (défilement de la largeur d'une carte + écart)
+
+
+
+        function getScrollStep() {
+
+
+
+          const firstCard = track.querySelector('.zen-proj-card:not([style*="display: none"])');
+
+
+
+          if (firstCard) {
+
+
+
+            return firstCard.offsetWidth + 24;
+
+
+
+          }
+
+
+
+          return 380;
+
+
+
+        }
+
+
+
+
+
+
+
+        // --- NAVIGATION MANUELLE DU TRACK DE CARTES (AUCUN DÉFILEMENT AUTOMATIQUE DES CARTES) ---
+
+
+
+        if (prevBtn) {
+
+
+
+          prevBtn.addEventListener('click', () => {
+
+
+
+            track.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
+
+
+
+          });
+
+
+
+        }
+
+
+
+
+
+
+
+        if (nextBtn) {
+
+
+
+          nextBtn.addEventListener('click', () => {
+
+
+
+            track.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
+
+
+
+          });
+
+
+
+        }
+
+
+
+
+
+
+
+        // --- SLIDE AUTOMATIQUE DES PHOTOS À L'INTÉRIEUR DE CHAQUE PROJET ---
+
+
+
+        const cardSliders = [];
+
+
+
+
+
+
+
+        cards.forEach((card, cardIndex) => {
+
+
+
+          let photos = [];
+
+
+
+          try {
+
+
+
+            photos = JSON.parse(card.getAttribute('data-photos') || '[]');
+
+
+
+          } catch (e) {
+
+
+
+            photos = [];
+
+
+
+          }
+
+
+
+
+
+
+
+          const media = card.querySelector('.zen-proj-media');
+
+
+
+          if (!media || photos.length === 0) return;
+
+
+
+
+
+
+
+          const existingImg = media.querySelector('.zen-proj-img');
+
+
+
+          const countBadge = media.querySelector('.zen-proj-count-badge');
+
+
+
+          const cardTitle = card.getAttribute('data-title') || 'Projet ACROW DZ';
+
+
+
+
+
+
+
+          let currentSlide = 0;
+
+
+
+          let slideTimer = null;
+
+
+
+          let isCardPaused = false;
+
+
+
+
+
+
+
+          // Si le projet a plusieurs photos, on installe le slider automatique fluide
+
+
+
+          if (photos.length > 1) {
+
+
+
+            // Conteneur de piste pour les photos
+
+
+
+            const trackEl = document.createElement('div');
+
+
+
+            trackEl.className = 'zen-proj-slides-track';
+
+
+
+
+
+
+
+            // Barre de dots / indicateurs discrets
+
+
+
+            const dotsBar = document.createElement('div');
+
+
+
+            dotsBar.className = 'zen-proj-dots-bar';
+
+
+
+
+
+
+
+            const slideImgs = [];
+
+
+
+            const dots = [];
+
+
+
+
+
+
+
+            photos.forEach((src, idx) => {
+
+
+
+              const img = document.createElement('img');
+
+
+
+              img.src = src;
+
+
+
+              img.alt = `${cardTitle} — Photo ${idx + 1}`;
+
+
+
+              img.className = 'zen-proj-slide-img' + (idx === 0 ? ' active' : '');
+
+
+
+              img.loading = idx === 0 ? 'eager' : 'lazy';
+
+
+
+              trackEl.appendChild(img);
+
+
+
+              slideImgs.push(img);
+
+
+
+
+
+
+
+              const dot = document.createElement('span');
+
+
+
+              dot.className = 'zen-proj-dot' + (idx === 0 ? ' active' : '');
+
+
+
+              dot.title = `Photo ${idx + 1} sur ${photos.length}`;
+
+
+
+              dot.addEventListener('click', (e) => {
+
+
+
+                e.stopPropagation();
+
+
+
+                goToSlide(idx);
+
+
+
+              });
+
+
+
+              dotsBar.appendChild(dot);
+
+
+
+              dots.push(dot);
+
+
+
+            });
+
+
+
+
+
+
+
+            // Remplacement de l'image statique par la piste multi-photos
+
+
+
+            if (existingImg) {
+
+
+
+              existingImg.replaceWith(trackEl);
+
+
+
+            } else {
+
+
+
+              media.appendChild(trackEl);
+
+
+
+            }
+
+
+
+            media.appendChild(dotsBar);
+
+
+
+
+
+
+
+            // Mini flèches de navigation sur la carte au survol
+
+
+
+            const prevArrow = document.createElement('button');
+
+
+
+            prevArrow.type = 'button';
+
+
+
+            prevArrow.className = 'zen-proj-mini-arrow zen-proj-mini-prev';
+
+
+
+            prevArrow.innerHTML = '<i class="bi bi-chevron-left"></i>';
+
+
+
+            prevArrow.title = 'Photo précédente';
+
+
+
+            prevArrow.addEventListener('click', (e) => {
+
+
+
+              e.stopPropagation();
+
+
+
+              goToSlide(currentSlide - 1);
+
+
+
+            });
+
+
+
+
+
+
+
+            const nextArrow = document.createElement('button');
+
+
+
+            nextArrow.type = 'button';
+
+
+
+            nextArrow.className = 'zen-proj-mini-arrow zen-proj-mini-next';
+
+
+
+            nextArrow.innerHTML = '<i class="bi bi-chevron-right"></i>';
+
+
+
+            nextArrow.title = 'Photo suivante';
+
+
+
+            nextArrow.addEventListener('click', (e) => {
+
+
+
+              e.stopPropagation();
+
+
+
+              goToSlide(currentSlide + 1);
+
+
+
+            });
+
+
+
+
+
+
+
+            media.appendChild(prevArrow);
+
+
+
+            media.appendChild(nextArrow);
+
+
+
+
+
+
+
+            function updateBadge(idx) {
+
+
+
+              if (countBadge) {
+
+
+
+                countBadge.innerHTML = `<i class="bi bi-images me-1"></i> ${idx + 1} / ${photos.length}`;
+
+
+
+              }
+
+
+
+            }
+
+
+
+            updateBadge(0);
+
+
+
+
+
+
+
+            function goToSlide(newIdx) {
+
+
+
+              if (slideImgs[currentSlide]) slideImgs[currentSlide].classList.remove('active');
+
+
+
+              if (dots[currentSlide]) dots[currentSlide].classList.remove('active');
+
+
+
+
+
+
+
+              currentSlide = (newIdx + photos.length) % photos.length;
+
+
+
+
+
+
+
+              if (slideImgs[currentSlide]) slideImgs[currentSlide].classList.add('active');
+
+
+
+              if (dots[currentSlide]) dots[currentSlide].classList.add('active');
+
+
+
+              updateBadge(currentSlide);
+
+
+
+            }
+
+
+
+
+
+
+
+            function startCardAutoSlide() {
+
+
+
+              stopCardAutoSlide();
+
+
+
+              // Intervalle échelonné par carte (3.4s à 4.4s) pour un mouvement organique et vivant
+
+
+
+              const interval = 3400 + (cardIndex % 3) * 500;
+
+
+
+              slideTimer = setInterval(() => {
+
+
+
+                if (!isCardPaused) {
+
+
+
+                  goToSlide(currentSlide + 1);
+
+
+
+                }
+
+
+
+              }, interval);
+
+
+
+            }
+
+
+
+
+
+
+
+            function stopCardAutoSlide() {
+
+
+
+              if (slideTimer) {
+
+
+
+                clearInterval(slideTimer);
+
+
+
+                slideTimer = null;
+
+
+
+              }
+
+
+
+            }
+
+
+
+
+
+
+
+            card.addEventListener('mouseenter', () => { isCardPaused = true; });
+
+
+
+            card.addEventListener('mouseleave', () => { isCardPaused = false; });
+
+
+
+            card.addEventListener('touchstart', () => { isCardPaused = true; }, { passive: true });
+
+
+
+            card.addEventListener('touchend', () => {
+
+
+
+              setTimeout(() => { isCardPaused = false; }, 2000);
+
+
+
+            }, { passive: true });
+
+
+
+
+
+
+
+            // Démarrage différé par carte pour éviter que toutes basculent à la même milliseconde
+
+
+
+            // Auto-slide disabled per user request: photos remain static
+
+
+
+
+
+
+
+            cardSliders.push({
+
+
+
+              card: card,
+
+
+
+              stop: stopCardAutoSlide,
+
+
+
+              start: startCardAutoSlide,
+
+
+
+              getCurrentIndex: () => currentSlide
+
+
+
+            });
+
+
+
+          }
+
+
+
+
+
+
+
+          // Clic sur une carte -> ouvre la lightbox en HD sur la photo active
+
+
+
+          card.addEventListener('click', () => {
+
+
+
+            openLightbox(photos, cardTitle, currentSlide);
+
+
+
+          });
+
+
+
+        });
+
+
+
+
+
+
+
+        // Gestion du Slider Bento Cinématique Sombre (3 projets / slide) & Filtres
+
+        const bentoPager = document.getElementById('zenBentoPager');
+
+        const bentoPrevBtn = document.getElementById('zenBentoPrev');
+
+        const bentoNextBtn = document.getElementById('zenBentoNext');
+
+        const bentoDotsWrap = document.getElementById('zenBentoDots');
+
+        const bentoCounter = document.getElementById('zenBentoCounter');
+
+        const ITEMS_PER_SLIDE = 3;
+
+        let currentBentoPage = 0;
+
+        let activeFilter = 'all';
+
+
+
+        function renderBentoSlide(filter, pageIdx = 0, direction = '') {
+
+          activeFilter = filter || 'all';
+
+          track.classList.remove('bento-mode-all', 'bento-expanded', 'bento-count-2', 'bento-count-3', 'bento-count-4', 'anim-next', 'anim-prev');
+
+
+
+          const matchingCards = [];
+
+          cards.forEach(card => {
+
+            for (let i = 0; i < cards.length; i++) {
+
+              card.classList.remove(`bento-pos-${i}`);
+
+            }
+
+            card.classList.add('bento-hidden');
+
+            card.style.display = 'none';
+
+
+
+            const cat = card.getAttribute('data-category');
+
+            if (activeFilter === 'all' || cat === activeFilter) {
+
+              matchingCards.push(card);
+
+            }
+
+          });
+
+
+
+          // Si catégorie filtrée avec <= 4 cartes, afficher toutes sur 1 slide (ex: Rail 4 cartes)
+
+          const perSlide = (activeFilter !== 'all' && matchingCards.length <= 4) ? matchingCards.length : ITEMS_PER_SLIDE;
+
+          const totalPages = Math.max(1, Math.ceil(matchingCards.length / perSlide));
+
+          currentBentoPage = ((pageIdx % totalPages) + totalPages) % totalPages;
+
+
+
+          const start = currentBentoPage * perSlide;
+
+          const visibleCards = matchingCards.slice(start, start + perSlide);
+
+
+
+          track.classList.add(`bento-count-${visibleCards.length}`);
+
+          visibleCards.forEach((card, idx) => {
+
+            card.classList.remove('bento-hidden');
+
+            card.style.display = 'flex';
+
+            card.classList.add(`bento-pos-${idx}`);
+
+          });
+
+
+
+          if (direction === 'next' || direction === 'prev') {
+
+            void track.offsetWidth; // trigger CSS slide animation cleanly
+
+            track.classList.add(`anim-${direction}`);
+
+          }
+
+
+
+          if (bentoPager) {
+
+            bentoPager.style.display = totalPages > 1 ? 'flex' : 'none';
+
+          }
+
+          if (bentoCounter) {
+
+            const curStr = String(currentBentoPage + 1).padStart(2, '0');
+
+            const totStr = String(totalPages).padStart(2, '0');
+
+            bentoCounter.textContent = `${curStr} / ${totStr}`;
+
+          }
+
+          if (bentoDotsWrap) {
+
+            bentoDotsWrap.innerHTML = '';
+
+            for (let p = 0; p < totalPages; p++) {
+
+              const dot = document.createElement('button');
+
+              dot.type = 'button';
+
+              dot.className = 'zen-bento-dot' + (p === currentBentoPage ? ' active' : '');
+
+              dot.setAttribute('aria-label', `Page ${p + 1} sur ${totalPages}`);
+
+              dot.addEventListener('click', () => {
+
+                if (p !== currentBentoPage) {
+
+                  renderBentoSlide(activeFilter, p, p > currentBentoPage ? 'next' : 'prev');
+
+                }
+
+              });
+
+              bentoDotsWrap.appendChild(dot);
+
+            }
+
+          }
+
+        }
+
+
+
+        renderBentoSlide('all', 0);
+
+
+
+        if (bentoPrevBtn) {
+
+          bentoPrevBtn.addEventListener('click', () => {
+
+            renderBentoSlide(activeFilter, currentBentoPage - 1, 'prev');
+
+          });
+
+        }
+
+        if (bentoNextBtn) {
+
+          bentoNextBtn.addEventListener('click', () => {
+
+            renderBentoSlide(activeFilter, currentBentoPage + 1, 'next');
+
+          });
+
+        }
+
+
+
+        // Support swipe tactile sur mobile/tablette pour slider les projets
+
+        let bentoTouchX = 0;
+
+        track.addEventListener('touchstart', (e) => {
+
+          if (e.touches && e.touches.length === 1) bentoTouchX = e.touches[0].clientX;
+
+        }, { passive: true });
+
+        track.addEventListener('touchend', (e) => {
+
+          if (!e.changedTouches || e.changedTouches.length === 0) return;
+
+          const dx = e.changedTouches[0].clientX - bentoTouchX;
+
+          if (Math.abs(dx) > 55) {
+
+            renderBentoSlide(activeFilter, currentBentoPage + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev');
+
+          }
+
+        }, { passive: true });
+
+
+
+        filterChips.forEach(chip => {
+
+          chip.addEventListener('click', () => {
+
+            filterChips.forEach(c => c.classList.remove('active'));
+
+            chip.classList.add('active');
+
+            const filter = chip.getAttribute('data-filter') || 'all';
+
+            renderBentoSlide(filter, 0, 'next');
+
+          });
+
+        });
+
+
+
+        // Lightbox Plein Écran pour voir les photos du chantier
+
+
+
+        const lightbox = document.getElementById('projectLightbox');
+
+
+
+        const lightboxImg = document.getElementById('lightboxImg');
+
+
+
+        const lightboxCaption = document.getElementById('lightboxCaption');
+
+
+
+        const closeBtn = document.getElementById('lightboxClose');
+
+
+
+        const lbPrev = document.getElementById('lightboxPrev');
+
+
+
+        const lbNext = document.getElementById('lightboxNext');
+
+
+
+
+
+
+
+        let currentPhotos = [];
+
+
+
+        let currentPhotoIdx = 0;
+
+
+
+        let currentTitle = '';
+
+
+
+
+
+
+
+        function openLightbox(photos, title, startIdx = 0) {
+
+
+
+          cardSliders.forEach(s => s.stop());
+
+
+
+          currentPhotos = photos;
+
+
+
+          currentPhotoIdx = startIdx;
+
+
+
+          currentTitle = title;
+
+
+
+          updateLightboxImage();
+
+
+
+          lightbox.classList.add('active');
+
+
+
+          document.documentElement.style.overflow = 'hidden';
+
+
+
+          document.body.style.overflow = 'hidden';
+
+
+
+        }
+
+
+
+
+
+
+
+        function closeLightbox() {
+
+
+
+          lightbox.classList.remove('active');
+
+
+
+          document.documentElement.style.overflow = '';
+
+
+
+        document.body.style.overflow = '';
+
+
+
+          cardSliders.forEach(s => s.start());
+
+
+
+        }
+
+
+
+
+
+
+
+        function updateLightboxImage() {
+
+
+
+          if (!currentPhotos.length) return;
+
+
+
+          lightboxImg.src = currentPhotos[currentPhotoIdx];
+
+
+
+          lightboxCaption.innerHTML = `<strong>${currentTitle}</strong> — Photo ${currentPhotoIdx + 1} / ${currentPhotos.length}`;
+
+
+
+        }
+
+
+
+
+
+
+
+        if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+
+
+
+        if (lbPrev) {
+
+
+
+          lbPrev.addEventListener('click', (e) => {
+
+
+
+            e.stopPropagation();
+
+
+
+            currentPhotoIdx = (currentPhotoIdx - 1 + currentPhotos.length) % currentPhotos.length;
+
+
+
+            updateLightboxImage();
+
+
+
+          });
+
+
+
+        }
+
+
+
+        if (lbNext) {
+
+
+
+          lbNext.addEventListener('click', (e) => {
+
+
+
+            e.stopPropagation();
+
+
+
+            currentPhotoIdx = (currentPhotoIdx + 1) % currentPhotos.length;
+
+
+
+            updateLightboxImage();
+
+
+
+          });
+
+
+
+        }
+
+
+
+
+
+
+
+        if (lightbox) {
+
+
+
+          lightbox.addEventListener('click', (e) => {
+
+
+
+            if (e.target === lightbox) closeLightbox();
+
+
+
+          });
+
+
+
+        }
+
+
+
+        window.addEventListener('keydown', (e) => {
+
+
+
+          if (lightbox && lightbox.classList.contains('active')) {
+
+
+
+            if (e.key === 'Escape') closeLightbox();
+
+
+
+            else if (e.key === 'ArrowLeft' && lbPrev) lbPrev.click();
+
+
+
+            else if (e.key === 'ArrowRight' && lbNext) lbNext.click();
+
+
+
+          }
+
+
+
+        });
+
+
+
+      }
+
+
+
+
+
+
+
+      // 3. Stats Counter Animation on scroll
+
+
+
+      const counters = document.querySelectorAll(".counter");
+
+
+
+      let countersDone = false;
+
+
+
+
+
+
+
+      const animateCounters = () => {
+
+
+
+        counters.forEach(counter => {
+
+
+
+          const target = +counter.getAttribute("data-target") || 0;
+
+
+
+          const suffix = counter.getAttribute("data-suffix") || (target >= 12 && !counter.hasAttribute("data-suffix") ? "+" : "");
+
+
+
+          let count = 0;
+
+
+
+          const step = Math.ceil(target / 40);
+
+
+
+          const interval = setInterval(() => {
+
+
+
+            count += step;
+
+
+
+            if (count >= target) {
+
+
+
+              if (target >= 1000) {
+
+
+
+                counter.textContent = target.toLocaleString('fr-FR') + suffix;
+
+
+
+              } else {
+
+
+
+                counter.textContent = target + suffix;
+
+
+
+              }
+
+
+
+              clearInterval(interval);
+
+
+
+            } else {
+
+
+
+              if (target >= 1000) {
+
+
+
+                counter.textContent = count.toLocaleString('fr-FR');
+
+
+
+              } else {
+
+
+
+                counter.textContent = count;
+
+
+
+              }
+
+
+
+            }
+
+
+
+          }, 30);
+
+
+
+        });
+
+
+
+      };
+
+
+
+
+
+
+
+      const statsRow = document.getElementById("statsRow");
+
+
+
+      if (statsRow) {
+
+
+
+        const observer = new IntersectionObserver((entries) => {
+
+
+
+          if (entries[0].isIntersecting && !countersDone) {
+
+
+
+            countersDone = true;
+
+
+
+            animateCounters();
+
+
+
+            observer.disconnect();
+
+
+
+          }
+
+
+
+        }, { threshold: 0.3 });
+
+
+
+        observer.observe(statsRow);
+
+
+
+      }
+
+
+
+
+
+
+
+      // 4. Back to top button toggle
+
+
+
+      const backToTopBtn = document.getElementById("backToTopBtn");
+
+
+
+      if (backToTopBtn) {
+
+
+
+        window.addEventListener("scroll", () => {
+
+
+
+          if (window.scrollY > 300) {
+
+
+
+            backToTopBtn.style.display = "grid";
+
+
+
+          } else {
+
+
+
+            backToTopBtn.style.display = "none";
+
+
+
+          }
+
+
+
+        });
+
+
+
+        backToTopBtn.addEventListener("click", () => {
+
+
+
+          window.scrollTo({ top: 0, behavior: "smooth" });
+
+
+
+        });
+
+
+
+      }
+
+
+
+
+
+
+
+      // 5. Contact Form submission handler
+
+
+
+      const contactForm = document.getElementById("contactFormHome");
+
+
+
+      const contactSuccess = document.getElementById("contactSuccessMsg");
+
+
+
+      if (contactForm) {
+
+
+
+        contactForm.addEventListener("submit", (e) => {
+
+
+
+          e.preventDefault();
+
+
+
+          const btn = contactForm.querySelector('button[type="submit"]');
+
+
+
+          const orig = btn.innerHTML;
+
+
+
+          btn.disabled = true;
+
+
+
+          btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Envoi en cours...';
+
+
+
+
+
+
+
+          setTimeout(() => {
+
+
+
+            btn.disabled = false;
+
+
+
+            btn.innerHTML = orig;
+
+
+
+            if (contactSuccess) {
+
+
+
+              contactSuccess.classList.remove("d-none");
+
+
+
+              setTimeout(() => contactSuccess.classList.add("d-none"), 6000);
+
+
+
+            }
+
+
+
+            contactForm.reset();
+
+
+
+          }, 1000);
+
+
+
+        });
+
+
+
+      }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      // 7. Close E-Book modal triggers
+
+
+
+      const closeBtn = document.getElementById("closeEbookModalBtn");
+
+
+
+      if (closeBtn) {
+
+
+
+        closeBtn.addEventListener("click", closeEbookModal);
+
+
+
+      }
+
+
+
+      window.addEventListener("keydown", (e) => {
+
+
+
+        if (e.key === "Escape") closeEbookModal();
+
+
+
+      });
+
+
+
+    });
+
+
+
+
+
+
+
+    // Global E-Book Modal functions
+
+
+
+    function openEbookModal(pdfUrl, title) {
+
+
+
+      const backdrop = document.getElementById('ebookModalBackdrop');
+
+
+
+      const win = document.getElementById('ebookModalWindow');
+
+
+
+      const loader = document.getElementById('ebookWindowLoader');
+
+
+
+      const loaderTitle = document.getElementById('ebookLoaderTitleText');
+
+
+
+      const iframe = document.getElementById('ebookModalIframe');
+
+
+
+
+
+
+
+      if (backdrop && iframe) {
+
+
+
+        if (loader) loader.classList.remove('hidden');
+
+
+
+        if (loaderTitle) loaderTitle.textContent = title;
+
+
+
+        if (win) win.classList.remove('is-fullscreen');
+
+
+
+
+
+
+
+        const readerUrl = `ebook-reader.html?pdf=${encodeURIComponent(pdfUrl)}&title=${encodeURIComponent(title)}&embed=1`;
+
+
+
+        iframe.src = readerUrl;
+
+
+
+
+
+
+
+        iframe.onload = () => {
+
+
+
+          setTimeout(() => {
+
+
+
+            if (loader) loader.classList.add('hidden');
+
+
+
+          }, 350);
+
+
+
+        };
+
+
+
+
+
+
+
+        backdrop.classList.add('active');
+
+
+
+        document.documentElement.style.overflow = 'hidden';
+
+
+
+        document.body.style.overflow = 'hidden';
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    function closeEbookModal() {
+
+
+
+      const backdrop = document.getElementById('ebookModalBackdrop');
+
+
+
+      const iframe = document.getElementById('ebookModalIframe');
+
+
+
+      const loader = document.getElementById('ebookWindowLoader');
+
+
+
+      if (backdrop && iframe) {
+
+
+
+        backdrop.classList.remove('active');
+
+
+
+        setTimeout(() => {
+
+
+
+          iframe.src = '';
+
+
+
+          if (loader) loader.classList.remove('hidden');
+
+
+
+        }, 300);
+
+
+
+        document.documentElement.style.overflow = '';
+
+
+
+        document.body.style.overflow = '';
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    function handleBackdropClick(e) {
+
+
+
+      if (e.target.id === 'ebookModalBackdrop') {
+
+
+
+        closeEbookModal();
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    function toggleModalFullscreen() {
+
+
+
+      const win = document.getElementById('ebookModalWindow');
+
+
+
+      if (win) win.classList.toggle('is-fullscreen');
+
+
+
+    }
+
+
+
+
+
+
+
+    window.addEventListener('message', (e) => {
+
+
+
+      if (e.data && e.data.action === 'CLOSE_EBOOK_MODAL') {
+
+
+
+        closeEbookModal();
+
+
+
+      } else if (e.data && e.data.action === 'TOGGLE_FULLSCREEN') {
+
+
+
+        toggleModalFullscreen();
+
+
+
+      } else if (e.data && e.data.action === 'EBOOK_READY') {
+
+
+
+        const loader = document.getElementById('ebookWindowLoader');
+
+
+
+        if (loader) loader.classList.add('hidden');
+
+
+
+      }
+
+
+
+    });
+
+
+
+
+
+
+
+    window.addEventListener('keydown', (e) => {
+
+
+
+      if (e.key === 'Escape') closeEbookModal();
+
+
+
+    });
+
+
+
+
+
+
+
+
+
+
+
+// ==========================================================================
+
+
+
+// 2. ACCORDÉON PANORAMIQUE EXPANSIBLE & NOS SERVICES
+
+
+
+// ==========================================================================
+
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+
+
+      var accPanels = document.querySelectorAll('.service-acc-panel');
+
+
+
+      var mobChips = document.querySelectorAll('.serv-mob-chip');
+
+
+
+
+
+
+
+      // Desktop / Tablette (Hover & Clic)
+
+
+
+      if (accPanels.length > 0) {
+
+
+
+        accPanels.forEach(function (panel) {
+
+
+
+          panel.addEventListener('mouseenter', function () {
+
+
+
+            if (window.innerWidth >= 768) {
+
+
+
+              accPanels.forEach(function (p) { p.classList.remove('active'); });
+
+
+
+              this.classList.add('active');
+
+
+
+            }
+
+
+
+          });
+
+
+
+          panel.addEventListener('click', function (e) {
+
+
+
+            if (e.target.closest('.service-acc-btn')) return;
+
+
+
+            if (window.innerWidth >= 768) {
+
+
+
+              accPanels.forEach(function (p) { p.classList.remove('active'); });
+
+
+
+              this.classList.add('active');
+
+
+
+            }
+
+
+
+          });
+
+
+
+        });
+
+
+
+      }
+
+
+
+
+
+
+
+      // Mobile Fast-Scroll Chips Click & Safe Scroll
+
+
+
+      var isManualClick = false;
+
+
+
+      var manualClickTimer = null;
+
+
+
+      var chipContainer = document.getElementById('servicesMobileChips');
+
+
+
+
+
+
+
+      mobChips.forEach(function (chip) {
+
+
+
+        chip.addEventListener('click', function () {
+
+
+
+          var targetId = this.getAttribute('data-target');
+
+
+
+          var targetEl = document.getElementById(targetId);
+
+
+
+          if (targetEl) {
+
+
+
+            isManualClick = true;
+
+
+
+            clearTimeout(manualClickTimer);
+
+
+
+            manualClickTimer = setTimeout(function () { isManualClick = false; }, 850);
+
+
+
+
+
+
+
+            mobChips.forEach(function (c) { c.classList.remove('active'); });
+
+
+
+            this.classList.add('active');
+
+
+
+
+
+
+
+            // Scroll active chip horizontally within its container
+
+
+
+            if (chipContainer) {
+
+
+
+              var targetLeft = this.offsetLeft - (chipContainer.clientWidth / 2) + (this.clientWidth / 2);
+
+
+
+              chipContainer.scrollTo({ left: targetLeft, behavior: 'smooth' });
+
+
+
+            }
+
+
+
+
+
+
+
+            // Scroll window vertically to the target card
+
+
+
+            var headerOffset = 95; // Accounts for top navbar + sticky chips bar
+
+
+
+            var elementPosition = targetEl.getBoundingClientRect().top;
+
+
+
+            var offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+
+
+            window.scrollTo({
+
+
+
+              top: offsetPosition,
+
+
+
+              behavior: 'smooth'
+
+
+
+            });
+
+
+
+          }
+
+
+
+        });
+
+
+
+      });
+
+
+
+
+
+
+
+      // Alternating Left / Right reveal on scroll (Mobile)
+
+
+
+      if ('IntersectionObserver' in window) {
+
+
+
+        var revealObserver = new IntersectionObserver(function (entries, obs) {
+
+
+
+          entries.forEach(function (entry) {
+
+
+
+            if (entry.isIntersecting) {
+
+
+
+              entry.target.classList.add('is-revealed');
+
+
+
+              obs.unobserve(entry.target);
+
+
+
+            }
+
+
+
+          });
+
+
+
+        }, {
+
+
+
+          root: null,
+
+
+
+          rootMargin: '0px 0px -30px 0px',
+
+
+
+          threshold: 0.10
+
+
+
+        });
+
+
+
+
+
+
+
+        accPanels.forEach(function (panel) {
+
+
+
+          revealObserver.observe(panel);
+
+
+
+        });
+
+
+
+      } else {
+
+
+
+        accPanels.forEach(function (panel) {
+
+
+
+          panel.classList.add('is-revealed');
+
+
+
+        });
+
+
+
+      }
+
+
+
+
+
+
+
+      // Mobile IntersectionObserver on Scroll (Highlights & syncs chip without touching window scroll)
+
+
+
+      if ('IntersectionObserver' in window && window.innerWidth < 768) {
+
+
+
+        var serviceObserver = new IntersectionObserver(function (entries) {
+
+
+
+          if (isManualClick) return; // Do not interrupt manual clicks
+
+
+
+
+
+
+
+          entries.forEach(function (entry) {
+
+
+
+            if (entry.isIntersecting) {
+
+
+
+              var panelId = entry.target.id;
+
+
+
+              accPanels.forEach(function (p) { p.classList.remove('is-in-view'); });
+
+
+
+              entry.target.classList.add('is-in-view');
+
+
+
+
+
+
+
+              mobChips.forEach(function (chip) {
+
+
+
+                if (chip.getAttribute('data-target') === panelId) {
+
+
+
+                  chip.classList.add('active');
+
+
+
+                  // Safely scroll ONLY the horizontal chip container, NEVER the window!
+
+
+
+                  if (chipContainer) {
+
+
+
+                    var targetLeft = chip.offsetLeft - (chipContainer.clientWidth / 2) + (chip.clientWidth / 2);
+
+
+
+                    chipContainer.scrollTo({ left: targetLeft, behavior: 'smooth' });
+
+
+
+                  }
+
+
+
+                } else {
+
+
+
+                  chip.classList.remove('active');
+
+
+
+                }
+
+
+
+              });
+
+
+
+            }
+
+
+
+          });
+
+
+
+        }, {
+
+
+
+          root: null,
+
+
+
+          rootMargin: '-20% 0px -40% 0px',
+
+
+
+          threshold: 0.15
+
+
+
+        });
+
+
+
+
+
+
+
+        accPanels.forEach(function (panel) {
+
+
+
+          serviceObserver.observe(panel);
+
+
+
+        });
+
+
+
+      }
+
+
+
+    });
+
+
+
+
+
+
+
+
+
+
+
+// ==========================================================================
+
+
+
+// 3. MOTION & ANIMATION SUITE (ACROW DZ B2B INDUSTRIAL PRESTIGE)
+
+
+
+// ==========================================================================
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+
+
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+
+
+
+
+
+  // ------------------------------------------------------------------------
+
+
+
+  // B. LIVE STAT COUNTERS (ANIMATION AU SCROLL SANS JANK)
+
+
+
+  // ------------------------------------------------------------------------
+
+
+
+  const statCounters = document.querySelectorAll('.stat-counter');
+
+
+
+  if (statCounters.length > 0) {
+
+
+
+    function formatNumber(num, format) {
+
+
+
+      if (format === 'space') {
+
+
+
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+
+
+
+      }
+
+
+
+      return num.toString();
+
+
+
+    }
+
+
+
+
+
+
+
+    function animateCounter(el) {
+
+
+
+      const target = parseInt(el.getAttribute('data-target'), 10);
+
+
+
+      if (isNaN(target)) return;
+
+
+
+
+
+
+
+      const start = parseInt(el.getAttribute('data-start') || '0', 10);
+
+
+
+      const duration = parseInt(el.getAttribute('data-duration') || '1800', 10);
+
+
+
+      const format = el.getAttribute('data-format') || '';
+
+
+
+      const prefix = el.getAttribute('data-prefix') || '';
+
+
+
+      const suffix = el.getAttribute('data-suffix') || '';
+
+
+
+
+
+
+
+      if (prefersReducedMotion) {
+
+
+
+        el.textContent = prefix + formatNumber(target, format) + suffix;
+
+
+
+        return;
+
+
+
+      }
+
+
+
+
+
+
+
+      let startTime = null;
+
+
+
+
+
+
+
+      function step(timestamp) {
+
+
+
+        if (!startTime) startTime = timestamp;
+
+
+
+        const elapsed = timestamp - startTime;
+
+
+
+        const progress = Math.min(elapsed / duration, 1);
+
+
+
+
+
+
+
+        // Ease out expo for snappy, high-end deceleration
+
+
+
+        const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+
+
+
+        const current = Math.round(start + (target - start) * ease);
+
+
+
+
+
+
+
+        el.textContent = prefix + formatNumber(current, format) + suffix;
+
+
+
+
+
+
+
+        if (progress < 1) {
+
+
+
+          window.requestAnimationFrame(step);
+
+
+
+        } else {
+
+
+
+          el.textContent = prefix + formatNumber(target, format) + suffix;
+
+
+
+        }
+
+
+
+      }
+
+
+
+
+
+
+
+      window.requestAnimationFrame(step);
+
+
+
+    }
+
+
+
+
+
+
+
+    if ('IntersectionObserver' in window) {
+
+
+
+      const counterObserver = new IntersectionObserver((entries, observer) => {
+
+
+
+        entries.forEach(entry => {
+
+
+
+          if (entry.isIntersecting) {
+
+
+
+            animateCounter(entry.target);
+
+
+
+            observer.unobserve(entry.target);
+
+
+
+          }
+
+
+
+        });
+
+
+
+      }, {
+
+
+
+        root: null,
+
+
+
+        threshold: 0.25,
+
+
+
+        rootMargin: '0px 0px -40px 0px'
+
+
+
+      });
+
+
+
+
+
+
+
+      statCounters.forEach(el => counterObserver.observe(el));
+
+
+
+    } else {
+
+
+
+      statCounters.forEach(animateCounter);
+
+
+
+    }
+
+
+
+  }
+
+
+
+
+
+
+
+  // ------------------------------------------------------------------------
+
+
+
+  // C. INTERACTIVE 3D CARD TILT & SPECULAR SHINE (DESKTOP GYROSCOPE)
+
+
+
+  // ------------------------------------------------------------------------
+
+
+
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+
+
+  if (finePointer && !prefersReducedMotion) {
+
+
+
+    const tiltCards = document.querySelectorAll('[data-tilt], .interactive-3d-card');
+
+
+
+
+
+
+
+    tiltCards.forEach(card => {
+
+
+
+      let rect = null;
+
+
+
+      let rafId = null;
+
+
+
+
+
+
+
+      function onPointerEnter() {
+
+
+
+        rect = card.getBoundingClientRect();
+
+
+
+        card.style.transition = 'transform 0.12s ease-out, box-shadow 0.2s ease, border-color 0.2s ease';
+
+
+
+      }
+
+
+
+
+
+
+
+      function onPointerMove(e) {
+
+
+
+        if (!rect) rect = card.getBoundingClientRect();
+
+
+
+        const clientX = e.clientX;
+
+
+
+        const clientY = e.clientY;
+
+
+
+
+
+
+
+        if (rafId) cancelAnimationFrame(rafId);
+
+
+
+        rafId = requestAnimationFrame(() => {
+
+
+
+          const x = clientX - rect.left;
+
+
+
+          const y = clientY - rect.top;
+
+
+
+
+
+
+
+          const normX = (x / rect.width) - 0.5;
+
+
+
+          const normY = (y / rect.height) - 0.5;
+
+
+
+
+
+
+
+          const rotateX = (-normY * 10).toFixed(2);
+
+
+
+          const rotateY = (normX * 10).toFixed(2);
+
+
+
+
+
+
+
+          card.style.setProperty('--specular-x', x + 'px');
+
+
+
+          card.style.setProperty('--specular-y', y + 'px');
+
+
+
+          card.style.transform = 'perspective(900px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) translateY(-5px) scale3d(1.015, 1.015, 1.015)';
+
+
+
+        });
+
+
+
+      }
+
+
+
+
+
+
+
+      function onPointerLeave() {
+
+
+
+        if (rafId) cancelAnimationFrame(rafId);
+
+
+
+        card.style.transition = 'transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease';
+
+
+
+        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px) scale3d(1, 1, 1)';
+
+
+
+        rect = null;
+
+
+
+      }
+
+
+
+
+
+
+
+      card.addEventListener('pointerenter', onPointerEnter, { passive: true });
+
+
+
+      card.addEventListener('pointermove', onPointerMove, { passive: true });
+
+
+
+      card.addEventListener('pointerleave', onPointerLeave, { passive: true });
+
+
+
+    });
+
+
+
+  }
+
+
+
+
+
+
+
+  // ------------------------------------------------------------------------
+
+
+
+  // D. BUTTER-SMOOTH INTERNAL ANCHOR NAVIGATION (OFFSET-COMPENSATED)
+
+
+
+  // ------------------------------------------------------------------------
+
+
+
+  document.querySelectorAll('a[href^="#"]:not([href="#"]):not([data-bs-toggle])').forEach(anchor => {
+
+
+
+    anchor.addEventListener('click', function (e) {
+
+
+
+      const href = this.getAttribute('href');
+
+
+
+      if (!href || href === '#') return;
+
+
+
+
+
+
+
+      const targetEl = document.querySelector(href);
+
+
+
+      if (targetEl) {
+
+
+
+        e.preventDefault();
+
+
+
+        const header = document.getElementById('siteHeader');
+
+
+
+        const headerHeight = header ? header.offsetHeight : 80;
+
+
+
+        const targetPos = targetEl.getBoundingClientRect().top + window.scrollY - (headerHeight - 2);
+
+
+
+
+
+
+
+        window.scrollTo({
+
+
+
+          top: Math.max(0, targetPos),
+
+
+
+          behavior: prefersReducedMotion ? 'auto' : 'smooth'
+
+
+
+        });
+
+
+
+
+
+
+
+        // Update URL hash cleanly
+
+
+
+        if (history.pushState) {
+
+
+
+          history.pushState(null, null, href);
+
+
+
+        }
+
+
+
+      }
+
+
+
+    });
+
+
+
+  });
+
+
+
+});
+
+
+
+/* Liaison bouton HUD "Feuilleter le catalogue 3D" -> livre actif */
+document.addEventListener('DOMContentLoaded', () => {
+  const openActiveBtn = document.getElementById('kioskOpenActiveBtn');
+  if (openActiveBtn) {
+    openActiveBtn.addEventListener('click', () => {
+      const activeBook = document.querySelector('#kioskStageTrack .kiosk-book-card.is-active');
+      if (activeBook) {
+        activeBook.click();
+      }
+    });
+  }
+});
+
+
+/* ==========================================================================
+   SMOOTH CARD SCROLL REVEAL (FAST, STAGGERED, ZERO BLANK SECTIONS)
+   ========================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const targets = document.querySelectorAll(
+    '.corporate-compact-card, .service-acc-panel, .kiosk-hud-podium, .zen-proj-card, .faq-support-card, .faq-modern-item, .contact-quick-clean, .contact-card-box'
+  );
+
+  if (!targets.length || prefersReduced || !('IntersectionObserver' in window)) {
+    return;
+  }
+
+  targets.forEach((el, idx) => {
+    // Alternate Left / Right slide-in direction
+    if (idx % 2 === 1) {
+      el.classList.add('acrow-reveal-right');
+    }
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95) {
+      el.classList.add('acrow-card-reveal', 'is-visible');
+    } else {
+      el.classList.add('acrow-card-reveal');
+      el.style.transitionDelay = `${(idx % 4) * 45}ms`;
+    }
+  });
+
+  const revealObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.05,
+    rootMargin: '40px 0px 40px 0px'
+  });
+
+  targets.forEach(el => {
+    if (!el.classList.contains('is-visible')) {
+      revealObserver.observe(el);
+    }
+  });
+
+  // Ensure Bento project cards revealed on slide/filter changes are always visible
+  const projetsSection = document.getElementById('projets');
+  if (projetsSection) {
+    projetsSection.addEventListener('click', (e) => {
+      if (e.target.closest('.zen-proj-chip, .zen-bento-arrow, .zen-bento-dot')) {
+        projetsSection.querySelectorAll('.zen-proj-card').forEach(c => {
+          c.classList.add('is-visible');
+        });
+      }
+    });
+  }
+});
