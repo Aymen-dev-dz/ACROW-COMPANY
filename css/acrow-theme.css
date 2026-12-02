@@ -2487,6 +2487,19 @@
       .zen-proj-title {
         font-size: 1.12rem;
       }
+      .zen-proj-client-badge {
+        max-width: calc(100% - 148px);
+        padding: 4px 8px 4px 6px;
+        gap: 5px;
+      }
+      .zen-proj-client-name {
+        font-size: 0.68rem;
+        letter-spacing: 0.3px;
+      }
+      .zen-proj-top-badge {
+        padding: 5px 10px;
+        font-size: 0.66rem;
+      }
       .zen-proj-filter-bar {
         display: flex;
         flex-wrap: nowrap;
