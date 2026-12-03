@@ -24,6 +24,15 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer((req, res) => {
+  if (req.method === 'POST') {
+    req.resume();
+    req.on('end', () => {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end('{"ok":true}');
+    });
+    return;
+  }
+
   let reqUrl = decodeURI(req.url.split('?')[0]);
   if (reqUrl === '/' || reqUrl === '') {
     reqUrl = '/index.html';

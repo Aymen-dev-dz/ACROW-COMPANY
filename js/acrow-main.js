@@ -3698,90 +3698,63 @@
 
 
 
-      // 5. Contact Form submission handler
-
-
-
+      // 5. Contact Form real submission handler (Netlify Forms + WhatsApp quick confirmation)
       const contactForm = document.getElementById("contactFormHome");
-
-
-
       const contactSuccess = document.getElementById("contactSuccessMsg");
-
-
+      const contactSuccessExtra = document.getElementById("contactSuccessExtra");
+      const contactError = document.getElementById("contactErrorMsg");
 
       if (contactForm) {
-
-
-
-        contactForm.addEventListener("submit", (e) => {
-
-
-
+        contactForm.addEventListener("submit", async (e) => {
           e.preventDefault();
-
-
-
           const btn = contactForm.querySelector('button[type="submit"]');
-
-
-
           const orig = btn.innerHTML;
-
-
+          if (contactError) contactError.classList.add("d-none");
+          if (contactSuccess) contactSuccess.classList.add("d-none");
 
           btn.disabled = true;
-
-
-
           btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Envoi en cours...';
 
+          const formData = new FormData(contactForm);
+          const payload = {
+            name: (formData.get("name") || "").toString().trim(),
+            company: (formData.get("company") || "").toString().trim(),
+            phone: (formData.get("phone") || "").toString().trim(),
+            subject: (formData.get("subject") || "").toString().trim(),
+            message: (formData.get("message") || "").toString().trim()
+          };
 
+          try {
+            const resp = await fetch("/", {
+              method: "POST",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: new URLSearchParams(formData).toString()
+            });
 
-
-
-
-
-          setTimeout(() => {
-
-
-
-            btn.disabled = false;
-
-
-
-            btn.innerHTML = orig;
-
-
-
-            if (contactSuccess) {
-
-
-
-              contactSuccess.classList.remove("d-none");
-
-
-
-              setTimeout(() => contactSuccess.classList.add("d-none"), 6000);
-
-
-
+            if (!resp.ok) {
+              throw new Error(`HTTP ${resp.status}`);
             }
 
+            if (contactSuccessExtra) {
+              const waSummary = `Bonjour ACROW DZ,%0AJe suis *${encodeURIComponent(payload.name)}*${payload.company ? ` (${encodeURIComponent(payload.company)})` : ''}.%0ASujet : ${encodeURIComponent(payload.subject)}%0ATél : ${encodeURIComponent(payload.phone)}%0A${encodeURIComponent(payload.message)}`;
+              contactSuccessExtra.innerHTML = `<a href="https://wa.me/21328230945?text=${waSummary}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success rounded-pill fw-bold px-3 py-1"><i class="bi bi-whatsapp me-1"></i> Confirmer en direct sur WhatsApp</a>`;
+            }
 
-
+            if (contactSuccess) {
+              contactSuccess.classList.remove("d-none");
+              contactSuccess.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
             contactForm.reset();
-
-
-
-          }, 1000);
-
-
-
+          } catch (err) {
+            if (contactError) {
+              contactError.classList.remove("d-none");
+              contactError.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = orig;
+          }
         });
-
-
-
       }
 
 

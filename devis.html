@@ -459,6 +459,7 @@
           <li class="nav-item"><a class="nav-link" href="index.html#produits">Produits</a></li>
           <li class="nav-item"><a class="nav-link" href="index.html#projets">Projets</a></li>
           <li class="nav-item"><a class="nav-link" href="index.html#clients">Clients</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#faq">FAQ</a></li>
           <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
         </ul>
         <a href="devis.html" class="btn ms-lg-3 rounded-pill px-4 py-2 fw-bold text-white" style="background:#cc0000; box-shadow:0 6px 18px rgba(204,0,0,0.25); font-size:0.84rem;">
@@ -481,20 +482,27 @@
         </div>
         <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
           <div class="d-inline-flex flex-column gap-2 text-start bg-white text-dark p-3 rounded-4 shadow">
-            <div class="d-flex align-items-center gap-2">
+            <a href="tel:+21328230945" class="d-flex align-items-center gap-2 text-decoration-none text-dark">
+              <i class="bi bi-telephone-fill text-danger fs-4"></i>
+              <div>
+                <small class="text-muted d-block">Ligne Directe Commerciale</small>
+                <strong class="text-primary">+213 28 23 09 45</strong>
+              </div>
+            </a>
+            <a href="mailto:acrow-dz@acrow.co" class="d-flex align-items-center gap-2 border-top pt-2 text-decoration-none text-dark">
               <i class="bi bi-envelope-fill text-danger fs-4"></i>
               <div>
                 <small class="text-muted d-block">Email Commercial</small>
-                <strong>acrow-dz@acrow.co</strong>
+                <strong class="text-primary">acrow-dz@acrow.co</strong>
               </div>
-            </div>
-            <div class="d-flex align-items-center gap-2 border-top pt-2">
+            </a>
+            <a href="https://wa.me/21328230945?text=Bonjour%20ACROW%20DZ,%20je%20souhaite%20obtenir%20un%20devis" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center gap-2 border-top pt-2 text-decoration-none text-dark">
               <i class="bi bi-whatsapp text-success fs-4"></i>
               <div>
                 <small class="text-muted d-block">WhatsApp Commercial</small>
-                <strong>Chat en direct</strong>
+                <strong class="text-success">Chat en direct</strong>
               </div>
-            </div>
+            </a>
           </div>
         </div>
       </div>
@@ -514,53 +522,62 @@
             Veuillez renseigner les éléments techniques ci-dessous. Notre bureau d'études étudiera votre demande et vous répondra sous 24h ouvrées.
           </p>
 
-          <!-- Feedback notification container -->
+          <!-- Feedback notification containers -->
           <div id="devisAlertBox" class="alert alert-success d-none rounded-4 shadow-sm" role="alert">
-            <div class="d-flex align-items-center">
-              <i class="bi bi-check-circle-fill fs-3 me-3 text-success"></i>
+            <div class="d-flex align-items-start gap-3">
+              <i class="bi bi-check-circle-fill fs-3 text-success"></i>
               <div>
                 <h3 class="h5 alert-heading fw-bold mb-1">Votre demande a été enregistrée avec succès !</h3>
-                <p class="mb-0">Nos ingénieurs technico-commerciaux vous contacteront avec une proposition chiffrée détaillée.</p>
+                <p class="mb-2">Nos ingénieurs technico-commerciaux vous contacteront sous 24h ouvrées avec une proposition chiffrée détaillée.</p>
+                <div id="devisAlertExtra"></div>
               </div>
             </div>
           </div>
 
-          <form id="devisMainForm" action="#" method="POST" enctype="multipart/form-data">
+          <div id="devisErrorBox" class="alert alert-warning d-none rounded-4 shadow-sm" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> L'envoi réseau a échoué. Transférez votre demande directement par <a href="https://wa.me/21328230945?text=Bonjour%20ACROW%20DZ,%20je%20souhaite%20un%20devis" target="_blank" rel="noopener noreferrer" class="fw-bold text-success">WhatsApp</a> ou appelez le <a href="tel:+21328230945" class="fw-bold text-primary">+213 28 23 09 45</a>.
+          </div>
+
+          <form id="devisMainForm" name="devis" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
+            <input type="hidden" name="form-name" value="devis">
+            <p class="d-none">
+              <label>Ne pas remplir : <input name="bot-field"></label>
+            </p>
             
             <!-- Type de Prestation (5 Pôles Officiels ACROW DZ) -->
             <div class="mb-4">
               <label class="form-label d-block">Type de prestation souhaitée *</label>
               <div class="row g-2">
                 <div class="col-12 col-sm-6 col-lg-4">
-                  <input type="radio" name="prestation" id="prest_mfg" value="Metal Formwork & Scaffolding Manufacturing" class="option-card-input" checked>
+                  <input type="radio" name="prestation" id="prest_mfg" value="Fabrication Métallique" class="option-card-input" checked>
                   <label for="prest_mfg" class="option-card-label">
                     <i class="bi bi-hammer text-danger fs-5"></i>
                     <span>Fabrication Métallique</span>
                   </label>
                 </div>
                 <div class="col-12 col-sm-6 col-lg-4">
-                  <input type="radio" name="prestation" id="prest_etude" value="Engineering & Project Analysis" class="option-card-input">
+                  <input type="radio" name="prestation" id="prest_etude" value="Bureau d'Études &amp; Calculs" class="option-card-input">
                   <label for="prest_etude" class="option-card-label">
                     <i class="bi bi-compass-fill text-primary fs-5"></i>
                     <span>Bureau d'Études</span>
                   </label>
                 </div>
                 <div class="col-12 col-sm-6 col-lg-4">
-                  <input type="radio" name="prestation" id="prest_install" value="Innovative System Solutions & Installation" class="option-card-input">
+                  <input type="radio" name="prestation" id="prest_install" value="Montage sur Site" class="option-card-input">
                   <label for="prest_install" class="option-card-label">
                     <i class="bi bi-gear-wide-connected text-success fs-5"></i>
                     <span>Montage sur Site</span>
                   </label>
                 </div>
                 <div class="col-12 col-sm-6 col-lg-6">
-                  <input type="radio" name="prestation" id="prest_sales_rental" value="Sales & Rental Services" class="option-card-input">
+                  <input type="radio" name="prestation" id="prest_sales_rental" value="Vente &amp; Location Matériel" class="option-card-input">
                   <label for="prest_sales_rental" class="option-card-label">
                     <i class="bi bi-cart-check text-primary fs-5"></i>
                     <span>Vente &amp; Location Matériel</span>
                   </label>
                 </div>
                 <div class="col-12 col-lg-6">
-                  <input type="radio" name="prestation" id="prest_maint" value="Maintenance & Reconditioning" class="option-card-input">
+                  <input type="radio" name="prestation" id="prest_maint" value="Maintenance &amp; Reconditionnement" class="option-card-input">
                   <label for="prest_maint" class="option-card-label">
                     <i class="bi bi-arrow-repeat fs-5" style="color: #b45309;"></i>
                     <span>Maintenance &amp; Reconditionnement</span>
@@ -722,26 +739,34 @@
         <!-- Coordonnées Card -->
         <div class="info-card">
           <h3 class="h5 fw-bold text-primary mb-3">
-            <i class="bi bi-geo-alt-fill text-danger me-2"></i>Siège & Parc Matériel
+            <i class="bi bi-geo-alt-fill text-danger me-2"></i>Siège &amp; Dépôt Matériel
           </h3>
           <p class="text-muted small mb-3">
-            Venez découvrir nos équipements et échanger avec nos experts directement à notre siège.
+            Venez découvrir nos équipements et échanger avec nos experts directement à notre siège ou au dépôt.
           </p>
+          <div class="mb-2">
+            <strong class="d-block text-dark">Siège Social (Alger) :</strong>
+            <span class="text-muted small">Cité des Travailleurs, Lot n°9 Groupe 2, 16033 Dar El Beïda, Alger</span>
+          </div>
           <div class="mb-3">
-            <strong class="d-block text-dark">Adresse :</strong>
-            <span class="text-muted small">Cité des Travailleurs, lot n°9 groupe 2, 16033 Dar El Beida, Alger, Algérie</span>
+            <strong class="d-block text-dark">Dépôt &amp; Atelier (10 000 m²) :</strong>
+            <span class="text-muted small">Khemis El Khechna, Boumerdès (Accès Autoroute Est-Ouest)</span>
           </div>
           <div class="mb-3">
             <strong class="d-block text-dark">Téléphone standard :</strong>
-            <span class="text-muted small">Standard accessible via WhatsApp</span>
+            <a href="tel:+21328230945" class="text-primary fw-bold text-decoration-none">
+              <i class="bi bi-telephone-fill text-danger me-1"></i> +213 28 23 09 45
+            </a>
           </div>
           <div class="mb-3">
             <strong class="d-block text-dark">Email commercial :</strong>
-            <a href="mailto:acrow-dz@acrow.co" class="text-primary text-decoration-none">acrow-dz@acrow.co</a>
+            <a href="mailto:acrow-dz@acrow.co" class="text-primary fw-bold text-decoration-none">
+              <i class="bi bi-envelope-fill text-danger me-1"></i> acrow-dz@acrow.co
+            </a>
           </div>
 
           <div class="d-grid mt-3">
-            <a href="https://wa.me/21328230945?text=Bonjour%20ACROW%20DZ,%20je%20souhaite%20obtenir%20un%20devis" target="_blank" class="btn-whatsapp-direct justify-content-center">
+            <a href="https://wa.me/21328230945?text=Bonjour%20ACROW%20DZ,%20je%20souhaite%20obtenir%20un%20devis" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-direct justify-content-center">
               <i class="bi bi-whatsapp fs-5"></i> Échanger sur WhatsApp
             </a>
           </div>
@@ -780,35 +805,54 @@
           <h3 class="h6 text-uppercase fw-bold mb-3" style="color: #f87171;">Navigation</h3>
           <ul class="list-unstyled d-flex flex-column gap-2 small">
             <li><a href="index.html#hero" class="footer-link">Accueil</a></li>
+            <li><a href="index.html#about" class="footer-link">À propos</a></li>
             <li><a href="index.html#services" class="footer-link">Services</a></li>
-            <li><a href="index.html#produits" class="footer-link">Produits</a></li>
-            <li><a href="index.html#produits" class="footer-link">E-Books (20)</a></li>
-            <li><a href="index.html#projets" class="footer-link">Projets</a></li>
+            <li><a href="index.html#produits" class="footer-link">Produits (20)</a></li>
+            <li><a href="index.html#projets" class="footer-link">Projets Réalisés</a></li>
+            <li><a href="index.html#faq" class="footer-link">FAQ</a></li>
             <li><a href="index.html#contact" class="footer-link">Contact</a></li>
           </ul>
         </div>
 
         <div class="col-md-3">
           <h3 class="h6 text-uppercase fw-bold mb-3" style="color: #f87171;">Coordonnées</h3>
-          <p class="small mb-2"><i class="bi bi-geo-alt-fill me-2" style="color: #f87171;"></i>Cité des Travailleurs, lot n°9 groupe 2, 16033 Dar El Beida, Alger</p>
-          <p class="small mb-2"><i class="bi bi-envelope-fill me-2" style="color: #f87171;"></i>acrow-dz@acrow.co</p>
-          <p class="small mb-2"><i class="bi bi-whatsapp me-2" style="color: #4ade80;"></i>Assistance WhatsApp</p>
+          <p class="small mb-2">
+            <i class="bi bi-geo-alt-fill me-2" style="color: #f87171;"></i>Cité des Travailleurs, Lot&nbsp;n°9 Groupe&nbsp;2, 16033 Dar El Beïda, Alger
+          </p>
+          <p class="small mb-2">
+            <i class="bi bi-telephone-fill me-2" style="color: #f87171;"></i>
+            <a href="tel:+21328230945" class="text-white text-decoration-none fw-bold">+213 28 23 09 45</a>
+          </p>
+          <p class="small mb-2">
+            <i class="bi bi-envelope-fill me-2" style="color: #f87171;"></i>
+            <a href="mailto:acrow-dz@acrow.co" class="text-white text-decoration-none">acrow-dz@acrow.co</a>
+          </p>
+          <p class="small mb-2">
+            <i class="bi bi-whatsapp me-2" style="color: #4ade80;"></i>
+            <a href="https://wa.me/21328230945" target="_blank" rel="noopener noreferrer" class="text-white text-decoration-none">Assistance WhatsApp</a>
+          </p>
         </div>
 
         <div class="col-md-3">
           <h3 class="h6 text-uppercase fw-bold mb-3" style="color: #f87171;">Suivez-nous</h3>
-          <div class="d-flex gap-2">
-            <a href="https://www.facebook.com/acrow.co" target="_blank" class="social-icon"><i class="bi bi-facebook"></i></a>
-            <a href="https://www.linkedin.com/company/acrow-formwork/" target="_blank" class="social-icon"><i class="bi bi-linkedin"></i></a>
-            <a href="https://www.instagram.com/acrowmisr/?hl=en" target="_blank" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <a href="https://www.facebook.com/acrow.co" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook ACROW DZ"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.linkedin.com/company/acrow-formwork/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn ACROW DZ"><i class="bi bi-linkedin"></i></a>
+            <a href="https://www.instagram.com/acrowmisr/?hl=en" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram ACROW DZ"><i class="bi bi-instagram"></i></a>
+            <a href="https://wa.me/21328230945" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="WhatsApp ACROW DZ"><i class="bi bi-whatsapp"></i></a>
+          </div>
+          <div class="d-flex flex-wrap gap-2 small">
+            <a href="https://www.google.com/maps/search/?api=1&query=ACROW+DZ+Cité+des+Travailleurs+Dar+El+Beida+Alger" target="_blank" rel="noopener noreferrer" class="footer-link"><i class="bi bi-map-fill me-1 text-danger"></i>Maps Siège</a>
+            <span class="opacity-50">·</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Khemis+El+Khechna+Boumerdes+Algerie" target="_blank" rel="noopener noreferrer" class="footer-link"><i class="bi bi-buildings-fill me-1 text-danger"></i>Maps Dépôt</a>
           </div>
         </div>
       </div>
 
       <hr class="my-4" style="border-color: rgba(255,255,255,0.15)">
-      <div class="d-flex flex-wrap justify-content-between align-items-center small opacity-75">
-        <div>&copy; 2026 ACROW DZ — Tous droits réservés.</div>
-        <div>Normes de fabrication EN &amp; ISO certifiées.</div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center small opacity-75 gap-2">
+        <div>&copy; 2012 – 2026 ACROW DZ — Tous droits réservés. &nbsp;·&nbsp; Normes EN &amp; ISO certifiées.</div>
+        <div><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="text-white text-decoration-none">Haut de page <i class="bi bi-arrow-up-circle ms-1"></i></a></div>
       </div>
     </div>
   </footer>
@@ -854,26 +898,49 @@
       });
     }
 
-    // Form submission simulation
+    // Real Form Submission (Netlify Forms + WhatsApp confirmation link)
     const form = document.getElementById('devisMainForm');
     const alertBox = document.getElementById('devisAlertBox');
+    const alertExtra = document.getElementById('devisAlertExtra');
+    const errorBox = document.getElementById('devisErrorBox');
 
     if (form) {
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const btn = form.querySelector('button[type="submit"]');
         const origText = btn.innerHTML;
-        btn.disabled = true;
-        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Traitement en cours...';
+        if (errorBox) errorBox.classList.add('d-none');
+        if (alertBox) alertBox.classList.add('d-none');
 
-        setTimeout(() => {
-          btn.disabled = false;
-          btn.innerHTML = origText;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Envoi en cours...';
+
+        const fd = new FormData(form);
+        const summaryText = `Bonjour ACROW DZ,%0ADemande de Devis (%23Site):%0A- Prestation : ${encodeURIComponent(fd.get('prestation') || '')}%0A- Nom : ${encodeURIComponent(fd.get('name') || '')} (${encodeURIComponent(fd.get('company') || '')})%0A- Tél : ${encodeURIComponent(fd.get('phone') || '')}%0A- Matériel : ${encodeURIComponent(fd.get('materiel') || '')}%0A- Chantier : ${encodeURIComponent(fd.get('destination') || '')}%0A- Quantité : ${encodeURIComponent(fd.get('quantite') || '')}`;
+
+        try {
+          const resp = await fetch('/', {
+            method: 'POST',
+            body: fd
+          });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+
+          if (alertExtra) {
+            alertExtra.innerHTML = `<a href="https://wa.me/21328230945?text=${summaryText}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success rounded-pill fw-bold px-3 py-1"><i class="bi bi-whatsapp me-1"></i> Doubler ma demande sur WhatsApp</a>`;
+          }
           alertBox.classList.remove('d-none');
           alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
           form.reset();
           if (fileSelectedName) fileSelectedName.classList.add('d-none');
-        }, 1200);
+        } catch (err) {
+          if (errorBox) {
+            errorBox.classList.remove('d-none');
+            errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origText;
+        }
       });
     }
   </script>
