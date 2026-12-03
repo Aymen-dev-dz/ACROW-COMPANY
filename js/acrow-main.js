@@ -526,7 +526,7 @@
 
 
 
-            cover: "assets/images/ebook-covers/acrow-product-range-cover.jpg",
+            cover: "assets/images/ebook-covers/acrow-product-range-cover.webp",
 
 
 
@@ -590,7 +590,7 @@
 
 
 
-            cover: "assets/images/ebook-covers/acrow-aludeck-slab-system-cover.jpg",
+            cover: "assets/images/ebook-covers/acrow-aludeck-slab-system-cover.webp",
 
 
 
@@ -718,7 +718,7 @@
 
 
 
-            cover: "assets/images/ebook-covers/acrow-eco-form-cover.jpg",
+            cover: "assets/images/ebook-covers/acrow-eco-form-cover.webp",
 
 
 
@@ -782,7 +782,7 @@
 
 
 
-            cover: "assets/images/ebook-covers/acrow-big-steel-panel-cover.jpg",
+            cover: "assets/images/ebook-covers/acrow-big-steel-panel-cover.webp",
 
 
 
@@ -1102,7 +1102,7 @@
 
 
 
-            cover: "assets/images/ebook-covers/acrow-circular-column-cover.jpg",
+            cover: "assets/images/ebook-covers/acrow-circular-column-cover.webp",
 
 
 
@@ -1230,7 +1230,7 @@
 
 
 
-            cover: "assets/images/ebook-covers/acrow-ring-lock-system-cover.jpg",
+            cover: "assets/images/ebook-covers/acrow-ring-lock-system-cover.webp",
 
 
 
@@ -1294,7 +1294,7 @@
 
 
 
-            cover: "assets/images/ebook-covers/acrow-combishore-system-cover.jpg",
+            cover: "assets/images/ebook-covers/acrow-combishore-system-cover.webp",
 
 
 
@@ -1422,7 +1422,7 @@
 
 
 
-            cover: "assets/images/ebook-covers/acrow-bridge-table-form-cover.jpg",
+            cover: "assets/images/ebook-covers/acrow-bridge-table-form-cover.webp",
 
 
 
@@ -1486,7 +1486,7 @@
 
 
 
-            cover: "assets/images/ebook-covers/acrow-prop-table-form-cover.jpg",
+            cover: "assets/images/ebook-covers/acrow-prop-table-form-cover.webp",
 
 
 
@@ -1550,7 +1550,7 @@
 
 
 
-            cover: "assets/images/ebook-covers/acrow-frame-system-cover.jpg",
+            cover: "assets/images/ebook-covers/acrow-frame-system-cover.webp",
 
 
 
@@ -1678,7 +1678,7 @@
 
 
 
-            cover: "assets/images/ebook-covers/acrow-alu-prop-cover.jpg",
+            cover: "assets/images/ebook-covers/acrow-alu-prop-cover.webp",
 
 
 
@@ -1803,353 +1803,185 @@
 
 
         const stageContainer = document.getElementById('kioskStageContainer');
-
-
-
         const stageTrack = document.getElementById('kioskStageTrack');
-
-
-
         const prevBtn = document.getElementById('kioskPrevBtn');
-
-
-
         const nextBtn = document.getElementById('kioskNextBtn');
-
-
-
         const filterChips = document.querySelectorAll('.kiosk-filter-chip');
-
-
-
         const dotsContainer = document.getElementById('kioskDotsContainer');
 
-
-
-
-
-
+        // Mobile Toolbar & Quick Grid Refs
+        const mobPrevBtn = document.getElementById('kioskMobPrevBtn');
+        const mobNextBtn = document.getElementById('kioskMobNextBtn');
+        const mobCount = document.getElementById('kioskMobCount');
+        const viewToggleBtn = document.getElementById('kioskViewToggleBtn');
+        const gridPanel = document.getElementById('kioskGridPanel');
 
         // HUD Elements
-
-
-
         const hudPodium = document.getElementById('kioskHudPodium');
-
-
-
         const hudIndex = document.getElementById('kioskHudIndex');
-
-
-
         const hudCat = document.getElementById('kioskHudCat');
-
-
-
         const hudNorm = document.getElementById('kioskHudNorm');
-
-
-
         const hudTitle = document.getElementById('kioskHudTitle');
-
-
-
         const hudSub = document.getElementById('kioskHudSub');
-
-
-
         const hudSpecs = document.getElementById('kioskHudSpecs');
-
-
-
+        const openActiveBtn = document.getElementById('kioskOpenActiveBtn');
+        const quickPdfBtn = document.getElementById('kioskQuickPdfBtn');
         const readBtn = document.getElementById('kioskReadBtn');
-
-
-
         const dlBtn = document.getElementById('kioskDlBtn');
-
-
-
         const quoteBtn = document.getElementById('kioskQuoteBtn');
-
-
-
-
-
-
 
         if (!stageTrack) return;
 
-
-
-
-
-
-
-        // Auto-Slide Timer Management
-
-
-
+        const isMobileMode = () => window.innerWidth <= 767;
+        let isGridMode = false;
+        let isSectionVisible = true;
         let autoSlideTimer = null;
+        const AUTOPLAY_DELAY = 4200;
 
-
-
-        const AUTOPLAY_DELAY = 3800; // 3.8s par slide
-
-
-
-
-
-
+        // Pause Auto-Slide automatically outside viewport (Desktop only)
+        if ('IntersectionObserver' in window) {
+          const visObs = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              isSectionVisible = entry.isIntersecting;
+              if (isSectionVisible && !isMobileMode() && !isGridMode) {
+                startAutoSlide();
+              } else {
+                stopAutoSlide();
+              }
+            });
+          }, { threshold: 0.05 });
+          visObs.observe(stageContainer || stageTrack);
+        }
 
         function startAutoSlide() {
-
-
-
           stopAutoSlide();
-
-
-
+          if (isMobileMode() || isGridMode || !isSectionVisible) return;
           autoSlideTimer = setInterval(() => {
-
-
-
             goToIndex(currentIndex + 1, false);
-
-
-
           }, AUTOPLAY_DELAY);
-
-
-
         }
-
-
-
-
-
-
 
         function stopAutoSlide() {
-
-
-
           if (autoSlideTimer) {
-
-
-
             clearInterval(autoSlideTimer);
-
-
-
             autoSlideTimer = null;
-
-
-
           }
-
-
-
         }
 
+        function scrollToMobileCard(idx, smooth = true) {
+          if (!isMobileMode()) return;
+          const cards = stageTrack.querySelectorAll('.kiosk-book-card');
+          const targetCard = cards[idx];
+          if (!targetCard) return;
+          const targetLeft = targetCard.offsetLeft - (stageTrack.clientWidth - targetCard.offsetWidth) / 2;
+          stageTrack.scrollTo({
+            left: Math.max(0, targetLeft),
+            behavior: smooth ? 'smooth' : 'auto'
+          });
+        }
 
-
-
-
-
-
-        // Render Coverflow Cards in DOM
-
-
-
-        function renderStage() {
-
-
-
-          filteredCatalogs = ACROW_CATALOGS.filter(c => currentCategory === 'all' || c.category === currentCategory);
-
-
-
-          if (currentIndex >= filteredCatalogs.length) currentIndex = 0;
-
-
-
-
-
-
-
-          // Render Books (SANS BANNIÈRE ROUGE, COUVERTURE NETTE & ÉPURÉE)
-
-
-
-          stageTrack.innerHTML = filteredCatalogs.map((cat, idx) => `
-
-
-
-            <div class="kiosk-book-card" data-index="${idx}" title="${cat.title}">
-
-
-
-              <div class="kiosk-book-inner">
-
-
-
-                <span class="kiosk-book-spine"></span>
-
-
-
-                <img src="${cat.cover}" alt="${cat.title}" class="kiosk-book-img" loading="lazy" />
-
-
-
-                <div class="kiosk-book-dimmer"></div>
-
-
-
+        function renderGridPanel() {
+          if (!gridPanel) return;
+          gridPanel.innerHTML = filteredCatalogs.map((cat, idx) => `
+            <button type="button" class="kiosk-grid-card" data-grid-index="${idx}">
+              <div class="kiosk-grid-thumb">
+                <img src="${cat.cover}" alt="${cat.title}" loading="eager" decoding="async" />
+                <span class="kiosk-grid-num">${String(idx + 1).padStart(2, '0')}</span>
               </div>
-
-
-
-            </div>
-
-
-
+              <div class="kiosk-grid-body">
+                <span class="kiosk-grid-cat">${cat.categoryName}</span>
+                <h4 class="kiosk-grid-title">${cat.title}</h4>
+              </div>
+            </button>
           `).join('');
 
+          gridPanel.querySelectorAll('.kiosk-grid-card').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const idx = parseInt(btn.getAttribute('data-grid-index'), 10);
+              const cat = filteredCatalogs[idx];
+              if (!cat) return;
+              currentIndex = idx;
+              updateHUD();
+              openEbookModal(cat.pdf, cat.title);
+            });
+          });
+        }
 
+        function setGridMode(enabled) {
+          isGridMode = enabled;
+          if (viewToggleBtn) {
+            viewToggleBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+            viewToggleBtn.innerHTML = enabled
+              ? '<i class="bi bi-view-stacked"></i><span>Carrousel</span>'
+              : '<i class="bi bi-grid-3x3-gap-fill"></i><span>Grille</span>';
+          }
+          if (stageContainer) stageContainer.classList.toggle('is-grid-mode', enabled);
+          if (hudPodium) hudPodium.classList.toggle('is-grid-mode', enabled);
+          if (gridPanel) {
+            gridPanel.hidden = !enabled;
+            if (enabled) renderGridPanel();
+          }
+          if (enabled) {
+            stopAutoSlide();
+          } else {
+            update3DTransforms();
+            if (isMobileMode()) scrollToMobileCard(currentIndex, false);
+            startAutoSlide();
+          }
+        }
 
+        // Render Coverflow / Mobile Snap Cards in DOM
+        function renderStage() {
+          filteredCatalogs = ACROW_CATALOGS.filter(c => currentCategory === 'all' || c.category === currentCategory);
+          if (currentIndex >= filteredCatalogs.length) currentIndex = 0;
 
+          stageTrack.innerHTML = filteredCatalogs.map((cat, idx) => `
+            <div class="kiosk-book-card" data-index="${idx}" title="${cat.title}">
+              <div class="kiosk-book-inner">
+                <span class="kiosk-book-spine"></span>
+                <img src="${cat.cover}" alt="${cat.title}" class="kiosk-book-img" loading="eager" decoding="async" />
+                <div class="kiosk-book-dimmer"></div>
+              </div>
+            </div>
+          `).join('');
 
-
-
-          // Clic sur un livre -> Affichage direct du catalogue
-
-
-
+          // Clic sur un livre -> centre si inactif, ouvre le catalogue si actif
           stageTrack.querySelectorAll('.kiosk-book-card').forEach(card => {
-
-
-
             card.addEventListener('click', () => {
-
-
-
               const idx = parseInt(card.getAttribute('data-index'), 10);
-
-
-
               const clickedCat = filteredCatalogs[idx];
-
-
-
               if (!clickedCat) return;
 
-
-
-
-
-
-
-              currentIndex = idx;
-
-
-
-              update3DTransforms();
-
-
-
-              updateHUD();
-
-
-
-              startAutoSlide();
-
-
+              if (idx !== currentIndex) {
+                goToIndex(idx, true);
+                return;
+              }
 
               openEbookModal(clickedCat.pdf, clickedCat.title);
-
-
-
             });
-
-
-
           });
 
-
-
-
-
-
-
-          // Render Dots
-
-
-
+          // Render Dots (Desktop)
           if (dotsContainer) {
-
-
-
             dotsContainer.innerHTML = filteredCatalogs.map((_, idx) => `
-
-
-
               <div class="kiosk-dot ${idx === currentIndex ? 'active' : ''}" data-index="${idx}"></div>
-
-
-
             `).join('');
 
-
-
-
-
-
-
             dotsContainer.querySelectorAll('.kiosk-dot').forEach(dot => {
-
-
-
               dot.addEventListener('click', () => {
-
-
-
                 const idx = parseInt(dot.getAttribute('data-index'), 10);
-
-
-
                 goToIndex(idx, true);
-
-
-
               });
-
-
-
             });
-
-
-
           }
 
-
-
-
-
-
-
+          if (isGridMode) renderGridPanel();
           update3DTransforms();
-
-
-
+          if (isMobileMode()) {
+            requestAnimationFrame(() => scrollToMobileCard(currentIndex, false));
+          }
           updateHUD();
-
-
-
           startAutoSlide();
-
-
-
         }
 
 
@@ -2158,462 +1990,143 @@
 
 
 
-        // Apply 3D Perspective Coordinates
-
-
-
+        // Apply 3D Perspective Coordinates (Desktop) or Native Snap Active Class (Mobile)
         function update3DTransforms() {
-
-
-
           const cards = stageTrack.querySelectorAll('.kiosk-book-card');
+          const mobile = isMobileMode();
 
+          if (mobile) {
+            cards.forEach((card, idx) => {
+              card.style.display = '';
+              card.style.transform = '';
+              card.style.zIndex = '';
+              card.style.opacity = '';
+              card.classList.remove('is-offstage');
+              card.classList.toggle('is-active', idx === currentIndex);
+            });
+            return;
+          }
 
-
-          const isMobile = window.innerWidth <= 768;
-
-
-
-          const isTablet = window.innerWidth > 768 && window.innerWidth <= 992;
-
-
-
-          
-
-
-
-          const xStep = isMobile ? 86 : (isTablet ? 115 : 150);
-
-
-
-          const zStep = isMobile ? -35 : -65;
-
-
-
-          const rotateAngle = isMobile ? 24 : 38;
-
-
-
-
-
-
+          const isTablet = window.innerWidth > 767 && window.innerWidth <= 992;
+          const xStep = isTablet ? 115 : 150;
+          const zStep = -65;
+          const rotateAngle = 38;
 
           cards.forEach((card, idx) => {
-
-
-
             const diff = idx - currentIndex;
-
-
-
             const absDiff = Math.abs(diff);
-
-
-
-
-
-
-
-            // Sur mobile: N'afficher que 3 livres (centre + 1 gauche + 1 droite) pour éviter tout débordement d'écran
-
-
-
-            const maxDiff = isMobile ? 1 : 2;
-
-
-
-            if (absDiff > maxDiff) {
-
-
-
-              card.style.display = 'none';
-
-
-
-              card.classList.remove('is-active');
-
-
-
-              return;
-
-
-
-            }
-
-
-
-
-
-
 
             card.style.display = 'block';
 
+            if (absDiff > 2) {
+              card.classList.add('is-offstage');
+              card.classList.remove('is-active');
+              const sign = diff < 0 ? -1 : 1;
+              const edgeX = sign * (3 * xStep + 50);
+              card.style.transform = `translate3d(${edgeX}px, 0, ${3 * zStep}px) rotateY(${diff < 0 ? rotateAngle : -rotateAngle}deg) scale(0.75)`;
+              card.style.zIndex = '1';
+              card.style.opacity = '0';
+              return;
+            }
 
-
-
-
-
+            card.classList.remove('is-offstage');
 
             if (diff === 0) {
-
-
-
-              // Active Center Book
-
-
-
               card.classList.add('is-active');
-
-
-
-              card.style.transform = isMobile 
-
-
-
-                ? 'translate3d(0, 0, 50px) rotateY(0deg) scale(1.06)'
-
-
-
-                : 'translate3d(0, 0, 100px) rotateY(0deg) scale(1.06)';
-
-
-
+              card.style.transform = 'translate3d(0, 0, 100px) rotateY(0deg) scale(1.06)';
               card.style.zIndex = '100';
-
-
-
               card.style.opacity = '1';
-
-
-
             } else if (diff < 0) {
-
-
-
-              // Left Books
-
-
-
               card.classList.remove('is-active');
-
-
-
-              const tx = isMobile ? -xStep : (diff * xStep) - 50;
-
-
-
+              const tx = (diff * xStep) - 50;
               const tz = absDiff * zStep;
-
-
-
-              const scale = isMobile ? 0.86 : (1 - absDiff * 0.08);
-
-
-
-              const opac = isMobile ? 0.55 : Math.max(0.35, 0.9 - absDiff * 0.25);
-
-
-
-
-
-
+              const scale = 1 - absDiff * 0.08;
+              const opac = Math.max(0.35, 0.9 - absDiff * 0.25);
 
               card.style.transform = `translate3d(${tx}px, 0, ${tz}px) rotateY(${rotateAngle}deg) scale(${scale})`;
-
-
-
               card.style.zIndex = `${100 - absDiff}`;
-
-
-
               card.style.opacity = `${opac}`;
-
-
-
             } else {
-
-
-
-              // Right Books
-
-
-
               card.classList.remove('is-active');
-
-
-
-              const tx = isMobile ? xStep : (diff * xStep) + 50;
-
-
-
+              const tx = (diff * xStep) + 50;
               const tz = absDiff * zStep;
-
-
-
-              const scale = isMobile ? 0.86 : (1 - absDiff * 0.08);
-
-
-
-              const opac = isMobile ? 0.55 : Math.max(0.35, 0.9 - absDiff * 0.25);
-
-
-
-
-
-
+              const scale = 1 - absDiff * 0.08;
+              const opac = Math.max(0.35, 0.9 - absDiff * 0.25);
 
               card.style.transform = `translate3d(${tx}px, 0, ${tz}px) rotateY(-${rotateAngle}deg) scale(${scale})`;
-
-
-
               card.style.zIndex = `${100 - absDiff}`;
-
-
-
               card.style.opacity = `${opac}`;
-
-
-
             }
-
-
-
           });
-
-
-
-
-
-
-
-          // Update Dots
-
-
 
           if (dotsContainer) {
-
-
-
             dotsContainer.querySelectorAll('.kiosk-dot').forEach((dot, idx) => {
-
-
-
-              if (idx === currentIndex) dot.classList.add('active');
-
-
-
-              else dot.classList.remove('active');
-
-
-
+              dot.classList.toggle('active', idx === currentIndex);
             });
-
-
-
           }
-
-
-
         }
 
-
-
-
-
-
-
-        // Update Info HUD
-
-
-
+        // Update Info HUD & Quick Actions
         function updateHUD() {
-
-
-
           const cat = filteredCatalogs[currentIndex];
-
-
-
           if (!cat) return;
 
-
-
-
-
-
-
           const padIdx = (currentIndex + 1).toString().padStart(2, '0');
-
-
-
           const total = filteredCatalogs.length.toString().padStart(2, '0');
-
-
-
           if (hudIndex) hudIndex.textContent = `${padIdx} / ${total}`;
-
-
-
+          if (mobCount) mobCount.textContent = `${padIdx} / ${total}`;
           if (hudCat) hudCat.textContent = cat.categoryName;
-
-
-
           if (hudNorm) hudNorm.innerHTML = `<i class="bi bi-patch-check-fill text-success me-1"></i> ${cat.norm}`;
-
-
-
           if (hudTitle) hudTitle.textContent = cat.title;
-
-
-
           if (hudSub) hudSub.textContent = cat.sub;
 
-
-
-
-
-
-
           if (hudSpecs && cat.specs) {
-
-
-
             hudSpecs.innerHTML = cat.specs.map(spec => `
-
-
-
               <div class="kiosk-hud-spec-item">
-
-
-
                 <i class="bi ${spec.icon} kiosk-hud-spec-icon"></i>
-
-
-
                 <span class="kiosk-hud-spec-lbl">${spec.label}</span>
-
-
-
                 <span class="kiosk-hud-spec-val">${spec.val}</span>
-
-
-
               </div>
-
-
-
             `).join('');
-
-
-
           }
 
-
-
-
-
-
+          if (quickPdfBtn) {
+            quickPdfBtn.href = cat.pdf;
+            quickPdfBtn.setAttribute('download', cat.pdf.split('/').pop());
+          }
 
           if (readBtn) {
-
-
-
             readBtn.onclick = () => {
-
-
-
               openEbookModal(cat.pdf, cat.title);
-
-
-
             };
-
-
-
           }
-
-
-
-
-
-
 
           if (dlBtn) {
-
-
-
             dlBtn.href = cat.pdf;
-
-
-
             dlBtn.setAttribute('download', cat.pdf.split('/').pop());
-
-
-
           }
-
-
-
-
-
-
 
           if (quoteBtn) {
-
-
-
             quoteBtn.href = `devis.html?sujet=${encodeURIComponent('Étude 3D — ' + cat.title)}`;
-
-
-
           }
-
-
-
         }
-
-
-
-
-
-
 
         function goToIndex(idx, userTriggered = true) {
-
-
-
+          if (!filteredCatalogs.length) return;
           if (idx < 0) idx = filteredCatalogs.length - 1;
-
-
-
           if (idx >= filteredCatalogs.length) idx = 0;
 
-
-
           currentIndex = idx;
-
-
-
           update3DTransforms();
-
-
-
           updateHUD();
 
-
+          if (isMobileMode()) {
+            scrollToMobileCard(currentIndex, true);
+          }
 
           if (userTriggered) {
-
-
-
             startAutoSlide();
-
-
-
           }
-
-
-
         }
 
 
@@ -2622,378 +2135,125 @@
 
 
 
-        // Navigation Arrows
+        // Navigation Arrows (Desktop & Mobile Toolbar)
+        const handlePrevClick = (e) => {
+          e.stopPropagation();
+          goToIndex(currentIndex - 1, true);
+        };
+        const handleNextClick = (e) => {
+          e.stopPropagation();
+          goToIndex(currentIndex + 1, true);
+        };
 
+        if (prevBtn) prevBtn.addEventListener('click', handlePrevClick);
+        if (nextBtn) nextBtn.addEventListener('click', handleNextClick);
+        if (mobPrevBtn) mobPrevBtn.addEventListener('click', handlePrevClick);
+        if (mobNextBtn) mobNextBtn.addEventListener('click', handleNextClick);
 
-
-        if (prevBtn) {
-
-
-
-          prevBtn.addEventListener('click', (e) => {
-
-
-
-            e.stopPropagation();
-
-
-
-            goToIndex(currentIndex - 1, true);
-
-
-
+        if (viewToggleBtn) {
+          viewToggleBtn.addEventListener('click', () => {
+            setGridMode(!isGridMode);
           });
-
-
-
         }
 
-
-
-        if (nextBtn) {
-
-
-
-          nextBtn.addEventListener('click', (e) => {
-
-
-
-            e.stopPropagation();
-
-
-
-            goToIndex(currentIndex + 1, true);
-
-
-
+        if (openActiveBtn) {
+          openActiveBtn.addEventListener('click', () => {
+            const cat = filteredCatalogs[currentIndex];
+            if (cat) openEbookModal(cat.pdf, cat.title);
           });
-
-
-
         }
 
-
-
-
-
-
-
-        // Pause de l'auto-slide au survol de la souris
-
-
-
+        // Pause de l'auto-slide au survol de la souris (Desktop uniquement)
         if (stageContainer) {
-
-
-
           stageContainer.addEventListener('mouseenter', stopAutoSlide);
-
-
-
           stageContainer.addEventListener('mouseleave', startAutoSlide);
-
-
-
         }
-
-
-
         if (hudPodium) {
-
-
-
           hudPodium.addEventListener('mouseenter', stopAutoSlide);
-
-
-
           hudPodium.addEventListener('mouseleave', startAutoSlide);
-
-
-
         }
 
+        // Native 60fps Scroll Sync for Mobile Swipe Snap Carousel
+        let scrollSyncRaf = null;
+        stageTrack.addEventListener('scroll', () => {
+          if (!isMobileMode() || isGridMode) return;
+          if (scrollSyncRaf) return;
+          scrollSyncRaf = requestAnimationFrame(() => {
+            scrollSyncRaf = null;
+            const cards = stageTrack.querySelectorAll('.kiosk-book-card');
+            if (!cards.length) return;
+            const trackCenter = stageTrack.scrollLeft + stageTrack.clientWidth / 2;
+            let closestIdx = currentIndex;
+            let minDist = Infinity;
 
+            cards.forEach((card, idx) => {
+              const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+              const dist = Math.abs(trackCenter - cardCenter);
+              if (dist < minDist) {
+                minDist = dist;
+                closestIdx = idx;
+              }
+            });
 
-
-
-
+            if (closestIdx !== currentIndex) {
+              currentIndex = closestIdx;
+              cards.forEach((card, idx) => {
+                card.classList.toggle('is-active', idx === currentIndex);
+              });
+              updateHUD();
+            }
+          });
+        }, { passive: true });
 
         // Keyboard Navigation
-
-
-
         window.addEventListener('keydown', (e) => {
-
-
-
           const rect = stageTrack.getBoundingClientRect();
-
-
-
           const inView = rect.top < window.innerHeight && rect.bottom > 0;
-
-
-
-          if (!inView) return;
-
-
-
-
-
-
+          if (!inView || isGridMode) return;
 
           if (e.key === 'ArrowLeft') {
-
-
-
             e.preventDefault();
-
-
-
             goToIndex(currentIndex - 1, true);
-
-
-
           } else if (e.key === 'ArrowRight') {
-
-
-
             e.preventDefault();
-
-
-
             goToIndex(currentIndex + 1, true);
-
-
-
           } else if (e.key === 'Enter') {
-
-
-
             const cat = filteredCatalogs[currentIndex];
-
-
-
             if (cat) openEbookModal(cat.pdf, cat.title);
-
-
-
           }
-
-
-
         });
-
-
-
-
-
-
-
-        // Touch Swipe avec protection du scroll vertical
-
-
-
-        let touchStartX = 0;
-
-
-
-        let touchStartY = 0;
-
-
-
-        let isTouching = false;
-
-
-
-
-
-
-
-        stageTrack.addEventListener('touchstart', (e) => {
-
-
-
-          stopAutoSlide();
-
-
-
-          if (e.touches && e.touches[0]) {
-
-
-
-            touchStartX = e.touches[0].clientX;
-
-
-
-            touchStartY = e.touches[0].clientY;
-
-
-
-            isTouching = true;
-
-
-
-          }
-
-
-
-        }, { passive: true });
-
-
-
-
-
-
-
-        stageTrack.addEventListener('touchend', (e) => {
-
-
-
-          if (!isTouching) return;
-
-
-
-          isTouching = false;
-
-
-
-          if (e.changedTouches && e.changedTouches[0]) {
-
-
-
-            const touchEndX = e.changedTouches[0].clientX;
-
-
-
-            const touchEndY = e.changedTouches[0].clientY;
-
-
-
-            const diffX = touchEndX - touchStartX;
-
-
-
-            const diffY = touchEndY - touchStartY;
-
-
-
-            if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 28) {
-
-
-
-              if (diffX > 0) goToIndex(currentIndex - 1, true);
-
-
-
-              else goToIndex(currentIndex + 1, true);
-
-
-
-            } else {
-
-
-
-              startAutoSlide();
-
-
-
-            }
-
-
-
-          }
-
-
-
-        }, { passive: true });
-
-
-
-
-
-
 
         // Category Filter Chips
-
-
-
         filterChips.forEach(chip => {
-
-
-
           chip.addEventListener('click', () => {
-
-
-
             filterChips.forEach(c => c.classList.remove('active'));
-
-
-
             chip.classList.add('active');
-
-
-
             currentCategory = chip.getAttribute('data-filter') || 'all';
-
-
-
             currentIndex = 0;
-
-
-
+            if (isMobileMode() && typeof chip.scrollIntoView === 'function') {
+              chip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
             renderStage();
-
-
-
           });
-
-
-
         });
-
-
-
-
-
-
 
         // Resize listener
-
-
-
         let resizeTimer;
-
-
-
         window.addEventListener('resize', () => {
-
-
-
           clearTimeout(resizeTimer);
-
-
-
-          resizeTimer = setTimeout(update3DTransforms, 80);
-
-
-
+          resizeTimer = setTimeout(() => {
+            update3DTransforms();
+            if (isMobileMode()) {
+              stopAutoSlide();
+              scrollToMobileCard(currentIndex, false);
+            } else {
+              startAutoSlide();
+            }
+          }, 100);
         });
 
-
-
-
-
-
-
         // Initial render
-
-
-
         renderStage();
-
-
-
       }
 
 
@@ -5970,27 +5230,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-/* Liaison bouton HUD "Feuilleter le catalogue 3D" -> livre actif */
-document.addEventListener('DOMContentLoaded', () => {
-  const openActiveBtn = document.getElementById('kioskOpenActiveBtn');
-  if (openActiveBtn) {
-    openActiveBtn.addEventListener('click', () => {
-      const activeBook = document.querySelector('#kioskStageTrack .kiosk-book-card.is-active');
-      if (activeBook) {
-        activeBook.click();
-      }
-    });
-  }
-});
-
-
 /* ==========================================================================
    SMOOTH CARD SCROLL REVEAL (FAST, STAGGERED, ZERO BLANK SECTIONS)
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const targets = document.querySelectorAll(
-    '.corporate-compact-card, .service-acc-panel, .kiosk-hud-podium, .zen-proj-card, .faq-support-card, .faq-modern-item, .contact-quick-clean, .contact-card-box'
+    '.corporate-compact-card, .service-acc-panel, .zen-proj-card, .faq-support-card, .faq-modern-item, .contact-quick-clean, .contact-card-box'
   );
 
   if (!targets.length || prefersReduced || !('IntersectionObserver' in window)) {

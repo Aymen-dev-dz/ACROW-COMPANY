@@ -1311,102 +1311,79 @@
 
 
 
-      <!-- Scène 3D Coverflow avec Navigation Latérale -->
+      <!-- Scène 3D Coverflow (Desktop) / Swipe Snap 60fps (Mobile) -->
+      <div class="kiosk-stage-container" id="kioskStageContainer">
 
-      <div class="kiosk-stage-container" id="kioskStageContainer" data-aos="zoom-in" data-aos-delay="150">
-
-        
-
-        <!-- Flèche Navigation Gauche -->
-
+        <!-- Flèche Navigation Gauche (Desktop) -->
         <button type="button" class="kiosk-nav-btn kiosk-nav-prev" id="kioskPrevBtn" aria-label="Précédent" title="Catalogue précédent">
-
           <i class="bi bi-chevron-left"></i>
-
         </button>
 
-
-
-        <!-- Piste 3D dynamique des livres -->
-
+        <!-- Piste dynamique des livres -->
         <div class="kiosk-stage-track" id="kioskStageTrack">
-
-          <!-- Les 20 livres 3D sont injectés et positionnés dynamiquement par le script -->
-
+          <!-- Les 20 catalogues sont injectés dynamiquement -->
         </div>
 
-
-
-        <!-- Flèche Navigation Droite -->
-
+        <!-- Flèche Navigation Droite (Desktop) -->
         <button type="button" class="kiosk-nav-btn kiosk-nav-next" id="kioskNextBtn" aria-label="Suivant" title="Catalogue suivant">
-
           <i class="bi bi-chevron-right"></i>
-
         </button>
-
-
 
       </div>
 
+      <!-- Barre de contrôle tactile Mobile (Remplace les 20 petits points sur téléphone) -->
+      <div class="kiosk-mob-toolbar" id="kioskMobToolbar">
+        <button type="button" class="kiosk-mob-arrow" id="kioskMobPrevBtn" aria-label="Catalogue précédent">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <div class="kiosk-mob-status">
+          <span class="kiosk-mob-count" id="kioskMobCount">01 / 20</span>
+        </div>
+        <button type="button" class="kiosk-view-toggle-btn" id="kioskViewToggleBtn" aria-pressed="false">
+          <i class="bi bi-grid-3x3-gap-fill"></i>
+          <span>Grille</span>
+        </button>
+        <button type="button" class="kiosk-mob-arrow" id="kioskMobNextBtn" aria-label="Catalogue suivant">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
 
+      <!-- Vue Grille Rapide (Tous les catalogues filtrés en 1 clic) -->
+      <div class="kiosk-grid-panel" id="kioskGridPanel" hidden></div>
 
       <!-- Podium HUD Technologique Interactif (Fiche du livre actif) -->
-
-      <div class="kiosk-hud-podium" id="kioskHudPodium" data-aos="fade-up" data-aos-delay="200">
-
+      <div class="kiosk-hud-podium" id="kioskHudPodium">
         <div class="kiosk-hud-top-bar">
-
           <span class="kiosk-hud-index" id="kioskHudIndex">01 / 20</span>
-
           <span class="kiosk-hud-cat-badge" id="kioskHudCat">Catalogue Général</span>
-
           <span class="kiosk-hud-norm-badge" id="kioskHudNorm"><i class="bi bi-patch-check-fill text-success me-1"></i> ISO 9001 · EN 12812</span>
-
         </div>
 
         <h3 class="kiosk-hud-title" id="kioskHudTitle">ACROW General Product Range</h3>
-
         <p class="kiosk-hud-sub" id="kioskHudSub">Catalogue d'ensemble des solutions de coffrage et d'échafaudage ACROW</p>
 
-
-
         <!-- 4 Spécifications Clés -->
-
         <div class="kiosk-hud-specs-row" id="kioskHudSpecs">
-
           <!-- Injectées dynamiquement -->
-
         </div>
 
-
-
-        <!-- Action directe ouverture E-Book 3D -->
-
+        <!-- Actions directes ouverture E-Book 3D + PDF rapide -->
         <div class="kiosk-hud-action-wrap">
-
           <button type="button" class="kiosk-hud-open-btn" id="kioskOpenActiveBtn">
-
             <i class="bi bi-book-half"></i>
-
             <span>Feuilleter le catalogue 3D</span>
-
             <i class="bi bi-arrow-up-right"></i>
-
           </button>
-
+          <a href="pdf/acrow-product-range.pdf" target="_blank" rel="noopener" class="kiosk-hud-pdf-btn" id="kioskQuickPdfBtn" title="Ouvrir ou télécharger le PDF direct">
+            <i class="bi bi-file-earmark-pdf-fill"></i>
+            <span>PDF</span>
+          </a>
         </div>
-
       </div>
 
-
-
-      <!-- Indicateurs / Points de Progression 3D -->
-
+      <!-- Indicateurs / Points de Progression (Desktop uniquement) -->
       <div class="kiosk-dots-container" id="kioskDotsContainer">
-
         <!-- Injectés dynamiquement -->
-
       </div>
 
 
