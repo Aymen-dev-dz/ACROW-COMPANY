@@ -1255,9 +1255,9 @@
         <div class="kiosk-mob-status">
           <span class="kiosk-mob-count" id="kioskMobCount">01 / 20</span>
         </div>
-        <button type="button" class="kiosk-view-toggle-btn" id="kioskViewToggleBtn" aria-pressed="false">
+        <button type="button" class="kiosk-view-toggle-btn" id="kioskViewToggleBtn" aria-pressed="false" title="Afficher tous les catalogues en grille">
           <i class="bi bi-grid-3x3-gap-fill"></i>
-          <span>Grille</span>
+          <span>Tout voir</span>
         </button>
         <button type="button" class="kiosk-mob-arrow" id="kioskMobNextBtn" aria-label="Catalogue suivant">
           <i class="bi bi-chevron-right"></i>
@@ -1283,16 +1283,17 @@
           <!-- Injectées dynamiquement -->
         </div>
 
-        <!-- Actions directes ouverture E-Book 3D + PDF rapide -->
+        <!-- Actions directes ouverture E-Book 3D + Téléchargement PDF -->
         <div class="kiosk-hud-action-wrap">
           <button type="button" class="kiosk-hud-open-btn" id="kioskOpenActiveBtn">
             <i class="bi bi-book-half"></i>
-            <span>Feuilleter le catalogue 3D</span>
+            <span class="d-none d-sm-inline">Feuilleter le catalogue 3D</span>
+            <span class="d-inline d-sm-none">Feuilleter 3D</span>
             <i class="bi bi-arrow-up-right"></i>
           </button>
-          <a href="pdf/acrow-product-range.pdf" target="_blank" rel="noopener" class="kiosk-hud-pdf-btn" id="kioskQuickPdfBtn" title="Ouvrir ou télécharger le PDF direct">
-            <i class="bi bi-file-earmark-pdf-fill"></i>
-            <span>PDF</span>
+          <a href="pdf/acrow-product-range.pdf" download="acrow-product-range.pdf" class="kiosk-hud-pdf-btn" id="kioskQuickPdfBtn" title="Télécharger la fiche technique en PDF">
+            <i class="bi bi-file-earmark-arrow-down-fill"></i>
+            <span>Télécharger PDF</span>
           </a>
         </div>
       </div>
@@ -2728,7 +2729,7 @@
           </div>
         </a>
 
-        <a href="https://www.google.com/maps/search/?api=1&query=ACROW+DZ+Cité+des+Travailleurs+Dar+El+Beida+Alger" target="_blank" rel="noopener" class="contact-quick-card contact-quick-clean">
+        <a href="https://www.google.com/maps/place/Sarl+ACROW+DZ/@36.7136764,3.2251616,17z/data=!3m1!4b1!4m6!3m5!1s0x128e5048c1555555:0xe54fa48203f0ef5b!8m2!3d36.7136764!4d3.2251616!16s%2Fg%2F11fy4l8wwv" target="_blank" rel="noopener" class="contact-quick-card contact-quick-clean">
           <div class="contact-quick-icon contact-icon-blue">
             <i class="bi bi-geo-alt-fill"></i>
           </div>
@@ -2929,7 +2930,7 @@
 
               <div class="d-flex flex-wrap gap-2">
 
-                <a href="https://www.google.com/maps/search/?api=1&query=ACROW+DZ+Cité+des+Travailleurs+Dar+El+Beida+Alger" target="_blank" rel="noopener" class="itinerary-pill itinerary-pill-maps">
+                <a href="https://www.google.com/maps/place/Sarl+ACROW+DZ/@36.7136764,3.2251616,17z/data=!3m1!4b1!4m6!3m5!1s0x128e5048c1555555:0xe54fa48203f0ef5b!8m2!3d36.7136764!4d3.2251616!16s%2Fg%2F11fy4l8wwv" target="_blank" rel="noopener" class="itinerary-pill itinerary-pill-maps">
 
                   <i class="bi bi-map-fill"></i> Google Maps
 
@@ -2999,14 +3000,14 @@
               </a>
             </div>
 
-            <!-- Interactive Map Embed (OpenStreetMap + Direct Google Maps Link) -->
+            <!-- Interactive Map Embed (OpenStreetMap + Direct Google Maps Sarl ACROW DZ Pin) -->
             <div class="contact-map-frame">
               <iframe
-                src="https://www.openstreetmap.org/export/embed.html?bbox=3.1950%2C36.6980%2C3.2250%2C36.7220&amp;layer=mapnik&amp;marker=36.7102%2C3.2102"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=3.2130%2C36.7050%2C3.2375%2C36.7220&amp;layer=mapnik&amp;marker=36.7136764%2C3.2251616"
                 loading="lazy"
                 title="Carte ACROW DZ Dar El Beïda, Alger">
               </iframe>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=ACROW+DZ+Cit%C3%A9+des+Travailleurs+Dar+El+Beida+Alger" target="_blank" rel="noopener" class="contact-map-overlay-btn">
+              <a href="https://www.google.com/maps/place/Sarl+ACROW+DZ/@36.7136764,3.2251616,17z/data=!3m1!4b1!4m6!3m5!1s0x128e5048c1555555:0xe54fa48203f0ef5b!8m2!3d36.7136764!4d3.2251616!16s%2Fg%2F11fy4l8wwv" target="_blank" rel="noopener" class="contact-map-overlay-btn">
                 <i class="bi bi-map-fill text-danger"></i> Ouvrir dans Google Maps
               </a>
             </div>
@@ -3135,7 +3136,7 @@
 
               <div class="d-flex flex-wrap gap-2 mt-2">
 
-                <a href="https://www.google.com/maps/search/?api=1&query=ACROW+DZ+Cité+des+Travailleurs+Dar+El+Beida+Alger" target="_blank" rel="noopener" class="footer-gps-pill">
+                <a href="https://www.google.com/maps/place/Sarl+ACROW+DZ/@36.7136764,3.2251616,17z/data=!3m1!4b1!4m6!3m5!1s0x128e5048c1555555:0xe54fa48203f0ef5b!8m2!3d36.7136764!4d3.2251616!16s%2Fg%2F11fy4l8wwv" target="_blank" rel="noopener" class="footer-gps-pill">
 
                   <i class="bi bi-map-fill text-danger"></i> Maps Siège
 

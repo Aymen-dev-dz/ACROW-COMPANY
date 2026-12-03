@@ -1338,7 +1338,7 @@
 
 
 
-            title: "Shorebrace Table Form",
+            title: "ACROW Shorebrace Table Form",
 
 
 
@@ -1885,7 +1885,7 @@
           gridPanel.innerHTML = filteredCatalogs.map((cat, idx) => `
             <button type="button" class="kiosk-grid-card" data-grid-index="${idx}">
               <div class="kiosk-grid-thumb">
-                <img src="${cat.cover}" alt="${cat.title}" loading="eager" decoding="async" />
+                <img src="${cat.cover}" alt="${cat.title}" loading="eager" decoding="sync" />
                 <span class="kiosk-grid-num">${String(idx + 1).padStart(2, '0')}</span>
               </div>
               <div class="kiosk-grid-body">
@@ -1913,13 +1913,12 @@
             viewToggleBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
             viewToggleBtn.innerHTML = enabled
               ? '<i class="bi bi-view-stacked"></i><span>Carrousel</span>'
-              : '<i class="bi bi-grid-3x3-gap-fill"></i><span>Grille</span>';
+              : '<i class="bi bi-grid-3x3-gap-fill"></i><span>Tout voir</span>';
           }
           if (stageContainer) stageContainer.classList.toggle('is-grid-mode', enabled);
           if (hudPodium) hudPodium.classList.toggle('is-grid-mode', enabled);
           if (gridPanel) {
             gridPanel.hidden = !enabled;
-            if (enabled) renderGridPanel();
           }
           if (enabled) {
             stopAutoSlide();
@@ -1975,7 +1974,8 @@
             });
           }
 
-          if (isGridMode) renderGridPanel();
+          // Always keep Grid panel pre-rendered & decoded so opening "Tout voir" is instant with zero blank covers
+          renderGridPanel();
           update3DTransforms();
           if (isMobileMode()) {
             requestAnimationFrame(() => scrollToMobileCard(currentIndex, false));
@@ -2242,12 +2242,16 @@
         window.addEventListener('resize', () => {
           clearTimeout(resizeTimer);
           resizeTimer = setTimeout(() => {
-            update3DTransforms();
-            if (isMobileMode()) {
-              stopAutoSlide();
-              scrollToMobileCard(currentIndex, false);
+            if (!isMobileMode() && isGridMode) {
+              setGridMode(false);
             } else {
-              startAutoSlide();
+              update3DTransforms();
+              if (isMobileMode()) {
+                stopAutoSlide();
+                scrollToMobileCard(currentIndex, false);
+              } else {
+                startAutoSlide();
+              }
             }
           }, 100);
         });
