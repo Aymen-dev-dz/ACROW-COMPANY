@@ -5264,3 +5264,85 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+/* ==========================================================================
+   ACROW MOTION CONTROLLER (SCROLL PROGRESS, HERO PARALLAX, HEADER REVEALS)
+   ========================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
+  // 1. Top Scroll Progress Indicator
+  const progressBar = document.createElement('div');
+  progressBar.className = 'acrow-scroll-progress';
+  progressBar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(progressBar);
+
+  const heroEl = document.getElementById('hero');
+  const heroInner = heroEl ? heroEl.querySelector('.container') : null;
+  let motionRaf = null;
+
+  const updateScrollMotion = () => {
+    motionRaf = null;
+    const scrollY = window.scrollY || window.pageYOffset;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+    progressBar.style.transform = `scaleX(${progress})`;
+
+    if (heroEl && heroInner) {
+      const heroHeight = heroEl.offsetHeight || 600;
+      if (scrollY <= heroHeight) {
+        const ratio = scrollY / heroHeight;
+        heroInner.style.transform = `translate3d(0, ${(scrollY * 0.16).toFixed(1)}px, 0)`;
+        heroInner.style.opacity = `${Math.max(0.15, 1 - ratio * 0.85).toFixed(3)}`;
+      }
+    }
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!motionRaf) {
+      motionRaf = requestAnimationFrame(updateScrollMotion);
+    }
+  }, { passive: true });
+  updateScrollMotion();
+
+  // 2. Section Headers & Filter Bar Scroll Reveal
+  if ('IntersectionObserver' in window) {
+    const headerTargets = document.querySelectorAll(
+      'section .text-center.mb-4, section .text-center.mb-3, .zen-bento-header, .kiosk-filter-bar, #faq .col-lg-5, footer .row > div'
+    );
+
+    const headerObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -24px 0px'
+    });
+
+    headerTargets.forEach((el, idx) => {
+      const rect = el.getBoundingClientRect();
+      el.classList.add('acrow-header-reveal');
+      if (rect.top < window.innerHeight * 0.92) {
+        el.classList.add('is-visible');
+      } else {
+        el.style.transitionDelay = `${(idx % 3) * 55}ms`;
+        headerObserver.observe(el);
+      }
+    });
+
+    // Safeguard for fast jumps / anchor links so passed headers never stay hidden
+    window.addEventListener('scroll', () => {
+      headerTargets.forEach(el => {
+        if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top < window.innerHeight * 0.95) {
+          el.classList.add('is-visible');
+          headerObserver.unobserve(el);
+        }
+      });
+    }, { passive: true });
+  }
+});
