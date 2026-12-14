@@ -1283,7 +1283,7 @@
           <!-- Injectées dynamiquement -->
         </div>
 
-        <!-- Actions directes ouverture E-Book 3D + Téléchargement PDF -->
+        <!-- Actions directes ouverture E-Book 3D + Téléchargement PDF + Modèle 3D -->
         <div class="kiosk-hud-action-wrap">
           <button type="button" class="kiosk-hud-open-btn" id="kioskOpenActiveBtn">
             <i class="bi bi-book-half"></i>
@@ -1295,12 +1295,63 @@
             <i class="bi bi-file-earmark-arrow-down-fill"></i>
             <span>Télécharger PDF</span>
           </a>
+          <button type="button" class="kiosk-hud-3d-btn" id="kioskFocus3DBtn" title="Inspecter l'assemblage 3D interactif">
+            <i class="bi bi-box"></i>
+            <span>Modèle 3D Interactif</span>
+          </button>
         </div>
       </div>
 
       <!-- Indicateurs / Points de Progression (Desktop uniquement) -->
       <div class="kiosk-dots-container" id="kioskDotsContainer">
         <!-- Injectés dynamiquement -->
+      </div>
+
+      <!-- ==========================================
+           SHOWROOM 3D CAD INTERACTIF (THREE.JS WEBGL)
+           ========================================== -->
+      <div class="acrow-3d-stage" id="acrow3dStage" data-aos="fade-up">
+        <div class="acrow-3d-topbar">
+          <div class="acrow-3d-title-wrap">
+            <span class="acrow-3d-badge"><i class="bi bi-badge-3d-fill"></i> CAD 3D</span>
+            <span class="acrow-3d-model-name" id="acrow3dModelName">ACROW General Product Range</span>
+            <span class="acrow-3d-part-badge" id="acrow3dPartBadge">Dalle AluDeck + Voile Vari-Form + Étais</span>
+          </div>
+          <div class="acrow-3d-controls">
+            <button type="button" class="acrow-3d-btn" id="acrow3dVariantBtn" hidden title="Basculer entre Réservoir Circulaire et Voile en L">
+              <i class="bi bi-circle-square"></i> <span>Voile en L</span>
+            </button>
+            <button type="button" class="acrow-3d-btn is-active" id="acrow3dAutoBtn" aria-pressed="true" title="Activer/désactiver la rotation automatique">
+              <i class="bi bi-arrow-repeat"></i> <span>Rotation</span>
+            </button>
+            <button type="button" class="acrow-3d-btn" id="acrow3dExplodeBtn" aria-pressed="false" title="Séparer les composants de l'assemblage">
+              <i class="bi bi-layers-half"></i> <span>Vue éclatée</span>
+            </button>
+            <button type="button" class="acrow-3d-btn" id="acrow3dWireBtn" aria-pressed="false" title="Basculer en mode filaire CAD">
+              <i class="bi bi-grid"></i> <span>Filaire</span>
+            </button>
+            <button type="button" class="acrow-3d-btn" id="acrow3dResetBtn" title="Réinitialiser la caméra">
+              <i class="bi bi-crosshair"></i> <span>Centrer</span>
+            </button>
+            <button type="button" class="acrow-3d-btn" id="acrow3dExpandBtn" title="Agrandir / Quitter plein écran" aria-label="Plein écran 3D">
+              <i class="bi bi-arrows-fullscreen"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="acrow-3d-canvas-wrap" id="acrow3dCanvasWrap" aria-label="Visionneuse 3D interactive du système sélectionné"></div>
+
+        <div class="acrow-3d-footerbar">
+          <div class="acrow-3d-presets" role="group" aria-label="Accès rapide modèles 3D phares">
+            <button type="button" class="acrow-3d-preset" data-3d-id="2">AluDeck</button>
+            <button type="button" class="acrow-3d-preset" data-3d-id="18">Vari-Form</button>
+            <button type="button" class="acrow-3d-preset" data-3d-id="13">Combishore 200 kN</button>
+            <button type="button" class="acrow-3d-preset" data-3d-id="12">Ring-Lock</button>
+            <button type="button" class="acrow-3d-preset" data-3d-id="9">Poteau V.M.C</button>
+            <button type="button" class="acrow-3d-preset" data-3d-id="19">Étai Alu-Prop</button>
+          </div>
+          <span class="acrow-3d-hint"><i class="bi bi-mouse me-1"></i> Glisser pour pivoter 360° · Molette pour zoomer</span>
+        </div>
       </div>
 
 
@@ -3347,6 +3398,17 @@
   <!-- ACROW DZ Moteur Interactif Principal (Modularisé) -->
 
   <script src="js/acrow-main.js"></script>
+
+  <!-- Three.js WebGL 3D Viewer (#produits) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="js/acrow-3d-viewer.js"></script>
 
 </body>
 

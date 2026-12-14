@@ -1504,25 +1504,25 @@
       width: 100%;
       max-width: 1100px;
       margin: 0 auto;
-      perspective: 1100px;
-      perspective-origin: 50% 45%;
       height: 440px;
       display: flex;
       align-items: center;
       justify-content: center;
       user-select: none;
       z-index: 3;
-      contain: layout style;
     }
 
     .kiosk-stage-track {
       position: relative;
       width: 100%;
       height: 100%;
+      perspective: 1100px;
+      perspective-origin: 50% 45%;
       transform-style: preserve-3d;
       display: flex;
       align-items: center;
       justify-content: center;
+      pointer-events: none;
     }
 
     /* 3D Book Card */
@@ -1532,6 +1532,7 @@
       height: 340px;
       border-radius: 12px;
       cursor: pointer;
+      pointer-events: auto;
       transform-style: preserve-3d;
       transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease;
       will-change: transform, opacity;
@@ -1613,7 +1614,7 @@
       justify-content: center;
       font-size: 1.25rem;
       cursor: pointer;
-      z-index: 20;
+      z-index: 200;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
       transition: all 0.2s ease;
     }
@@ -2067,6 +2068,7 @@
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
         transform-style: flat;
+        pointer-events: auto;
         touch-action: pan-x pan-y;
       }
       .kiosk-stage-track::-webkit-scrollbar {
@@ -4120,7 +4122,7 @@
   .kiosk-hud-action-wrap {
     margin-top: 12px;
     gap: 8px;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
   }
   .kiosk-hud-open-btn {
     flex: 1;
@@ -4397,5 +4399,206 @@
   .section-title.acrow-header-reveal::after {
     transform: scaleX(1) !important;
     transition: none !important;
+  }
+}
+
+/* ==========================================
+   SHOWROOM 3D CAD INTERACTIF (#produits)
+   ========================================== */
+.kiosk-hud-3d-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 44px;
+  background: #1b154a;
+  color: #ffffff;
+  border: 1.5px solid #1b154a;
+  border-radius: 50px;
+  padding: 0 20px;
+  font-family: var(--font-heading);
+  font-size: 0.83rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(27, 21, 74, 0.22);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.kiosk-hud-3d-btn:hover {
+  background: #0a1128;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(10, 17, 40, 0.32);
+}
+
+.acrow-3d-stage {
+  max-width: 1080px;
+  margin: 22px auto 0;
+  background: #ffffff;
+  border-radius: 22px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 20px 50px rgba(0, 26, 51, 0.08);
+  overflow: hidden;
+  color: #0f172a;
+  transition: box-shadow 0.3s ease;
+}
+.acrow-3d-stage.pulse-highlight {
+  box-shadow: 0 0 0 3px #b00009, 0 22px 54px rgba(10, 17, 40, 0.22);
+}
+.acrow-3d-stage.is-fullscreen {
+  position: fixed;
+  inset: 16px;
+  z-index: 2000;
+  max-width: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.acrow-3d-stage.is-fullscreen .acrow-3d-canvas-wrap {
+  flex: 1;
+  height: auto;
+}
+
+.acrow-3d-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 22px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.acrow-3d-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.acrow-3d-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #b00009;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+.acrow-3d-model-name {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1rem;
+  color: #1b154a;
+}
+.acrow-3d-part-badge {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #475569;
+}
+
+.acrow-3d-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.acrow-3d-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+.acrow-3d-btn:hover {
+  background: #f1f5f9;
+  border-color: #1b154a;
+  color: #1b154a;
+}
+.acrow-3d-btn.is-active {
+  background: #1b154a;
+  border-color: #1b154a;
+  color: #ffffff;
+}
+
+.acrow-3d-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 430px;
+  background: radial-gradient(circle at 50% 35%, #f8fafc 0%, #e7eef6 65%, #dbe4ef 100%);
+  cursor: grab;
+  touch-action: pan-y;
+}
+.acrow-3d-canvas-wrap:active {
+  cursor: grabbing;
+}
+
+.acrow-3d-footerbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 22px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
+
+.acrow-3d-presets {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.acrow-3d-preset {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.acrow-3d-preset:hover {
+  border-color: #1b154a;
+  color: #1b154a;
+}
+.acrow-3d-preset.is-active {
+  background: #b00009;
+  border-color: #b00009;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(176, 0, 9, 0.22);
+}
+
+.acrow-3d-hint {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+@media (max-width: 767.98px) {
+  .kiosk-hud-3d-btn {
+    flex: 1 0 100%;
+    width: 100%;
+    height: 44px;
+    border-radius: 12px;
+  }
+  .acrow-3d-canvas-wrap {
+    height: 290px;
+  }
+  .acrow-3d-topbar,
+  .acrow-3d-footerbar {
+    padding: 12px 14px;
   }
 }

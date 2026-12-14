@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACROW DZ — Leader du Coffrage &amp; de l'Échafaudage en Algérie</title>
+  <meta name="description" content="ACROW DZ — Vente, location et études techniques BIM/FEA de coffrage métallique modulaire, étaiement lourd 200 kN et échafaudage certifié sur les 58 wilayas d'Algérie." />
+  <meta name="theme-color" content="#1B154A" />
+  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary-red: #B00009;
+      --primary-red-hover: #8D0007;
+      --navy-deep: #1B154A;
+      --navy-obsidian: #0A1128;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-subtle: #64748B;
+      --surface-white: #FFFFFF;
+      --surface-light: #F8FAFC;
+      --surface-soft: #F1F5F9;
+      --border-light: rgba(15, 23, 42, 0.08);
+      --border-navy: rgba(27, 21, 74, 0.12);
+
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 34px -8px rgba(15, 23, 42, 0.10), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 24px 54px -12px rgba(10, 17, 40, 0.18);
+
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --container: 1280px;
+      --gutter: clamp(20px, 4vw, 48px);
+      --header-h: 76px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background: var(--surface-white);
+      color: var(--text-main);
+    }
+
+    ::selection {
+      background: var(--primary-red);
+      color: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background: var(--surface-white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Montserrat', system-ui, sans-serif;
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary-red);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 999;
+      background: var(--navy-deep);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .skip-link:focus { left: 16px; }
+
+    /* ========================================
+       ADAPTIVE FLOATING HEADER
+       ======================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: var(--header-h);
+      transition: background-color 0.32s var(--ease-expo), box-shadow 0.32s var(--ease-expo), border-color 0.32s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(180deg, rgba(10, 17, 40, 0.65) 0%, rgba(10, 17, 40, 0) 100%);
+    }
+
+    .site-header.scrolled {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom-color: var(--border-light);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .brand img {
+      height: 34px;
+      width: auto;
+    }
+    .brand .logo-dark { display: none; }
+    .site-header.scrolled .brand .logo-white { display: none; }
+    .site-header.scrolled .brand .logo-dark { display: block; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      padding-block: 6px;
+      position: relative;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .site-header.scrolled .nav-links a {
+      color: var(--text-main);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--primary-red);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s var(--ease-expo);
+    }
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+    .site-header.scrolled .nav-links a:hover {
+      color: var(--primary-red);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-header-ghost {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .btn-header-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .site-header.scrolled .btn-header-ghost {
+      color: var(--navy-deep);
+      border-color: var(--border-navy);
+      background: var(--surface-light);
+    }
+    .site-header.scrolled .btn-header-ghost:hover {
+      border-color: var(--navy-deep);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      padding: 13px 24px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: background-color 0.22s var(--ease-expo), transform 0.22s var(--ease-expo), box-shadow 0.22s var(--ease-expo), border-color 0.22s ease;
+    }
+
+    .btn-red {
+      background: var(--primary-red);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -6px rgba(176, 0, 9, 0.45);
+    }
+    .btn-red:hover {
+      background: var(--primary-red-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -6px rgba(176, 0, 9, 0.55);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-navy {
+      background: var(--surface-white);
+      color: var(--navy-deep);
+      border: 1.5px solid var(--border-navy);
+    }
+    .btn-outline-navy:hover {
+      border-color: var(--navy-deep);
+      background: var(--surface-light);
+      transform: translateY(-2px);
+    }
+
+    .header-cta {
+      padding: 10px 18px;
+      font-size: 0.875rem;
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .site-header.scrolled .mobile-toggle {
+      color: var(--navy-deep);
+      border-color: var(--border-navy);
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      z-index: 95;
+      background: var(--surface-white);
+      padding: 28px var(--gutter);
+      flex-direction: column;
+      gap: 14px;
+      border-top: 1px solid var(--border-light);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      padding-block: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    /* ========================================
+       FULL-SCREEN HERO SECTION (100SVH)
+       ======================================== */
+    .hero-full {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: var(--navy-obsidian);
+      color: #FFFFFF;
+      overflow: hidden;
+      padding-top: calc(var(--header-h) + 32px);
+    }
+
+    .hero-bg-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg-media video,
+    .hero-bg-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(100deg, rgba(10, 17, 40, 0.90) 0%, rgba(10, 17, 40, 0.72) 48%, rgba(10, 17, 40, 0.34) 100%),
+        linear-gradient(180deg, rgba(10, 17, 40, 0.35) 0%, rgba(10, 17, 40, 0.1) 45%, rgba(10, 17, 40, 0.88) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-block: clamp(32px, 5vw, 64px);
+    }
+
+    .hero-inner {
+      max-width: 780px;
+    }
+
+    .hero-title {
+      font-weight: 900;
+      font-size: clamp(2.4rem, 5vw, 4.35rem);
+      line-height: 1.07;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      color: #FFFFFF;
+    }
+
+    .hero-subtitle {
+      margin-top: 22px;
+      font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+      color: rgba(248, 250, 252, 0.88);
+      max-width: 58ch;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-bottom-strip {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(10, 17, 40, 0.68);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      padding-block: 22px;
+    }
+
+    .hero-kpi {
+      padding-right: 16px;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .hero-kpi:last-child {
+      border-right: none;
+    }
+    .hero-kpi strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .hero-kpi span {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.8125rem;
+      color: rgba(226, 232, 240, 0.78);
+    }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-reveal {
+      animation: heroFadeUp 0.75s var(--ease-expo) both;
+    }
+
+    /* ========================================
+       SHARED SECTION STYLING
+       ======================================== */
+    .section {
+      padding-block: clamp(72px, 8vw, 112px);
+    }
+    .section-light {
+      background: var(--surface-light);
+    }
+    .section-navy {
+      background: linear-gradient(135deg, var(--navy-obsidian) 0%, var(--navy-deep) 100%);
+      color: #FFFFFF;
+    }
+
+    .section-header {
+      max-width: 720px;
+      margin-bottom: clamp(36px, 4.5vw, 56px);
+    }
+    .section-header.centered {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--navy-deep);
+      text-wrap: balance;
+    }
+    .section-navy .section-title {
+      color: #FFFFFF;
+    }
+
+    .section-lead {
+      margin-top: 14px;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .section-navy .section-lead {
+      color: rgba(226, 232, 240, 0.85);
+    }
+
+    /* Smooth scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s var(--ease-expo), transform 0.65s var(--ease-expo);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========================================
+       SECTION 2: SAVOIR-FAIRE INTERACTIF (5 PÔLES)
+       ======================================== */
+    .poles-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(28px, 4vw, 56px);
+      align-items: center;
+    }
+
+    .poles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pole-item {
+      text-align: left;
+      padding: 20px 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: var(--surface-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: all 0.25s var(--ease-expo);
+    }
+    .pole-item:hover {
+      background: var(--surface-white);
+      border-color: var(--border-navy);
+      box-shadow: var(--shadow-sm);
+    }
+    .pole-item.active {
+      background: var(--navy-deep);
+      border-color: var(--navy-deep);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-md);
+      transform: translateX(4px);
+    }
+
+    .pole-item-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.0625rem;
+      display: block;
+    }
+    .pole-item-sub {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+    .pole-item.active .pole-item-sub {
+      color: rgba(226, 232, 240, 0.82);
+    }
+
+    .pole-icon {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(27, 21, 74, 0.06);
+      color: var(--navy-deep);
+      transition: all 0.25s ease;
+    }
+    .pole-item.active .pole-icon {
+      background: var(--primary-red);
+      color: #FFFFFF;
+    }
+
+    .pole-showcase {
+      background: var(--surface-white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .pole-photo {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--navy-obsidian);
+    }
+    .pole-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-expo);
+    }
+    .pole-showcase:hover .pole-photo img {
+      transform: scale(1.03);
+    }
+
+    .pole-details {
+      padding: 28px 32px;
+    }
+    .pole-details h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+    }
+    .pole-details p {
+      margin-top: 10px;
+      color: var(--text-muted);
+    }
+
+    .pole-highlights {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .pole-highlights div span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+    }
+    .pole-highlights div strong {
+      display: block;
+      margin-top: 3px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9375rem;
+      color: var(--navy-deep);
+    }
+
+    /* ========================================
+       SECTION 3: GRANDS PROJETS ALGÉRIENS
+       ======================================== */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .pill-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      background: var(--surface-white);
+      color: var(--text-muted);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s var(--ease-expo);
+    }
+    .pill-btn:hover {
+      color: var(--navy-deep);
+      border-color: var(--navy-deep);
+    }
+    .pill-btn.active {
+      background: var(--navy-deep);
+      border-color: var(--navy-deep);
+      color: #FFFFFF;
+    }
+
+    .featured-project {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+      background: var(--surface-white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 24px;
+    }
+
+    .fp-media {
+      position: relative;
+      min-height: 400px;
+      background: var(--navy-obsidian);
+    }
+    .fp-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .fp-thumbs {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      display: flex;
+      gap: 8px;
+      z-index: 2;
+    }
+    .fp-thumb {
+      width: 72px;
+      height: 48px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      opacity: 0.82;
+      transition: all 0.2s ease;
+    }
+    .fp-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .fp-thumb.active, .fp-thumb:hover {
+      opacity: 1;
+      border-color: var(--primary-red);
+      transform: translateY(-2px);
+    }
+
+    .fp-body {
+      padding: clamp(24px, 3vw, 38px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .fp-sector {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--primary-red);
+      background: rgba(176, 0, 9, 0.08);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .fp-body h3 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      line-height: 1.22;
+    }
+
+    .fp-body p {
+      margin-top: 12px;
+      color: var(--text-muted);
+    }
+
+    .fp-meta {
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .fp-meta img {
+      height: 36px;
+      width: auto;
+      max-width: 110px;
+      object-fit: contain;
+    }
+
+    .projects-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .proj-mini {
+      text-align: left;
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: transform 0.22s var(--ease-expo), box-shadow 0.22s var(--ease-expo), border-color 0.22s ease;
+    }
+    .proj-mini:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .proj-mini.active {
+      border-color: var(--primary-red);
+      box-shadow: 0 10px 24px -8px rgba(176, 0, 9, 0.22);
+    }
+    .proj-mini-img {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--surface-soft);
+    }
+    .proj-mini-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .proj-mini-txt {
+      padding: 12px 14px;
+    }
+    .proj-mini-txt strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      line-height: 1.3;
+    }
+    .proj-mini-txt span {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.75rem;
+      color: var(--text-subtle);
+    }
+
+    /* ========================================
+       SECTION 4: SYSTÈMES PAR OUVRAGE
+       ======================================== */
+    .sys-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .sys-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .sys-card {
+      background: var(--surface-light);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: transform 0.25s var(--ease-expo), box-shadow 0.25s var(--ease-expo), background-color 0.25s ease;
+    }
+    .sys-card:hover {
+      background: var(--surface-white);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .sys-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sys-card-top h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+    }
+    .sys-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary-red);
+      background: rgba(176, 0, 9, 0.08);
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .sys-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      background: var(--surface-white);
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+    .sys-specs span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-subtle);
+    }
+    .sys-specs strong {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9375rem;
+      color: var(--navy-deep);
+    }
+
+    .sys-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9375rem;
+      font-weight: 700;
+    }
+    .sys-links a.primary-link {
+      color: var(--primary-red);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sys-links a.primary-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* ========================================
+       SECTION 5: BUREAU D'ÉTUDES & PARTENAIRES
+       ======================================== */
+    .bim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .bim-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .bim-step {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: 18px;
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      align-items: start;
+    }
+
+    .bim-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--primary-red);
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    .bim-step h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .bim-step p {
+      margin-top: 4px;
+      font-size: 0.9375rem;
+      color: rgba(226, 232, 240, 0.8);
+    }
+
+    .bim-visual {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .bim-visual img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .partners-strip {
+      margin-top: 56px;
+      padding-top: 38px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .partners-strip p {
+      color: rgba(226, 232, 240, 0.84);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    .logos-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .logo-card {
+      background: #FFFFFF;
+      border-radius: 10px;
+      height: 68px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-card img {
+      max-height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* ========================================
+       SECTION 6: 20 CATALOGUES TECHNIQUES
+       ======================================== */
+    .catalog-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding: 16px 20px;
+      background: var(--surface-white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      max-width: 360px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+    .search-box input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.9375rem;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .cat-card {
+      background: var(--surface-white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s var(--ease-expo), box-shadow 0.25s var(--ease-expo);
+    }
+    .cat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .cat-cover {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--surface-soft);
+    }
+    .cat-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease-expo);
+    }
+    .cat-card:hover .cat-cover img {
+      transform: scale(1.03);
+    }
+    .cat-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 12px;
+    }
+    .cat-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+    }
+    .cat-body h3 {
+      margin-top: 6px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      line-height: 1.3;
+    }
+    .cat-body p {
+      margin-top: 6px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .cat-actions {
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+    .cat-actions a.read-link { color: var(--primary-red); }
+    .cat-actions a.read-link:hover { text-decoration: underline; }
+
+    .catalog-foot {
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* ========================================
+       SECTION 7: CONTACT & DEVIS RAPIDE
+       ======================================== */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .hq-card {
+      background: linear-gradient(155deg, var(--navy-deep) 0%, var(--navy-obsidian) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 3.5vw, 40px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 26px;
+      box-shadow: var(--shadow-lg);
+    }
+    .hq-card h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+    .hq-card p {
+      color: rgba(226, 232, 240, 0.84);
+      margin-top: 8px;
+    }
+    .hq-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .hq-info-item {
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .hq-info-item strong {
+      display: block;
+      font-size: 0.8125rem;
+      color: rgba(226, 232, 240, 0.72);
+      margin-bottom: 3px;
+    }
+    .hq-info-item a, .hq-info-item span {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .quote-card {
+      background: var(--surface-light);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 3.5vw, 40px);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--navy-deep);
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      background: var(--surface-white);
+      font-size: 0.9375rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary-red);
+      box-shadow: 0 0 0 3px rgba(176, 0, 9, 0.10);
+    }
+
+    .form-msg {
+      grid-column: 1 / -1;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .form-msg.ok {
+      display: block;
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+    }
+    .form-msg.err {
+      display: block;
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 1px solid #FECACA;
+    }
+
+    /* ========================================
+       FOOTER
+       ======================================== */
+    .site-footer {
+      background: var(--navy-obsidian);
+      color: #FFFFFF;
+      padding-block: 56px 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      padding-bottom: 38px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-brand p {
+      margin-top: 14px;
+      color: rgba(226, 232, 240, 0.78);
+      font-size: 0.9375rem;
+      max-width: 38ch;
+    }
+
+    .footer-col h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-col a, .footer-col li {
+      font-size: 0.9375rem;
+      color: rgba(226, 232, 240, 0.78);
+      transition: color 0.2s ease;
+    }
+    .footer-col a:hover { color: #FFFFFF; }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.875rem;
+      color: rgba(226, 232, 240, 0.7);
+    }
+
+    /* ========================================
+       RESPONSIVE
+       ======================================== */
+    @media (max-width: 1080px) {
+      .poles-wrap,
+      .featured-project,
+      .bim-grid,
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+      .fp-media { min-height: 320px; }
+      .projects-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .logos-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 1024px) {
+      .nav-links, .btn-header-ghost { display: none; }
+      .mobile-toggle { display: inline-flex; }
+    }
+
+    @media (max-width: 820px) {
+      .hero-strip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-kpi { border-right: none; }
+      .sys-grid { grid-template-columns: 1fr; }
+      .projects-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .hero-strip-grid,
+      .pole-highlights,
+      .quote-card,
+      .catalog-grid,
+      .projects-strip,
+      .logos-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-cta { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-reveal { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Aller au contenu principal</a>
+
+  <!-- Adaptive Floating Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="ACROW DZ Accueil">
+        <img src="assets/images/acrow-logo-white.svg" alt="ACROW DZ" class="logo-white" />
+        <img src="assets/images/acrow-logo.svg" alt="ACROW DZ" class="logo-dark" />
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <ul class="nav-links">
+          <li><a href="#poles">Savoir-faire</a></li>
+          <li><a href="#realisations">Projets</a></li>
+          <li><a href="#systemes">Systèmes</a></li>
+          <li><a href="#etudes">Bureau d'études</a></li>
+          <li><a href="#catalogues">20 Catalogues</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn-header-ghost">Site v1</a>
+        <a href="devis.html" class="btn btn-red header-cta">Demander un devis</a>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="#poles">Savoir-faire</a>
+    <a href="#realisations">Projets</a>
+    <a href="#systemes">Systèmes</a>
+    <a href="#etudes">Bureau d'études</a>
+    <a href="#catalogues">20 Catalogues</a>
+    <a href="#contact">Contact &amp; Devis</a>
+    <a href="devis.html">Formulaire devis complet</a>
+    <a href="index.html">Site principal (v1)</a>
+  </div>
+
+  <main id="main">
+
+    <!-- 1. Full-Screen Hero -->
+    <section class="hero-full" id="top">
+      <div class="hero-bg-media">
+        <video autoplay muted loop playsinline poster="assets/images/hero-poster.webp">
+          <source src="assets/images/hero-optimized.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="hero-scrim"></div>
+
+      <div class="container hero-content">
+        <div class="hero-inner hero-reveal">
+          <h1 class="hero-title">L'ingénierie du coffrage pour les grands ouvrages d'Algérie.</h1>
+          <p class="hero-subtitle">
+            Vente, location et études techniques BIM/FEA de coffrage métallique modulaire, étaiement lourd et échafaudages certifiés BS 5975 &amp; EN 12810 — déployés sur les 58 wilayas depuis Dar El Beïda.
+          </p>
+          <div class="hero-actions">
+            <a href="devis.html" class="btn btn-red">
+              <span>Demander un devis gratuit</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a href="#catalogues" class="btn btn-glass">Explorer les 20 catalogues</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bottom-strip">
+        <div class="container hero-strip-grid">
+          <div class="hero-kpi">
+            <strong>Depuis 1977</strong>
+            <span>Héritage ACROW &amp; présence en Algérie depuis 2012</span>
+          </div>
+          <div class="hero-kpi">
+            <strong>200 kN / pied</strong>
+            <span>Étaiement lourd certifié Combishore</span>
+          </div>
+          <div class="hero-kpi">
+            <strong>58 Wilayas</strong>
+            <span>Parc national à Dar El Beïda, Alger</span>
+          </div>
+          <div class="hero-kpi">
+            <strong>ISO · BS 5975</strong>
+            <span>Normes qualité, sécurité &amp; EN 12810</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Savoir-Faire — 5 Pôles Opérationnels -->
+    <section class="section" id="poles">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Cinq pôles intégrés pour sécuriser vos cadences de coulage.</h2>
+          <p class="section-lead">
+            De l'étude de calepinage BIM jusqu'à la livraison sur chantier, ACROW DZ regroupe tout l'écosystème coffrage et étaiement sous un seul interlocuteur.
+          </p>
+        </div>
+
+        <div class="poles-wrap reveal">
+          <div class="poles-list" role="tablist" aria-label="Pôles d'expertise ACROW DZ">
+            <button type="button" class="pole-item active" role="tab" aria-selected="true" data-pole="0">
+              <div>
+                <span class="pole-item-title">Vente de matériel certifié neuf</span>
+                <span class="pole-item-sub">Acier haute résistance &amp; aluminium BS 5975 / EN 12810</span>
+              </div>
+              <span class="pole-icon" aria-hidden="true">&rarr;</span>
+            </button>
+            <button type="button" class="pole-item" role="tab" aria-selected="false" data-pole="1">
+              <div>
+                <span class="pole-item-title">Location modulable courte &amp; longue durée</span>
+                <span class="pole-item-sub">Disponibilité immédiate depuis notre dépôt d'Alger</span>
+              </div>
+              <span class="pole-icon" aria-hidden="true">&rarr;</span>
+            </button>
+            <button type="button" class="pole-item" role="tab" aria-selected="false" data-pole="2">
+              <div>
+                <span class="pole-item-title">Bureau d'études BIM 3D &amp; notes FEA</span>
+                <span class="pole-item-sub">Calepinage complet, phasage et calculs de stabilité</span>
+              </div>
+              <span class="pole-icon" aria-hidden="true">&rarr;</span>
+            </button>
+            <button type="button" class="pole-item" role="tab" aria-selected="false" data-pole="3">
+              <div>
+                <span class="pole-item-title">Logistique synchronisée sur 58 wilayas</span>
+                <span class="pole-item-sub">Expédition vers chantiers côtiers, hauts plateaux et Grand Sud</span>
+              </div>
+              <span class="pole-icon" aria-hidden="true">&rarr;</span>
+            </button>
+            <button type="button" class="pole-item" role="tab" aria-selected="false" data-pole="4">
+              <div>
+                <span class="pole-item-title">Assistance montage &amp; reconditionnement</span>
+                <span class="pole-item-sub">Supervision sur site, inspection avant coulage et SAV</span>
+              </div>
+              <span class="pole-icon" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+
+          <div class="pole-showcase">
+            <div class="pole-photo">
+              <img id="poleImg" src="assets/images/cofrage.webp" alt="Vente de matériel certifié neuf ACROW DZ" />
+            </div>
+            <div class="pole-details">
+              <h3 id="poleTitle">Vente de matériel certifié neuf</h3>
+              <p id="poleDesc">
+                Acquisition directe d'équipements fabriqués selon les standards ISO 9001, BS 5975 et EN 12810 / 12811 avec soudure robotisée, découpe CNC et protection anticorrosion durable.
+              </p>
+              <div class="pole-highlights" id="poleHighlights">
+                <div><span>Normes</span><strong>BS 5975 / EN 12810</strong></div>
+                <div><span>Gamme</span><strong>20 systèmes complets</strong></div>
+                <div><span>Certifications</span><strong>ISO 9001 · 14001 · 45001</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Grands Projets Algériens -->
+    <section class="section section-light" id="realisations">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Nos systèmes sur les chantiers stratégiques d'Algérie.</h2>
+          <p class="section-lead">
+            Explorez nos références terrain en énergie, transport ferroviaire et métro, barrages hydrauliques, dessalement et silos industriels.
+          </p>
+        </div>
+
+        <div class="filter-pills reveal" role="group" aria-label="Filtrer les réalisations">
+          <button type="button" class="pill-btn active" data-proj-cat="all">Tous les projets (10)</button>
+          <button type="button" class="pill-btn" data-proj-cat="energie">Énergie &amp; Pétrochimie</button>
+          <button type="button" class="pill-btn" data-proj-cat="transport">Transport &amp; Tunnels</button>
+          <button type="button" class="pill-btn" data-proj-cat="hydraulique">Hydraulique &amp; Barrages</button>
+          <button type="button" class="pill-btn" data-proj-cat="batiment">Bâtiment &amp; Silos</button>
+        </div>
+
+        <div class="featured-project reveal">
+          <div class="fp-media">
+            <img id="fpMainImg" src="assets/images/projects/sonatrach-alrar/photo_1.webp" alt="Unités de Séparation &amp; Décarbonatation — Alrar" />
+            <div class="fp-thumbs" id="fpThumbs"></div>
+          </div>
+          <div class="fp-body">
+            <div>
+              <span class="fp-sector" id="fpSector">Énergie &amp; Pétrochimie</span>
+              <h3 id="fpTitle">Unités de Séparation &amp; Décarbonatation — Alrar</h3>
+              <p id="fpDesc">
+                Fourniture de coffrages lourds et systèmes d'étaiement certifiés pour les unités industrielles stratégiques de décarbonatation et séparation en plein Sahara.
+              </p>
+            </div>
+            <div class="fp-meta">
+              <div>
+                <strong style="display:block; color: var(--navy-deep);" id="fpClient">GCB</strong>
+                <span style="font-size: 0.875rem; color: var(--text-subtle);" id="fpLoc">Alrar, Wilaya d'Illizi</span>
+              </div>
+              <img id="fpLogo" src="assets/images/projects/sonatrach-alrar/logo.png" alt="Logo partenaire" />
+            </div>
+          </div>
+        </div>
+
+        <div class="projects-strip reveal" id="projectsStrip"></div>
+      </div>
+    </section>
+
+    <!-- 4. Systèmes Techniques par Ouvrage -->
+    <section class="section" id="systemes">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Trouvez le système adapté à chaque ouvrage béton.</h2>
+          <p class="section-lead">
+            Sélectionnez le type d'élément structurel pour consulter nos solutions dédiées et ouvrir directement leur manuel technique.
+          </p>
+        </div>
+
+        <div class="sys-tabs reveal" role="tablist" aria-label="Familles d'ouvrages">
+          <button type="button" class="pill-btn active" role="tab" aria-selected="true" data-sys-group="dalles">Dalles &amp; Planchers</button>
+          <button type="button" class="pill-btn" role="tab" aria-selected="false" data-sys-group="voiles">Voiles &amp; Noyaux</button>
+          <button type="button" class="pill-btn" role="tab" aria-selected="false" data-sys-group="poteaux">Poteaux &amp; Piles</button>
+          <button type="button" class="pill-btn" role="tab" aria-selected="false" data-sys-group="ponts">Ponts &amp; Étaiement lourd</button>
+          <button type="button" class="pill-btn" role="tab" aria-selected="false" data-sys-group="echafaudage">Échafaudage &amp; Accès</button>
+        </div>
+
+        <div class="sys-grid reveal" id="sysGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. Bureau d'Études & Partenaires (Navy Band) -->
+    <section class="section section-navy" id="etudes">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Une méthode d'ingénierie éprouvée, des plans jusqu'au coulage.</h2>
+          <p class="section-lead">
+            Nos ingénieurs temporaires accompagnent les entreprises algériennes et groupements EPC à chaque étape du projet.
+          </p>
+        </div>
+
+        <div class="bim-grid reveal">
+          <div class="bim-steps">
+            <div class="bim-step">
+              <span class="bim-num">01</span>
+              <div>
+                <h3>Réception &amp; analyse des plans DWG</h3>
+                <p>Étude des géométries, pressions béton, hauteurs d'étaiement et objectifs de rotation des équipes.</p>
+              </div>
+            </div>
+            <div class="bim-step">
+              <span class="bim-num">02</span>
+              <div>
+                <h3>Calepinage BIM 3D &amp; note de calcul FEA</h3>
+                <p>Dimensionnement complet sous normes BS 5975 &amp; EN 12810 avec nomenclature exacte des pièces.</p>
+              </div>
+            </div>
+            <div class="bim-step">
+              <span class="bim-num">03</span>
+              <div>
+                <h3>Préparation &amp; expédition Dar El Beïda</h3>
+                <p>Colisage contrôlé et livraison cadencée sur les 58 wilayas selon le planning de gros œuvre.</p>
+              </div>
+            </div>
+            <div class="bim-step">
+              <span class="bim-num">04</span>
+              <div>
+                <h3>Assistance chantier &amp; contrôle pré-coulage</h3>
+                <p>Formation des équipes sur site et validation des contreventements avant mise en œuvre du béton.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bim-visual">
+            <img src="assets/images/etude.webp" alt="Bureau d'études et calepinage BIM ACROW DZ" />
+          </div>
+        </div>
+
+        <div class="partners-strip reveal">
+          <p>Entreprises et maîtres d'ouvrage accompagnés en Algérie :</p>
+          <div class="logos-grid">
+            <div class="logo-card"><img src="assets/images/sonatrach.svg" alt="Sonatrach" /></div>
+            <div class="logo-card"><img src="assets/images/cosider.png" alt="Cosider" /></div>
+            <div class="logo-card"><img src="assets/images/gcb.png" alt="GCB" /></div>
+            <div class="logo-card"><img src="assets/images/ORASCOM.png" alt="Orascom Construction" /></div>
+            <div class="logo-card"><img src="assets/images/PETROFAC.png" alt="Petrofac" /></div>
+            <div class="logo-card"><img src="assets/images/cevital.png" alt="Cevital" /></div>
+            <div class="logo-card"><img src="assets/images/seror.png" alt="SEROR" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Bibliothèque des 20 Catalogues PDF -->
+    <section class="section section-light" id="catalogues">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">20 catalogues techniques à feuilleter ou télécharger.</h2>
+          <p class="section-lead">
+            Consultez nos manuels détaillés en ligne dans notre visionneuse interactive ou téléchargez les fiches PDF pour vos dossiers techniques.
+          </p>
+        </div>
+
+        <div class="catalog-bar reveal">
+          <label class="search-box" aria-label="Rechercher un catalogue">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="search" id="catalogSearch" placeholder="Rechercher Alu-Deck, Ring-Lock, Combishore..." />
+          </label>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;" role="group" aria-label="Catégories de catalogues">
+            <button type="button" class="pill-btn active" data-cat="all">Tous (20)</button>
+            <button type="button" class="pill-btn" data-cat="Slabs">Dalles</button>
+            <button type="button" class="pill-btn" data-cat="Walls">Voiles</button>
+            <button type="button" class="pill-btn" data-cat="Columns">Poteaux</button>
+            <button type="button" class="pill-btn" data-cat="Shoring">Étaiement &amp; Ponts</button>
+            <button type="button" class="pill-btn" data-cat="Props">Étais</button>
+          </div>
+        </div>
+
+        <div class="catalog-grid reveal" id="catalogGrid"></div>
+
+        <div class="catalog-foot reveal">
+          <span id="catalogCount" style="font-size: 0.9375rem; font-weight: 600; color: var(--text-muted);"></span>
+          <button type="button" class="btn btn-outline-navy" id="catalogToggleBtn">Afficher les 20 catalogues</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Contact & Devis Rapide -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Parlez à nos ingénieurs pour votre prochain chantier.</h2>
+          <p class="section-lead">
+            Précisez vos besoins en achat, location ou étude technique : notre équipe basée à Dar El Beïda répond sous 24 h ouvrées.
+          </p>
+        </div>
+
+        <div class="contact-wrap reveal">
+          <aside class="hq-card">
+            <div>
+              <h3>Siège &amp; Dépôt National ACROW DZ</h3>
+              <p>Stock permanent de coffrage et d'étaiement prêt à l'expédition sur tout le territoire algérien.</p>
+            </div>
+
+            <div class="hq-info-list">
+              <div class="hq-info-item">
+                <strong>Adresse Siège &amp; Parc</strong>
+                <span>Cité des Travailleurs, lot n°9 groupe 2, 16033 Dar El Beïda, Alger</span>
+              </div>
+              <div class="hq-info-item">
+                <strong>Téléphone Commercial</strong>
+                <a href="tel:+21328230945">(+213) 28 23 09 45</a>
+              </div>
+              <div class="hq-info-item">
+                <strong>Email Technique</strong>
+                <a href="mailto:acrow-dz@acrow.co">acrow-dz@acrow.co</a>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="devis.html" class="btn btn-red">Devis détaillé</a>
+              <a href="https://wa.me/21328230945" target="_blank" rel="noopener noreferrer" class="btn btn-glass">WhatsApp Pro</a>
+            </div>
+          </aside>
+
+          <form class="quote-card" id="quickQuoteForm">
+            <div class="field">
+              <label for="qName">Nom et fonction</label>
+              <input id="qName" name="name" type="text" required placeholder="Ex. Karim B. — Directeur Travaux" />
+            </div>
+            <div class="field">
+              <label for="qCompany">Entreprise / Organisme</label>
+              <input id="qCompany" name="company" type="text" required placeholder="Ex. Entreprise BTP / EPE" />
+            </div>
+            <div class="field">
+              <label for="qPhone">Téléphone</label>
+              <input id="qPhone" name="phone" type="tel" required placeholder="05 / 06 / 07 ..." />
+            </div>
+            <div class="field">
+              <label for="qMode">Type de demande</label>
+              <select id="qMode" name="mode">
+                <option value="location">Location de matériel</option>
+                <option value="vente">Achat matériel neuf</option>
+                <option value="etude">Étude technique BIM / FEA</option>
+                <option value="mixte">Vente + Location + Étude</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="qDetails">Ouvrage, wilaya et surface estimée</label>
+              <textarea id="qDetails" name="details" rows="4" required placeholder="Ex. Dalles 4 500 m² à Oran, voiles grande hauteur, étaiement pont..."></textarea>
+            </div>
+            <div class="field full" style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+              <span style="font-size: 0.875rem; color: var(--text-muted);">Réponse technique sous 24 h ouvrées.</span>
+              <button type="submit" class="btn btn-red">Envoyer ma demande</button>
+            </div>
+            <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/images/acrow-logo-white.svg" alt="ACROW DZ" style="height: 34px; width: auto;" />
+          <p>
+            Filiale nationale du groupe ACROW (fondé en 1977). Coffrage modulaire, étaiement lourd et échafaudages certifiés en Algérie.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#poles">Savoir-faire</a></li>
+            <li><a href="#realisations">Projets livrés</a></li>
+            <li><a href="#systemes">Systèmes techniques</a></li>
+            <li><a href="#catalogues">20 Catalogues</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services &amp; Versions</h4>
+          <ul>
+            <li><a href="devis.html">Demander un devis</a></li>
+            <li><a href="ebook-reader.html?pdf=pdf/acrow-product-range.pdf&title=ACROW%20General%20Product%20Range">Visionneuse PDF</a></li>
+            <li><a href="index.html">Site principal (v1)</a></li>
+            <li><a href="modele-v2.html">Modèle éditorial (v2)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Conformité</h4>
+          <ul>
+            <li>ISO 9001:2015</li>
+            <li>ISO 14001:2015</li>
+            <li>ISO 45001:2018</li>
+            <li>BS 5975 · EN 12810 / 12811</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 ACROW DZ SARL — Dar El Beïda, Alger.</span>
+        <span>Version Corporate Moderne Épurée (v3)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==============================================
+    // 1. Adaptive Header Scroll State & Mobile Drawer
+    // ==============================================
+    const siteHeader = document.getElementById('siteHeader');
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    function syncHeaderScroll() {
+      siteHeader.classList.toggle('scrolled', window.scrollY > 40);
+    }
+    window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+    syncHeaderScroll();
+
+    mobileToggle.addEventListener('click', () => {
+      const open = mobileDrawer.classList.toggle('open');
+      mobileToggle.setAttribute('aria-expanded', String(open));
+      mobileDrawer.setAttribute('aria-hidden', String(!open));
+    });
+    mobileDrawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
+      });
+    });
+
+    // ==============================================
+    // 2. Smooth Scroll Reveal
+    // ==============================================
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      revealEls.forEach((el) => obs.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('in-view'));
+    }
+
+    // ==============================================
+    // 3. 5 Poles Switcher
+    // ==============================================
+    const POLES = [
+      {
+        title: 'Vente de matériel certifié neuf',
+        desc: 'Acquisition directe d\'équipements fabriqués selon les standards ISO 9001, BS 5975 et EN 12810 / 12811 avec soudure robotisée, découpe CNC et protection anticorrosion durable.',
+        img: 'assets/images/cofrage.webp',
+        specs: [['Normes', 'BS 5975 / EN 12810'], ['Gamme', '20 systèmes complets'], ['Certifications', 'ISO 9001 · 14001 · 45001']]
+      },
+      {
+        title: 'Location modulable courte & longue durée',
+        desc: 'Préservez votre trésorerie chantier grâce à notre parc locatif régional de plus de 100 000 tonnes : dalle Alu-Deck, panneaux Vari-Form, tours Combishore et échafaudages Ring-Lock.',
+        img: 'assets/images/location.webp',
+        specs: [['Parc régional', '100 000+ tonnes'], ['Rotation', 'Adaptée au phasage'], ['Dépôt national', 'Dar El Beïda, Alger']]
+      },
+      {
+        title: 'Bureau d\'études BIM 3D & notes FEA',
+        desc: 'Chaque projet bénéficie d\'un dossier complet : modélisation 3D, calcul par éléments finis (FEA), plans de calepinage détaillés et séquencement des phases de décoffrage précoce.',
+        img: 'assets/images/etude.webp',
+        specs: [['Ingénierie', 'BIM 3D & FEA'], ['Référentiel', 'Eurocodes & BS 5975'], ['Livrables', 'Plans + nomenclatures']]
+      },
+      {
+        title: 'Logistique synchronisée sur 58 wilayas',
+        desc: 'Approvisionnement cadencé sur tout le territoire algérien, des zones portuaires du littoral jusqu\'aux sites énergétiques et miniers d\'Illizi, Béchar et Tindouf.',
+        img: 'assets/images/mat.webp',
+        specs: [['Couverture', '58 wilayas'], ['Colisage', 'Palettes & rackings'], ['Délais', 'Juste-à-temps']]
+      },
+      {
+        title: 'Assistance montage & reconditionnement',
+        desc: 'Nos ingénieurs travaux temporaires supervisent le montage initial, réalisent les contrôles avant coulage et assurent la remise à neuf complète des parcs clients.',
+        img: 'assets/images/metal.webp',
+        specs: [['Supervision', 'Ingénieurs certifiés'], ['Sécurité', 'Inspection pré-coulage'], ['Maintenance', 'Atelier réfection dédié']]
+      }
+    ];
+
+    const poleItems = document.querySelectorAll('.pole-item');
+    const poleImg = document.getElementById('poleImg');
+    const poleTitle = document.getElementById('poleTitle');
+    const poleDesc = document.getElementById('poleDesc');
+    const poleHighlights = document.getElementById('poleHighlights');
+
+    poleItems.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = POLES[Number(btn.dataset.pole)];
+        if (!item) return;
+
+        poleItems.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        poleImg.src = item.img;
+        poleImg.alt = item.title;
+        poleTitle.textContent = item.title;
+        poleDesc.textContent = item.desc;
+        poleHighlights.innerHTML = item.specs
+          .map(([k, v]) => `<div><span>${k}</span><strong>${v}</strong></div>`)
+          .join('');
+      });
+    });
+
+    // ==============================================
+    // 4. Algerian Mega-Projects Showcase
+    // ==============================================
+    const PROJECTS = [
+      {
+        id: 'sonatrach-alrar',
+        title: 'Unités de Séparation & Décarbonatation — Alrar',
+        client: 'GCB',
+        location: "Alrar, Wilaya d'Illizi",
+        category: 'energie',
+        categoryName: 'Énergie & Pétrochimie',
+        desc: "Fourniture de coffrages lourds et systèmes d'étaiement certifiés pour les unités industrielles stratégiques de décarbonatation et séparation en plein Sahara.",
+        logo: 'assets/images/projects/sonatrach-alrar/logo.png',
+        photos: ['assets/images/projects/sonatrach-alrar/photo_1.webp', 'assets/images/projects/sonatrach-alrar/photo_2.webp', 'assets/images/projects/sonatrach-alrar/photo_3.webp']
+      },
+      {
+        id: 'gara-djebilet-bechar',
+        title: 'Ligne Ferroviaire Mine de Fer Gâra Djebilet — Béchar',
+        client: 'SEROR / SNTF',
+        location: 'Béchar — Tindouf',
+        category: 'transport',
+        categoryName: 'Infrastructures Ferroviaires',
+        desc: "Systèmes de coffrage d'ouvrages d'art, ponts et passages supérieurs pour le corridor ferroviaire minier géant reliant Gâra Djebilet à Béchar.",
+        logo: 'assets/images/projects/gara-djebilet-bechar/logo.png',
+        photos: ['assets/images/projects/gara-djebilet-bechar/photo_1.jpg', 'assets/images/projects/gara-djebilet-bechar/photo_2.jpg']
+      },
+      {
+        id: 'barrage-oued-ksari',
+        title: "Barrage Hydraulique d'Oued Ksari",
+        client: 'NUROL Construction',
+        location: 'Tizi Ouzou',
+        category: 'hydraulique',
+        categoryName: 'Hydraulique & Barrages',
+        desc: "Coffrage unilatéral lourd et tours d'étaiement haute résistance pour la réalisation des massifs béton et évacuateurs de crues du barrage.",
+        logo: 'assets/images/projects/barrage-oued-ksari/logo.png',
+        photos: ['assets/images/projects/barrage-oued-ksari/photo_1.webp', 'assets/images/projects/barrage-oued-ksari/photo_2.webp']
+      },
+      {
+        id: 'dessalement-boumerdes-oran',
+        title: "Stations de Dessalement d'Eau de Mer (Cap Djinet & Oran)",
+        client: 'GCB',
+        location: 'Boumerdès & Oran',
+        category: 'hydraulique',
+        categoryName: 'Dessalement & Eau',
+        desc: "Coffrages modulaires pour bassins de filtration, bâches d'eau et stations de pompage côtières à haute cadence de bétonnage.",
+        logo: 'assets/images/projects/dessalement-boumerdes-oran/logo.png',
+        photos: ['assets/images/projects/dessalement-boumerdes-oran/photo_1.webp', 'assets/images/projects/dessalement-boumerdes-oran/photo_2.jpg']
+      },
+      {
+        id: 'metro-alger-extension',
+        title: "Extension du Métro d'Alger (Viaducs & Stations)",
+        client: "EMA / Cosider",
+        location: 'Alger (Aéroport & Baraki)',
+        category: 'transport',
+        categoryName: 'Transport Urbain',
+        desc: "Systèmes complets de coffrage de piles, voussoirs et tabliers pour le viaduc aérien et les stations d'interconnexion du métro.",
+        logo: 'assets/images/projects/metro-alger-extension/logo.png',
+        photos: ['assets/images/projects/metro-alger-extension/photo_1.webp', 'assets/images/projects/metro-alger-extension/photo_2.webp', 'assets/images/projects/metro-alger-extension/photo_3.webp']
+      },
+      {
+        id: 'metro-alger-ligne',
+        title: "Extension Souterraine du Métro d'Alger",
+        client: 'Cosider TP / EMA',
+        location: "Wilaya d'Alger",
+        category: 'transport',
+        categoryName: 'Souterrain & Tunnels',
+        desc: "Coffrage de voiles contre-terre, radiers épais et dalles de couverture de stations souterraines en milieu urbain dense.",
+        logo: 'assets/images/projects/metro-alger-ligne/logo.png',
+        photos: ['assets/images/projects/metro-alger-ligne/photo_1.webp', 'assets/images/projects/metro-alger-ligne/photo_2.webp']
+      },
+      {
+        id: 'sonatrach-gaz-petrole',
+        title: "Complexe d'Extraction de Gaz & Pétrole",
+        client: 'GCB',
+        location: 'Champs Pétroliers Sud Algérien',
+        category: 'energie',
+        categoryName: 'Énergie & Pétrole',
+        desc: "Échafaudages industriels de montage et structures d'étaiement lourd pour les installations de compression et traitement de gaz.",
+        logo: 'assets/images/projects/sonatrach-gaz-petrole/logo.png',
+        photos: ['assets/images/projects/sonatrach-gaz-petrole/photo_1.webp', 'assets/images/projects/sonatrach-gaz-petrole/photo_2.webp']
+      },
+      {
+        id: 'sonatrach-siege-alger',
+        title: 'Nouveau Siège Social SONATRACH',
+        client: 'GCB',
+        location: "Hydra, Wilaya d'Alger",
+        category: 'batiment',
+        categoryName: 'Bâtiments Tertiaires',
+        desc: "Coffrage de dalles de grandes portées et poteaux architecturaux pour l'immeuble de direction générale de la compagnie nationale.",
+        logo: 'assets/images/projects/sonatrach-siege-alger/logo.png',
+        photos: ['assets/images/projects/sonatrach-siege-alger/photo_1.jpg', 'assets/images/projects/sonatrach-siege-alger/photo_2.webp']
+      },
+      {
+        id: 'silos-cereales-si-mustapha',
+        title: 'Silos Portuaires & Agricoles de 100 000 Tonnes',
+        client: 'OAIC / Entreprises Nationales',
+        location: 'Si Mustapha, Wilaya de Boumerdès',
+        category: 'batiment',
+        categoryName: 'Agro-Industrie & Silos',
+        desc: 'Système de coffrage circulaire et grimpant pour la coulée continue de batteries de silos de céréales de 100 000 tonnes.',
+        logo: 'assets/images/projects/silos-cereales-si-mustapha/logo.png',
+        photos: ['assets/images/projects/silos-cereales-si-mustapha/silo-acrow-aerial.webp', 'assets/images/projects/silos-cereales-si-mustapha/silo-acrow-core.webp', 'assets/images/projects/silos-cereales-si-mustapha/photo_1.jpg']
+      },
+      {
+        id: 'quatrieme-rocade-sud',
+        title: '4ème Rocade Sud : Lots 1 & 2 (Hannacha — Berrouaghia)',
+        client: 'ANA',
+        location: 'Médéa — RN1',
+        category: 'transport',
+        categoryName: "Autoroutes & Ouvrages d'Art",
+        desc: "Tables de ponts et coffrages de chevêtres d'échangeurs autoroutiers sur le tracé de la 4ème rocade d'Alger.",
+        logo: 'assets/images/projects/quatrieme-rocade-sud/logo.png',
+        photos: ['assets/images/projects/quatrieme-rocade-sud/photo_1.jpg', 'assets/images/projects/quatrieme-rocade-sud/photo_2.webp']
+      }
+    ];
+
+    let activeProjId = PROJECTS[0].id;
+    let activeProjCat = 'all';
+
+    const fpMainImg = document.getElementById('fpMainImg');
+    const fpThumbs = document.getElementById('fpThumbs');
+    const fpSector = document.getElementById('fpSector');
+    const fpTitle = document.getElementById('fpTitle');
+    const fpDesc = document.getElementById('fpDesc');
+    const fpClient = document.getElementById('fpClient');
+    const fpLoc = document.getElementById('fpLoc');
+    const fpLogo = document.getElementById('fpLogo');
+    const projectsStrip = document.getElementById('projectsStrip');
+
+    function showFeaturedProject(proj) {
+      activeProjId = proj.id;
+      fpMainImg.src = proj.photos[0];
+      fpMainImg.alt = proj.title;
+      fpSector.textContent = proj.categoryName;
+      fpTitle.textContent = proj.title;
+      fpDesc.textContent = proj.desc;
+      fpClient.textContent = proj.client;
+      fpLoc.textContent = proj.location;
+      fpLogo.src = proj.logo;
+      fpLogo.alt = proj.client;
+
+      fpThumbs.innerHTML = proj.photos
+        .map((src, i) => `
+          <button type="button" class="fp-thumb ${i === 0 ? 'active' : ''}" data-photo="${src}" aria-label="Photo ${i + 1}">
+            <img src="${src}" alt="" loading="lazy" />
+          </button>
+        `)
+        .join('');
+
+      fpThumbs.querySelectorAll('.fp-thumb').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          fpThumbs.querySelectorAll('.fp-thumb').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          fpMainImg.src = btn.dataset.photo;
+        });
+      });
+    }
+
+    function renderProjectsStrip() {
+      const list = activeProjCat === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === activeProjCat);
+      if (!list.some((p) => p.id === activeProjId) && list.length > 0) {
+        showFeaturedProject(list[0]);
+      }
+      projectsStrip.innerHTML = list
+        .map((p) => `
+          <button type="button" class="proj-mini ${p.id === activeProjId ? 'active' : ''}" data-proj-id="${p.id}">
+            <div class="proj-mini-img"><img src="${p.photos[0]}" alt="${p.title}" loading="lazy" /></div>
+            <div class="proj-mini-txt">
+              <strong>${p.title}</strong>
+              <span>${p.location}</span>
+            </div>
+          </button>
+        `)
+        .join('');
+
+      projectsStrip.querySelectorAll('.proj-mini').forEach((card) => {
+        card.addEventListener('click', () => {
+          const found = PROJECTS.find((p) => p.id === card.dataset.projId);
+          if (found) {
+            showFeaturedProject(found);
+            renderProjectsStrip();
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll('[data-proj-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-proj-cat]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeProjCat = btn.dataset.projCat;
+        renderProjectsStrip();
+      });
+    });
+
+    showFeaturedProject(PROJECTS[0]);
+    renderProjectsStrip();
+
+    // ==============================================
+    // 5. Systems Finder by Element
+    // ==============================================
+    const SYSTEM_GROUPS = {
+      dalles: [
+        { name: 'ACROW Alu-Deck', norm: 'Tête tombante', desc: 'Panneaux aluminium modulaires permettant le décoffrage anticipé de la peau coffrante sous 3 jours.', kv: [['Décoffrage', 'Dès 3 jours'], ['Manutention', 'Sans grue']], pdf: 'pdf/acrow-aludeck-slab-system.pdf', title: 'ACROW Alu-Deck Modular Slab System' },
+        { name: 'ACROW Flex Slab', norm: 'Poutrelles H20', desc: 'Système flexible à poutrelles bois H20 et étais réglables adaptable à toute géométrie de plancher.', kv: [['Adaptation', 'Toutes géométries'], ['Étais', 'EN 1065 / Alu-Prop']], pdf: 'pdf/acrow-flex-slab-system.pdf', title: 'ACROW Flex Slab System' },
+        { name: 'Prop Table Form', norm: 'Tables prémontées', desc: 'Tables coffrantes préassemblées déplacées par fourche à grue pour plateaux répétitifs.', kv: [['Usage', 'Tours & tertiaire'], ['Cadence', 'Cycle rapide']], pdf: 'pdf/acrow-prop-table-form.pdf', title: 'ACROW Prop Table Form System' },
+        { name: 'Shorebrace Table Form', norm: 'Dalles épaisses', desc: 'Tables à cadres d\'étaiement renforcés pour grandes hauteurs sous plafond et dalles industrielles.', kv: [['Application', 'Grandes hauteurs'], ['Stabilité', 'Cadres croisés']], pdf: 'pdf/acrow-shorebrace-table-form.pdf', title: 'ACROW Shorebrace Table Form' }
+      ],
+      voiles: [
+        { name: 'ACROW Vari-Form', norm: 'Cadre acier', desc: 'Panneaux modulaires manipulés à la grue pour voiles de grande hauteur avec finition béton soignée.', kv: [['Manutention', 'À la grue'], ['Finition', 'Parement lisse']], pdf: 'pdf/acrow-vari-form-system.pdf', title: 'ACROW Vari-Form System' },
+        { name: 'ACROW Tech-Form', norm: 'Universel', desc: 'Cadres acier haute limite élastique avec contreplaqué bouleau pour voiles, fondations et poteaux.', kv: [['Polyvalence', 'Voiles & poteaux'], ['Peau', 'Bouleau multi-plis']], pdf: 'pdf/acrow-tech-form.pdf', title: 'ACROW Tech-Form Panels' },
+        { name: 'One-Side Shutter', norm: 'Une seule face', desc: 'Chevalets triangulaires pour voiles contre-terre, barrages et parois moulées souterraines.', kv: [['Type', 'Contre-terre'], ['Ancrage', 'Reprise en radier']], pdf: 'pdf/acrow-one-side-shutter.pdf', title: 'ACROW One-Side Shutter Formwork' },
+        { name: 'ACROW ECO-Form', norm: 'Manoportable', desc: 'Panneaux modulaires légers manutentionnés à la main pour fondations, soubassements et noyaux.', kv: [['Pose', 'Manuelle rapide'], ['Usage', 'Bâtiment & génie civil']], pdf: 'pdf/acrow-eco-form.pdf', title: 'ACROW ECO-Form System' }
+      ],
+      poteaux: [
+        { name: 'ACROW V.M.C Column', norm: 'Section variable', desc: 'Système réglable pour poteaux carrés ou rectangulaires de 20x20 cm jusqu\'à 120x120 cm sans tiges internes.', kv: [['Plage', '20 à 120 cm'], ['Finition', 'Sans tige traversante']], pdf: 'pdf/acrow-vmc-column-system.pdf', title: 'ACROW V.M.C System For Columns' },
+        { name: 'Circular Column', norm: 'Coquilles acier', desc: 'Demi-coquilles métalliques rigides pour piles et colonnes circulaires de qualité parement soigné.', kv: [['Géométrie', 'Circulaire'], ['Verrouillage', 'Rapide']], pdf: 'pdf/acrow-circular-column.pdf', title: 'ACROW Circular Column Formwork' }
+      ],
+      ponts: [
+        { name: 'ACROW Combishore', norm: '200 kN / pied', desc: 'Tours d\'étaiement modulaire haute capacité conçues pour supporter jusqu\'à 200 kN par pied.', kv: [['Charge max', '200 kN / pied'], ['Ouvrages', 'Ponts & viaducs']], pdf: 'pdf/acrow-combishore-system.pdf', title: 'ACROW Combishore Shoring System' },
+        { name: 'Bridge Table & Parapet', norm: 'Encorbellement', desc: 'Treillis lourds et équipages mobiles pour tabliers de viaducs, chevêtres et corniches.', kv: [['Structure', 'Treillis lourds'], ['Secteur', 'Ouvrages d\'art']], pdf: 'pdf/acrow-bridge-table-form.pdf', title: 'ACROW Bridge Table Form & Heavy Shoring' },
+        { name: 'Big Steel Panels', norm: 'Méga-panneaux', desc: 'Panneaux acier grand format pour bassins de dessalement, barrages hydrauliques et culées.', kv: [['Format', 'Très grand'], ['Usage', 'Barrages & bassins']], pdf: 'pdf/acrow-big-steel-panel.pdf', title: 'ACROW Big Steel Panel System' },
+        { name: 'Heavy Duty Frame', norm: 'Cadres auto-alignés', desc: 'Tours à cadres acier haute stabilité pour étaiement rapide de grandes portées.', kv: [['Montage', 'Auto-alignant'], ['Rigidité', 'Forte inertie']], pdf: 'pdf/acrow-frame-system.pdf', title: 'ACROW Heavy Duty Frame System' }
+      ],
+      echafaudage: [
+        { name: 'ACROW Ring-Lock', norm: 'EN 12810 / 12811', desc: 'Échafaudage multidirectionnel à rosace pour accès industriels, unités pétrochimiques et façades.', kv: [['Nœud', 'Rosace 8 axes'], ['Secteur', 'Oil & Gas / BTP']], pdf: 'pdf/acrow-ring-lock-system.pdf', title: 'ACROW Ring-Lock Shoring & Scaffolding' },
+        { name: 'ACROW Cup-Lock', norm: 'Nœud coupelle', desc: 'Échafaudage rigide à verrouillage par coupelle adapté aux accès façades et étaiements.', kv: [['Verrou', 'Coupelle forgée'], ['Polyvalence', 'Accès & étaiement']], pdf: 'pdf/acrow-cup-lock-system.pdf', title: 'ACROW Cup-Lock System' },
+        { name: 'Étais Acier EN 1065', norm: 'EN 1065', desc: 'Étais télescopiques certifiés avec goupille imperdable et protection anti-pincement.', kv: [['Norme', 'EN 1065'], ['Sécurité', 'Anti-écrasement']], pdf: 'pdf/acrow-european-prop.pdf', title: 'ACROW European Standard Steel Props' },
+        { name: 'Alu-Prop', norm: 'Haute charge alu', desc: 'Étais aluminium légers à filetage continu pour fortes hauteurs et manutention optimisée.', kv: [['Alliage', 'Alu haute rés.'], ['Réglage', 'Filetage continu']], pdf: 'pdf/acrow-alu-prop.pdf', title: 'ACROW Aluminum Props (Alu-Prop)' }
+      ]
+    };
+
+    const sysGrid = document.getElementById('sysGrid');
+
+    function renderSysGroup(key) {
+      const list = SYSTEM_GROUPS[key] || [];
+      sysGrid.innerHTML = list.map((s) => {
+        const readerUrl = `ebook-reader.html?pdf=${encodeURIComponent(s.pdf)}&title=${encodeURIComponent(s.title)}`;
+        return `
+          <article class="sys-card">
+            <div>
+              <div class="sys-card-top">
+                <h3>${s.name}</h3>
+                <span class="sys-badge">${s.norm}</span>
+              </div>
+              <p style="margin-top: 10px; color: var(--text-muted);">${s.desc}</p>
+            </div>
+            <div>
+              <div class="sys-specs">
+                ${s.kv.map(([k, v]) => `<div><span>${k}</span><strong>${v}</strong></div>`).join('')}
+              </div>
+              <div class="sys-links" style="margin-top: 16px;">
+                <a href="${readerUrl}" class="primary-link">Ouvrir le manuel &rarr;</a>
+                <a href="${s.pdf}" download style="color: var(--text-subtle); font-size: 0.8125rem;">Télécharger PDF</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('[data-sys-group]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-sys-group]').forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        renderSysGroup(btn.dataset.sysGroup);
+      });
+    });
+
+    renderSysGroup('dalles');
+
+    // ==============================================
+    // 6. 20 Technical Catalogs (.webp verified)
+    // ==============================================
+    const MANUALS = [
+      { title: 'ACROW General Product Range', cat: 'All', catLabel: 'Gamme Générale', pages: 2, size: 10.6, pdf: 'pdf/acrow-product-range.pdf', cover: 'assets/images/ebook-covers/acrow-product-range-cover.webp', desc: 'Catalogue maître couvrant toutes les gammes coffrage et échafaudage.' },
+      { title: 'ACROW Alu-Deck Modular Slab', cat: 'Slabs', catLabel: 'Dalles', pages: 20, size: 11.5, pdf: 'pdf/acrow-aludeck-slab-system.pdf', cover: 'assets/images/ebook-covers/acrow-aludeck-slab-system-cover.webp', desc: 'Panneaux aluminium à tête tombante pour décoffrage sous 3 jours.' },
+      { title: 'ACROW Flex Slab System', cat: 'Slabs', catLabel: 'Dalles', pages: 18, size: 17.0, pdf: 'pdf/acrow-flex-slab-system.pdf', cover: 'assets/images/ebook-covers/acrow-flex-slab-system-cover.webp', desc: 'Coffrage de dalles à poutrelles H20 et étais réglables.' },
+      { title: 'ACROW Prop Table Form', cat: 'Slabs', catLabel: 'Dalles', pages: 20, size: 17.8, pdf: 'pdf/acrow-prop-table-form.pdf', cover: 'assets/images/ebook-covers/acrow-prop-table-form-cover.webp', desc: 'Tables prémontées pour cadences multi-étages.' },
+      { title: 'ACROW Shorebrace Table Form', cat: 'Slabs', catLabel: 'Dalles', pages: 24, size: 23.2, pdf: 'pdf/acrow-shorebrace-table-form.pdf', cover: 'assets/images/ebook-covers/acrow-shorebrace-table-form-cover.webp', desc: 'Tables d\'étaiement lourd pour fortes hauteurs sous dalle.' },
+      { title: 'ACROW Vari-Form System', cat: 'Walls', catLabel: 'Voiles', pages: 20, size: 16.6, pdf: 'pdf/acrow-vari-form-system.pdf', cover: 'assets/images/ebook-covers/acrow-vari-form-system-cover.webp', desc: 'Panneaux modulaires grutables pour voiles grande hauteur.' },
+      { title: 'ACROW Tech-Form Panels', cat: 'Walls', catLabel: 'Voiles', pages: 32, size: 27.0, pdf: 'pdf/acrow-tech-form.pdf', cover: 'assets/images/ebook-covers/acrow-tech-form-cover.webp', desc: 'Cadres acier haute résistance avec peau bouleau.' },
+      { title: 'ACROW H-20 & Soldier Wall', cat: 'Walls', catLabel: 'Voiles', pages: 23, size: 36.2, pdf: 'pdf/acrow-h20-wall-soldier.pdf', cover: 'assets/images/ebook-covers/acrow-h20-wall-soldier-cover.webp', desc: 'Poutrelles H20 et profilés Soldier pour hautes pressions.' },
+      { title: 'ACROW One-Side Shutter', cat: 'Walls', catLabel: 'Voiles', pages: 20, size: 17.7, pdf: 'pdf/acrow-one-side-shutter.pdf', cover: 'assets/images/ebook-covers/acrow-one-side-shutter-cover.webp', desc: 'Chevalets pour murs de soutènement et barrages.' },
+      { title: 'ACROW Big Steel Panel', cat: 'Walls', catLabel: 'Voiles', pages: 24, size: 7.9, pdf: 'pdf/acrow-big-steel-panel.pdf', cover: 'assets/images/ebook-covers/acrow-big-steel-panel-cover.webp', desc: 'Grands panneaux acier pour ouvrages hydrauliques et génie civil.' },
+      { title: 'ACROW ECO-Form System', cat: 'Walls', catLabel: 'Voiles', pages: 24, size: 6.2, pdf: 'pdf/acrow-eco-form.pdf', cover: 'assets/images/ebook-covers/acrow-eco-form-cover.webp', desc: 'Système manoportable sans grue pour fondations et voiles.' },
+      { title: 'ACROW V.M.C Column System', cat: 'Columns', catLabel: 'Poteaux', pages: 20, size: 22.6, pdf: 'pdf/acrow-vmc-column-system.pdf', cover: 'assets/images/ebook-covers/acrow-vmc-column-system-cover.webp', desc: 'Coffrage variable de 20x20 à 120x120 cm sans tige interne.' },
+      { title: 'ACROW Circular Column', cat: 'Columns', catLabel: 'Poteaux', pages: 9, size: 5.3, pdf: 'pdf/acrow-circular-column.pdf', cover: 'assets/images/ebook-covers/acrow-circular-column-cover.webp', desc: 'Coquilles acier rigides pour colonnes et piles rondes.' },
+      { title: 'ACROW Combishore System', cat: 'Shoring', catLabel: 'Étaiement & Ponts', pages: 24, size: 9.5, pdf: 'pdf/acrow-combishore-system.pdf', cover: 'assets/images/ebook-covers/acrow-combishore-system-cover.webp', desc: 'Tours d\'étaiement lourd jusqu\'à 200 kN par pied.' },
+      { title: 'ACROW Bridge Table & Shoring', cat: 'Shoring', catLabel: 'Étaiement & Ponts', pages: 32, size: 37.0, pdf: 'pdf/acrow-bridge-table-form.pdf', cover: 'assets/images/ebook-covers/acrow-bridge-table-form-cover.webp', desc: 'Treillis lourds et équipages mobiles pour tabliers et corniches.' },
+      { title: 'ACROW Heavy Duty Frame', cat: 'Shoring', catLabel: 'Étaiement & Ponts', pages: 24, size: 22.9, pdf: 'pdf/acrow-frame-system.pdf', cover: 'assets/images/ebook-covers/acrow-frame-system-cover.webp', desc: 'Cadres acier auto-alignants à montage rapide.' },
+      { title: 'ACROW Ring-Lock System', cat: 'Shoring', catLabel: 'Étaiement & Ponts', pages: 20, size: 10.6, pdf: 'pdf/acrow-ring-lock-system.pdf', cover: 'assets/images/ebook-covers/acrow-ring-lock-system-cover.webp', desc: 'Échafaudage multidirectionnel à rosace EN 12810 / 12811.' },
+      { title: 'ACROW Cup-Lock System', cat: 'Shoring', catLabel: 'Étaiement & Ponts', pages: 20, size: 11.4, pdf: 'pdf/acrow-cup-lock-system.pdf', cover: 'assets/images/ebook-covers/acrow-cup-lock-system-cover.webp', desc: 'Échafaudage rigide à coupelles pour façades et étaiements.' },
+      { title: 'ACROW Aluminum Props (Alu-Prop)', cat: 'Props', catLabel: 'Étais', pages: 16, size: 9.8, pdf: 'pdf/acrow-alu-prop.pdf', cover: 'assets/images/ebook-covers/acrow-alu-prop-cover.webp', desc: 'Étais aluminium légers à forte capacité portante.' },
+      { title: 'ACROW European Steel Props', cat: 'Props', catLabel: 'Étais', pages: 12, size: 7.0, pdf: 'pdf/acrow-european-prop.pdf', cover: 'assets/images/ebook-covers/acrow-european-prop-cover.webp', desc: 'Étais acier certifiés EN 1065 avec broche imperdable.' }
+    ];
+
+    let catFilter = 'all';
+    let catQuery = '';
+    let showAll = false;
+
+    const catalogGrid = document.getElementById('catalogGrid');
+    const catalogCount = document.getElementById('catalogCount');
+    const catalogToggleBtn = document.getElementById('catalogToggleBtn');
+
+    function renderCatalogs() {
+      const q = catQuery.trim().toLowerCase();
+      const filtered = MANUALS.filter((m) => {
+        const okCat = catFilter === 'all' || m.cat === catFilter;
+        const okQ = !q || m.title.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q) || m.catLabel.toLowerCase().includes(q);
+        return okCat && okQ;
+      });
+      const isSearching = catFilter !== 'all' || q.length > 0;
+      const visible = (showAll || isSearching) ? filtered : filtered.slice(0, 8);
+
+      catalogGrid.innerHTML = visible.length
+        ? visible.map((m) => {
+            const readerUrl = `ebook-reader.html?pdf=${encodeURIComponent(m.pdf)}&title=${encodeURIComponent(m.title)}`;
+            return `
+              <article class="cat-card">
+                <a href="${readerUrl}" class="cat-cover" aria-label="Lire ${m.title}">
+                  <img src="${m.cover}" alt="${m.title}" loading="lazy" />
+                </a>
+                <div class="cat-body">
+                  <div>
+                    <div class="cat-meta">
+                      <span>${m.catLabel}</span>
+                      <span>${m.pages} p. · ${m.size} Mo</span>
+                    </div>
+                    <h3>${m.title}</h3>
+                    <p>${m.desc}</p>
+                  </div>
+                  <div class="cat-actions">
+                    <a href="${readerUrl}" class="read-link">Consulter &rarr;</a>
+                    <a href="${m.pdf}" download style="color: var(--text-subtle);">PDF</a>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('')
+        : `<p style="grid-column: 1 / -1; padding: 28px; background: #fff; border-radius: 10px; color: var(--text-muted);">Aucun catalogue trouvé pour « ${catQuery} ».</p>`;
+
+      catalogCount.textContent = `${visible.length} / ${filtered.length} catalogues affichés`;
+      catalogToggleBtn.style.display = (!isSearching && filtered.length > 8) ? 'inline-flex' : 'none';
+      catalogToggleBtn.textContent = showAll ? 'Réduire à 8 catalogues' : `Afficher les ${filtered.length} catalogues`;
+    }
+
+    document.getElementById('catalogSearch').addEventListener('input', (e) => {
+      catQuery = e.target.value;
+      renderCatalogs();
+    });
+    document.querySelectorAll('[data-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-cat]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        catFilter = btn.dataset.cat;
+        renderCatalogs();
+      });
+    });
+    catalogToggleBtn.addEventListener('click', () => {
+      showAll = !showAll;
+      renderCatalogs();
+    });
+    renderCatalogs();
+
+    // ==============================================
+    // 7. Quick Quote Form
+    // ==============================================
+    const quoteForm = document.getElementById('quickQuoteForm');
+    const formMsg = document.getElementById('formMsg');
+
+    quoteForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      formMsg.className = 'form-msg';
+      formMsg.textContent = '';
+
+      try {
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: quoteForm.name.value.trim(),
+            company: quoteForm.company.value.trim(),
+            phone: quoteForm.phone.value.trim(),
+            mode: quoteForm.mode.value,
+            details: quoteForm.details.value.trim()
+          })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        formMsg.className = 'form-msg ok';
+        formMsg.textContent = 'Votre demande a bien été transmise à notre bureau d\'études d\'Alger. Réponse sous 24 h ouvrées.';
+        quoteForm.reset();
+      } catch (err) {
+        formMsg.className = 'form-msg err';
+        formMsg.textContent = 'Envoi impossible pour le moment. Contactez acrow-dz@acrow.co ou (+213) 28 23 09 45.';
+      }
+    });
+  </script>
+</body>
+</html>

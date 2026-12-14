@@ -1835,6 +1835,7 @@
         const isMobileMode = () => window.innerWidth <= 767;
         let isGridMode = false;
         let isSectionVisible = true;
+        let ignoreMobileScrollSync = false;
         let autoSlideTimer = null;
         const AUTOPLAY_DELAY = 4200;
 
@@ -1873,11 +1874,13 @@
           const cards = stageTrack.querySelectorAll('.kiosk-book-card');
           const targetCard = cards[idx];
           if (!targetCard) return;
+          ignoreMobileScrollSync = true;
           const targetLeft = targetCard.offsetLeft - (stageTrack.clientWidth - targetCard.offsetWidth) / 2;
           stageTrack.scrollTo({
             left: Math.max(0, targetLeft),
             behavior: smooth ? 'smooth' : 'auto'
           });
+          setTimeout(() => { ignoreMobileScrollSync = false; }, smooth ? 420 : 220);
         }
 
         function renderGridPanel() {
@@ -2109,6 +2112,8 @@
           if (quoteBtn) {
             quoteBtn.href = `devis.html?sujet=${encodeURIComponent('Étude 3D — ' + cat.title)}`;
           }
+
+          window.dispatchEvent(new CustomEvent('acrow:catalog-change', { detail: cat }));
         }
 
         function goToIndex(idx, userTriggered = true) {
@@ -2176,7 +2181,7 @@
         // Native 60fps Scroll Sync for Mobile Swipe Snap Carousel
         let scrollSyncRaf = null;
         stageTrack.addEventListener('scroll', () => {
-          if (!isMobileMode() || isGridMode) return;
+          if (!isMobileMode() || isGridMode || ignoreMobileScrollSync) return;
           if (scrollSyncRaf) return;
           scrollSyncRaf = requestAnimationFrame(() => {
             scrollSyncRaf = null;
@@ -2240,6 +2245,7 @@
         // Resize listener
         let resizeTimer;
         window.addEventListener('resize', () => {
+          ignoreMobileScrollSync = true;
           clearTimeout(resizeTimer);
           resizeTimer = setTimeout(() => {
             if (!isMobileMode() && isGridMode) {
@@ -2250,10 +2256,31 @@
                 stopAutoSlide();
                 scrollToMobileCard(currentIndex, false);
               } else {
+                ignoreMobileScrollSync = false;
                 startAutoSlide();
               }
             }
           }, 100);
+        });
+
+        // Sync from 3D Showroom quick-select chips (pause auto-slide so user inspection stays locked)
+        window.addEventListener('acrow:select-catalog-id', (e) => {
+          const targetId = e.detail && e.detail.id;
+          if (!targetId) return;
+          if (currentCategory !== 'all') {
+            currentCategory = 'all';
+            filterChips.forEach(c => c.classList.toggle('active', c.getAttribute('data-filter') === 'all'));
+            renderStage();
+          }
+          const idx = filteredCatalogs.findIndex(c => c.id === targetId);
+          if (idx !== -1) {
+            goToIndex(idx, false);
+            stopAutoSlide();
+          }
+        });
+
+        window.addEventListener('acrow:pause-kiosk-autoplay', () => {
+          stopAutoSlide();
         });
 
         // Initial render
