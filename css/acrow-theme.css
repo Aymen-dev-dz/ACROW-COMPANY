@@ -4529,6 +4529,23 @@
   border-color: #1b154a;
   color: #ffffff;
 }
+.acrow-3d-select {
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: #fff5f5;
+  border: 1.5px solid #c8102e;
+  color: #1b154a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  max-width: 100%;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.acrow-3d-select:focus {
+  border-color: #1b154a;
+  box-shadow: 0 0 0 3px rgba(27, 21, 74, 0.14);
+}
 
 .acrow-3d-canvas-wrap {
   position: relative;

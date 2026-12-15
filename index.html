@@ -1211,11 +1211,11 @@
 
       <div class="kiosk-filter-bar" data-aos="fade-up" data-aos-delay="100" role="tablist" aria-label="Filtrer les catalogues par catégorie">
 
-        <button type="button" class="kiosk-filter-chip active" data-filter="all">Tous (20)</button>
+        <button type="button" class="kiosk-filter-chip active" data-filter="all">Tous (21)</button>
 
         <button type="button" class="kiosk-filter-chip" data-filter="walls">Voiles &amp; Murs (6)</button>
 
-        <button type="button" class="kiosk-filter-chip" data-filter="slabs">Dalles &amp; Poutres (5)</button>
+        <button type="button" class="kiosk-filter-chip" data-filter="slabs">Dalles &amp; Poutres (6)</button>
 
         <button type="button" class="kiosk-filter-chip" data-filter="columns">Poteaux (2)</button>
 
@@ -1318,6 +1318,49 @@
             <span class="acrow-3d-part-badge" id="acrow3dPartBadge">Dalle AluDeck + Voile Vari-Form + Étais</span>
           </div>
           <div class="acrow-3d-controls">
+            <select id="acrow3dSizeSelect" class="acrow-3d-select" hidden aria-label="Taille officielle du panneau Tech-Form" title="Choisir une dimension officielle ACROW Tech-Form">
+              <optgroup label="Panneaux Muraux (TFP) — H × L">
+                <option value="TFP|3.30|2.40|467.5">TFP 3.30 × 2.40 m (467.5 kg)</option>
+                <option value="TFP|3.30|1.20|213.5" selected>TFP 3.30 × 1.20 m (213.5 kg)</option>
+                <option value="TFP|3.30|0.90|175.5">TFP 3.30 × 0.90 m (175.5 kg)</option>
+                <option value="TFP|3.30|0.60|134.5">TFP 3.30 × 0.60 m (134.5 kg)</option>
+                <option value="TFP|3.30|0.30|90.5">TFP 3.30 × 0.30 m (90.5 kg)</option>
+                <option value="TFP|2.40|1.20|190.0">TFP 2.40 × 1.20 m (190.0 kg)</option>
+                <option value="TFP|2.40|0.90|132.0">TFP 2.40 × 0.90 m (132.0 kg)</option>
+                <option value="TFP|2.40|0.60|100.5">TFP 2.40 × 0.60 m (100.5 kg)</option>
+                <option value="TFP|2.40|0.30|67.0">TFP 2.40 × 0.30 m (67.0 kg)</option>
+                <option value="TFP|1.20|1.20|91.5">TFP 1.20 × 1.20 m (91.5 kg)</option>
+                <option value="TFP|1.20|0.90|75.5">TFP 1.20 × 0.90 m (75.5 kg)</option>
+                <option value="TFP|1.20|0.60|56.5">TFP 1.20 × 0.60 m (56.5 kg)</option>
+                <option value="TFP|1.20|0.30|36.5">TFP 1.20 × 0.30 m (36.5 kg)</option>
+                <option value="TFP|0.90|0.90|61.5">TFP 0.90 × 0.90 m (61.5 kg)</option>
+                <option value="TFP|0.90|0.60|45.5">TFP 0.90 × 0.60 m (45.5 kg)</option>
+                <option value="TFP|0.90|0.30|29.0">TFP 0.90 × 0.30 m (29.0 kg)</option>
+                <option value="TFP|0.60|0.60|34.0">TFP 0.60 × 0.60 m (34.0 kg)</option>
+                <option value="TFP|0.60|0.30|20.5">TFP 0.60 × 0.30 m (20.5 kg)</option>
+              </optgroup>
+              <optgroup label="Panneaux Poteaux (TFCP) — H × L">
+                <option value="TFCP|3.30|1.20|262.0">TFCP 3.30 × 1.20 m (262.0 kg)</option>
+                <option value="TFCP|3.30|0.90|213.0">TFCP 3.30 × 0.90 m (213.0 kg)</option>
+                <option value="TFCP|3.30|0.60|160.5">TFCP 3.30 × 0.60 m (160.5 kg)</option>
+                <option value="TFCP|1.20|1.20|110.5">TFCP 1.20 × 1.20 m (110.5 kg)</option>
+                <option value="TFCP|1.20|0.90|82.5">TFCP 1.20 × 0.90 m (82.5 kg)</option>
+                <option value="TFCP|1.20|0.60|64.5">TFCP 1.20 × 0.60 m (64.5 kg)</option>
+                <option value="TFCP|0.60|1.20|64.0">TFCP 0.60 × 1.20 m (64.0 kg)</option>
+                <option value="TFCP|0.60|0.90|51.5">TFCP 0.60 × 0.90 m (51.5 kg)</option>
+                <option value="TFCP|0.60|0.60|37.0">TFCP 0.60 × 0.60 m (37.0 kg)</option>
+              </optgroup>
+              <optgroup label="Panneaux Compensation (TFFP)">
+                <option value="TFFP|3.30|0.40|58.0">TFFP 3.30 × 0.40 m (58.0 kg)</option>
+                <option value="TFFP|1.20|0.40|24.0">TFFP 1.20 × 0.40 m (24.0 kg)</option>
+              </optgroup>
+              <optgroup label="Angles Intérieurs (TFIC)">
+                <option value="TFIC|3.30|0.30|152.0">TFIC 3.30 × 0.30 × 0.30 m (152.0 kg)</option>
+                <option value="TFIC|2.40|0.30|110.0">TFIC 2.40 × 0.30 × 0.30 m (110.0 kg)</option>
+                <option value="TFIC|1.20|0.30|60.0">TFIC 1.20 × 0.30 × 0.30 m (60.0 kg)</option>
+                <option value="TFIC|0.90|0.30|49.0">TFIC 0.90 × 0.30 × 0.30 m (49.0 kg)</option>
+              </optgroup>
+            </select>
             <button type="button" class="acrow-3d-btn" id="acrow3dVariantBtn" hidden title="Basculer entre Réservoir Circulaire et Voile en L">
               <i class="bi bi-circle-square"></i> <span>Voile en L</span>
             </button>
@@ -1344,11 +1387,16 @@
         <div class="acrow-3d-footerbar">
           <div class="acrow-3d-presets" role="group" aria-label="Accès rapide modèles 3D phares">
             <button type="button" class="acrow-3d-preset" data-3d-id="2">AluDeck</button>
+            <button type="button" class="acrow-3d-preset" data-3d-id="4">ECO-Form</button>
+            <button type="button" class="acrow-3d-preset" data-3d-id="6">Tech-Form</button>
+            <button type="button" class="acrow-3d-preset" data-3d-id="7">H20 & Soldier</button>
             <button type="button" class="acrow-3d-preset" data-3d-id="18">Vari-Form</button>
+            <button type="button" class="acrow-3d-preset" data-3d-id="14">Shorebrace</button>
             <button type="button" class="acrow-3d-preset" data-3d-id="13">Combishore 200 kN</button>
             <button type="button" class="acrow-3d-preset" data-3d-id="12">Ring-Lock</button>
             <button type="button" class="acrow-3d-preset" data-3d-id="9">Poteau V.M.C</button>
             <button type="button" class="acrow-3d-preset" data-3d-id="19">Étai Alu-Prop</button>
+            <button type="button" class="acrow-3d-preset" data-3d-id="21">Tunnel Form</button>
           </div>
           <span class="acrow-3d-hint"><i class="bi bi-mouse me-1"></i> Glisser pour pivoter 360° · Molette pour zoomer</span>
         </div>

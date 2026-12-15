@@ -1774,6 +1774,70 @@
 
 
 
+          },
+
+
+
+          {
+
+
+
+            id: 21,
+
+
+
+            title: "ACROW Tunnel Form",
+
+
+
+            sub: "Coffrage tunnel acier pour coulage simultané des voiles et dalles à cadence industrielle",
+
+
+
+            category: "slabs",
+
+
+
+            categoryName: "Coffrage Tunnel",
+
+
+
+            pdf: "pdf/acrow-product-range.pdf",
+
+
+
+            cover: "assets/images/ebook-covers/acrow-tunnel-form-cover.jpg",
+
+
+
+            norm: "Cycle 24h · Acier Haute Cadence",
+
+
+
+            specs: [
+
+
+
+              { icon: "bi-layers-half", label: "Monolithique", val: "Voiles + dalles coulés en 1 passe" },
+
+
+
+              { icon: "bi-lightning-charge", label: "Cadence", val: "Cycle journalier (24h par cellule)" },
+
+
+
+              { icon: "bi-arrows-expand", label: "Réglage", val: "Étais tirant-poussant intégrés" },
+
+
+
+              { icon: "bi-buildings", label: "Usage", val: "Logements, hôtels & génie civil" }
+
+
+
+            ]
+
+
+
           }
 
 
@@ -2113,6 +2177,7 @@
             quoteBtn.href = `devis.html?sujet=${encodeURIComponent('Étude 3D — ' + cat.title)}`;
           }
 
+          window.__ACROW_ACTIVE_CATALOG = cat;
           window.dispatchEvent(new CustomEvent('acrow:catalog-change', { detail: cat }));
         }
 
