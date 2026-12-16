@@ -241,5 +241,32 @@
       "assets/images/projects/marina-alger-dahli/photo_1.jpg",
       "assets/images/projects/marina-alger-dahli/photo_2.jpg"
     ]
+  },
+  {
+    "id": "silos-oran-cosider",
+    "folder": "SILO ORAN",
+    "title": "Silos Céréaliers Stratégiques d'Oran",
+    "client": "COSIDER Construction",
+    "location": "Oran, Algérie",
+    "category": "batiment",
+    "category_name": "Agro-Industrie & Silos",
+    "logo_file": "logo.png",
+    "photo_files": [
+      "photo_1.png",
+      "photo_2.png",
+      "photo_3.png",
+      "photo_4.png",
+      "photo_5.png"
+    ],
+    "desc": "Systèmes de coffrage circulaire grimpant, poutrelles H20 et tours d'accès Ring-Lock déployés pour la réalisation de batteries de silos céréaliers à Oran.",
+    "badge": "Batteries de Silos",
+    "logo_path": "assets/images/projects/silos-oran-cosider/logo.png",
+    "photos": [
+      "assets/images/projects/silos-oran-cosider/photo_1.png",
+      "assets/images/projects/silos-oran-cosider/photo_2.png",
+      "assets/images/projects/silos-oran-cosider/photo_3.png",
+      "assets/images/projects/silos-oran-cosider/photo_4.png",
+      "assets/images/projects/silos-oran-cosider/photo_5.png"
+    ]
   }
 ]

@@ -2188,11 +2188,11 @@
     }
 
     /* ==========================================================================
-       BENTO SLIDER — CHARTE GRAPHIQUE ACROW DZ (NOS PROJETS RÉALISÉS)
+       MODÈLE 3 — CARROUSEL PANORAMA SPOTLIGHT (NOS PROJETS RÉALISÉS)
        ========================================================================== */
     .zen-projects-section {
-      background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 50%, #f8fafc 100%);
-      padding: 80px 0 76px;
+      background: linear-gradient(180deg, #f3f6fa 0%, #eef3f9 55%, #f8fafc 100%);
+      padding: 78px 0 72px;
       position: relative;
       overflow: hidden;
       color: #0f172a;
@@ -2200,24 +2200,30 @@
     .zen-projects-section::before {
       content: '';
       position: absolute;
-      top: -140px;
-      right: -120px;
-      width: 460px;
-      height: 460px;
-      background: radial-gradient(circle, rgba(0, 51, 102, 0.05) 0%, transparent 70%);
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 640px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(0, 51, 102, 0.05) 0%, transparent 72%);
       pointer-events: none;
     }
 
-    .zen-bento-header {
+    .zen-bento-header,
+    .zen-bento-header--centered {
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
       margin-bottom: 32px;
     }
     .zen-bento-header-left {
-      max-width: 580px;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
     .zen-bento-eyebrow {
       display: inline-flex;
@@ -2228,39 +2234,40 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #cc0000;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-    .zen-bento-eyebrow::before {
+    .zen-bento-eyebrow::before,
+    .zen-bento-eyebrow::after {
       content: '';
-      width: 24px;
+      width: 22px;
       height: 2px;
       background: #cc0000;
       display: inline-block;
     }
     .zen-projects-section .section-title {
       color: var(--primary-blue, #003366) !important;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .zen-projects-section .section-sub {
       color: var(--text-muted, #475569) !important;
-      margin: 0;
-      text-align: left;
+      margin: 0 auto;
+      text-align: center;
     }
 
-    /* Filter Bar — Charte ACROW DZ */
+    /* Filter Bar Centrée */
     .zen-proj-filter-bar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: flex-end;
+      justify-content: center;
       gap: 8px;
-      margin: 0;
+      margin: 4px 0 0;
     }
     .zen-proj-chip {
       background: #ffffff;
       color: #334155;
       border: 1.5px solid #cbd5e1;
       border-radius: 50px;
-      padding: 8px 16px;
+      padding: 8px 17px;
       font-size: 0.80rem;
       font-weight: 700;
       cursor: pointer;
@@ -2280,119 +2287,150 @@
       box-shadow: 0 6px 18px rgba(204, 0, 0, 0.28);
     }
 
-    /* Asymmetric Bento Grid Container (Clean Light Split Cards — Zero Text Over Photos) */
-    .zen-proj-slider-container {
+    /* Panorama Spotlight Stage */
+    .zen-proj-slider-container.zen-panorama-container {
       position: relative;
-      padding: 0;
+      width: 100%;
+      max-width: 1720px;
+      margin: 0 auto;
+      padding: 12px 0 18px;
+      overflow: hidden;
     }
-    .zen-proj-slider-track {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      grid-auto-rows: 415px;
-      gap: 20px;
+    .zen-panorama-section .zen-proj-slider-track {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 540px;
       overflow: visible;
-      padding: 0;
-    }
-    .zen-proj-nav-btn {
-      display: none !important;
     }
 
-    /* Bento Card Base (Clean White Card: Top Header + Pure Photo + Bottom Info) */
-    .zen-proj-card {
-      grid-column: span 4;
-      grid-row: span 1;
-      position: relative;
+    /* Flanking Spotlight Arrows */
+    .zen-panorama-section .zen-proj-nav-btn {
+      display: flex !important;
+      position: absolute;
+      top: 225px;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
       background: #ffffff;
-      border-radius: 20px;
-      border: 1.5px solid #e2e8f0;
-      box-shadow: 0 10px 28px rgba(0, 26, 51, 0.06);
+      border: 1.5px solid #dbe4f0;
+      color: #003366;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 15;
+      box-shadow: 0 10px 26px rgba(0, 26, 51, 0.16);
+      transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+    }
+    .zen-panorama-section .zen-proj-nav-btn:hover {
+      background: #cc0000;
+      border-color: #cc0000;
+      color: #ffffff;
+      transform: translateY(-50%) scale(1.08);
+    }
+    .zen-panorama-section .zen-proj-prev {
+      left: max(14px, calc(50% - min(34vw, 450px) - 25px));
+    }
+    .zen-panorama-section .zen-proj-next {
+      right: max(14px, calc(50% - min(34vw, 450px) - 25px));
+    }
+
+    /* Panorama Card Positioning */
+    .zen-panorama-section {
+      --pan-w: min(68vw, 900px);
+      --pan-offset: min(61vw, 850px);
+    }
+    .zen-panorama-section .zen-proj-card {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: var(--pan-w);
+      height: 522px;
+      background: #ffffff;
+      border-radius: 24px;
+      border: 1px solid #dbe4f0;
+      box-shadow: 0 22px 54px rgba(0, 26, 51, 0.12);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
-      transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
       cursor: pointer;
+      transition: left 0.50s cubic-bezier(0.22, 0.85, 0.25, 1), transform 0.50s cubic-bezier(0.22, 0.85, 0.25, 1), opacity 0.42s ease, filter 0.42s ease, box-shadow 0.3s ease;
+      will-change: left, transform, opacity;
     }
-    .zen-proj-card.bento-hidden {
-      display: none !important;
+    .zen-panorama-section .zen-proj-card.panorama-center {
+      left: 50%;
+      transform: translateX(-50%) scale(1);
+      opacity: 1;
+      z-index: 8;
+      box-shadow: 0 26px 64px rgba(0, 26, 51, 0.16);
     }
-    .zen-proj-card:hover {
-      transform: translateY(-4px);
+    .zen-panorama-section .zen-proj-card.panorama-center:hover {
       border-color: rgba(204, 0, 0, 0.45);
-      box-shadow: 0 18px 42px rgba(0, 26, 51, 0.12);
+      box-shadow: 0 30px 70px rgba(0, 26, 51, 0.20);
+    }
+    .zen-panorama-section .zen-proj-card.panorama-prev {
+      left: calc(50% - var(--pan-offset));
+      transform: translateX(-50%) scale(0.86);
+      opacity: 0.68;
+      z-index: 4;
+      filter: saturate(0.84);
+    }
+    .zen-panorama-section .zen-proj-card.panorama-next {
+      left: calc(50% + var(--pan-offset));
+      transform: translateX(-50%) scale(0.86);
+      opacity: 0.68;
+      z-index: 4;
+      filter: saturate(0.84);
+    }
+    .zen-panorama-section .zen-proj-card.panorama-prev:hover,
+    .zen-panorama-section .zen-proj-card.panorama-next:hover {
+      opacity: 0.90;
+      filter: saturate(1);
+    }
+    .zen-panorama-section .zen-proj-card.panorama-off-left {
+      left: calc(50% - var(--pan-offset) * 2);
+      transform: translateX(-50%) scale(0.75);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .zen-panorama-section .zen-proj-card.panorama-off-right,
+    .zen-panorama-section .zen-proj-card.bento-hidden {
+      left: calc(50% + var(--pan-offset) * 2);
+      transform: translateX(-50%) scale(0.75);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    /* Featured Hero Bento Card & Asymmetric Top Trio */
-    .zen-proj-slider-track.bento-mode-all .zen-proj-card.bento-pos-0,
-    .zen-proj-slider-track.bento-count-3 .zen-proj-card.bento-pos-0,
-    .zen-proj-slider-track.bento-count-4 .zen-proj-card.bento-pos-0 {
-      grid-column: span 7;
-      grid-row: span 2;
-    }
-    .zen-proj-slider-track.bento-mode-all .zen-proj-card.bento-pos-1,
-    .zen-proj-slider-track.bento-mode-all .zen-proj-card.bento-pos-2,
-    .zen-proj-slider-track.bento-count-3 .zen-proj-card.bento-pos-1,
-    .zen-proj-slider-track.bento-count-3 .zen-proj-card.bento-pos-2,
-    .zen-proj-slider-track.bento-count-4 .zen-proj-card.bento-pos-1,
-    .zen-proj-slider-track.bento-count-4 .zen-proj-card.bento-pos-2 {
-      grid-column: span 5;
-      grid-row: span 1;
-    }
-    .zen-proj-slider-track.bento-count-4 .zen-proj-card.bento-pos-3 {
-      grid-column: span 12;
-      grid-row: span 1;
-      flex-direction: row;
-    }
-    .zen-proj-slider-track.bento-count-4 .zen-proj-card.bento-pos-3 .zen-proj-media {
-      flex: 0 0 56%;
-      width: 56%;
-      border-right: 1px solid #e2e8f0;
-    }
-    .zen-proj-slider-track.bento-count-4 .zen-proj-card.bento-pos-3 .zen-proj-info {
-      flex: 1;
-      justify-content: center;
-      padding: 24px 28px;
-    }
-    .zen-proj-slider-track.bento-count-2 {
-      grid-auto-rows: 430px;
-    }
-    .zen-proj-slider-track.bento-count-2 .zen-proj-card {
-      grid-column: span 6;
-      grid-row: span 1;
-    }
-    .zen-proj-slider-track.bento-mode-all.bento-expanded .zen-proj-card.bento-pos-9,
-    .zen-proj-slider-track.bento-mode-all.bento-expanded .zen-proj-card.bento-pos-10 {
-      grid-column: span 6;
-    }
-
-    /* Clean Split Media Section (Row 1: Client + Geo Header | Row 2: 100% Pure Photo) */
-    .zen-proj-media {
+    /* Photo Zone inside Panorama Card */
+    .zen-panorama-section .zen-proj-media {
       position: relative;
       flex: 1 1 auto;
       width: 100%;
-      min-height: 170px;
-      background: #ffffff;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-rows: auto 1fr;
-      align-items: center;
+      height: 416px;
+      background: #061428;
+      display: block;
       overflow: hidden;
-      z-index: 1;
     }
-    .zen-proj-media::after {
-      display: none;
+    .zen-panorama-section .zen-proj-media::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 55%;
+      background: linear-gradient(180deg, transparent 0%, rgba(4, 14, 28, 0.88) 100%);
+      z-index: 4;
+      pointer-events: none;
+      display: block;
     }
-
-    .zen-proj-slides-track {
-      position: relative;
-      grid-column: 1 / -1;
-      grid-row: 2;
+    .zen-panorama-section .zen-proj-slides-track {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      min-height: 130px;
-      overflow: hidden;
-      background: #0b192c;
-      border-top: 1px solid #e2e8f0;
+      border-top: none;
     }
     .zen-proj-slide-img,
     .zen-proj-img {
@@ -2401,106 +2439,60 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      image-rendering: -webkit-optimize-contrast;
       transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
       z-index: 1;
     }
-    /* When JS hasn't replaced standalone img yet, place it cleanly inside Row 2 */
-    .zen-proj-media > .zen-proj-img {
-      position: relative;
-      grid-column: 1 / -1;
-      grid-row: 2;
-      height: 100%;
-      border-top: 1px solid #e2e8f0;
-    }
-    .zen-proj-slide-img {
-      opacity: 0;
-    }
-    .zen-proj-slide-img.active {
-      opacity: 1;
-      z-index: 2;
-    }
-    .zen-proj-card:hover .zen-proj-slide-img.active,
-    .zen-proj-card:hover .zen-proj-img {
-      transform: scale(1.035);
+    .zen-proj-slide-img { opacity: 0; }
+    .zen-proj-slide-img.active { opacity: 1; z-index: 2; }
+    .zen-panorama-section .zen-proj-card.panorama-center:hover .zen-proj-slide-img.active,
+    .zen-panorama-section .zen-proj-card.panorama-center:hover .zen-proj-img {
+      transform: scale(1.03);
     }
 
-    /* Card Top Header Strip (Placed cleanly ABOVE the Photo) */
-    .zen-proj-client-badge {
-      position: static;
-      grid-column: 1;
-      grid-row: 1;
-      justify-self: start;
-      max-width: 100%;
-      min-width: 0;
-      background: transparent;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border-radius: 0;
-      padding: 9px 8px 9px 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      z-index: 2;
-      box-shadow: none;
-    }
-    .zen-proj-client-logo {
-      height: 22px;
-      max-width: 56px;
-      flex-shrink: 0;
-      object-fit: contain;
-    }
-    .zen-proj-client-name {
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: #003366;
-      text-transform: uppercase;
-      letter-spacing: 0.45px;
+    /* Overlay Title inside Photo Bottom */
+    .zen-panorama-title-overlay {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      bottom: 18px;
+      z-index: 5;
+      color: #ffffff;
       font-family: var(--font-heading);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: clamp(1.18rem, 1.8vw, 1.56rem);
+      font-weight: 800;
+      line-height: 1.22;
+      margin: 0;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
     }
 
-    .zen-proj-top-badge {
-      position: static;
-      grid-column: 2;
-      grid-row: 1;
-      justify-self: end;
-      margin: 8px 14px 8px 6px;
-      background: #f8fafc;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: 1px solid #e2e8f0;
-      color: #334155;
-      border-radius: 50px;
-      padding: 4px 10px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-      z-index: 2;
-    }
-    .zen-proj-count-badge {
-      display: none;
+    /* Hide legacy header badges inside photo — cleanly shown in 3-col white spec footer */
+    .zen-panorama-section .zen-proj-client-badge,
+    .zen-panorama-section .zen-proj-top-badge,
+    .zen-panorama-section .zen-proj-count-badge,
+    .zen-panorama-section .zen-proj-meta-row,
+    .zen-panorama-section .zen-proj-tags-list,
+    .zen-panorama-section .zen-proj-action-bar,
+    .zen-panorama-section .zen-proj-info > .zen-proj-title {
+      display: none !important;
     }
 
     .zen-proj-dots-bar {
       position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
+      top: 14px;
+      right: 16px;
       display: flex;
       gap: 5px;
-      padding: 4px 8px;
+      padding: 5px 10px;
       border-radius: 20px;
-      background: rgba(6, 17, 32, 0.55);
-      z-index: 5;
+      background: rgba(6, 17, 32, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 6;
       opacity: 0;
       transition: opacity 0.25s ease;
     }
-    .zen-proj-card:hover .zen-proj-dots-bar {
+    .zen-panorama-section .zen-proj-card.panorama-center:hover .zen-proj-dots-bar {
       opacity: 1;
     }
     .zen-proj-dot {
@@ -2516,192 +2508,92 @@
       border-radius: 4px;
       background: #cc0000;
     }
-
     .zen-proj-mini-arrow {
-      position: absolute;
-      top: calc(50% + 22px);
-      transform: translateY(-50%);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(6, 17, 32, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      cursor: pointer;
-      z-index: 6;
-      opacity: 0;
-      transition: all 0.25s ease;
+      display: none !important;
     }
-    .zen-proj-card:hover .zen-proj-mini-arrow {
-      opacity: 1;
-    }
-    .zen-proj-mini-arrow:hover {
-      background: #cc0000;
-      border-color: #cc0000;
-      transform: translateY(-50%) scale(1.1);
-    }
-    .zen-proj-mini-prev { left: 10px; }
-    .zen-proj-mini-next { right: 10px; }
 
-    /* Clean Light Card Footer below the Photo (Zero Overlap) */
-    .zen-proj-info {
-      position: relative;
-      z-index: 2;
+    /* Clean 3-Column White Spec Footer Strip + Crimson CTA */
+    .zen-panorama-section .zen-proj-info {
       flex: 0 0 auto;
-      padding: 14px 18px 16px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 16px 26px;
+      transition: opacity 0.28s ease;
+    }
+    .zen-panorama-section .zen-proj-card:not(.panorama-center) .zen-proj-info {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .zen-panorama-footer {
+      display: grid;
+      grid-template-columns: 0.95fr 0.78fr 1.6fr auto;
+      align-items: center;
+      gap: 16px;
+    }
+    .zen-pan-spec-col {
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
-      background: #ffffff;
-      border-top: 1px solid #f1f5f9;
-      gap: 7px;
-      pointer-events: auto;
+      gap: 3px;
     }
-    .zen-proj-card.bento-pos-0 .zen-proj-info {
-      padding: 18px 22px 20px;
-      gap: 9px;
-    }
-    .zen-proj-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .zen-proj-sector-badge {
-      font-size: 0.72rem;
+    .zen-pan-spec-label {
+      font-size: 0.66rem;
       font-weight: 800;
-      color: #cc0000;
+      letter-spacing: 0.10em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: transparent;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      color: #64748b;
     }
-    .zen-proj-system-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.70rem;
+    .zen-pan-spec-val {
+      font-size: 0.84rem;
       font-weight: 700;
       color: #003366;
-      background: rgba(0, 51, 102, 0.06);
-      padding: 2px 9px;
-      border-radius: 50px;
-    }
-
-    .zen-proj-title {
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: #003366;
-      line-height: 1.3;
-      margin: 0;
-      font-family: var(--font-heading);
-      text-shadow: none;
-    }
-    .zen-proj-card.bento-pos-0 .zen-proj-title {
-      font-size: 1.32rem;
-      line-height: 1.25;
-      max-width: 100%;
-    }
-
-    .zen-proj-tags-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 1px;
-    }
-    .zen-proj-tag {
-      font-size: 0.70rem;
-      font-weight: 600;
-      color: #334155;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      padding: 3px 8px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .zen-proj-tag i {
-      color: #cc0000;
-    }
-    .zen-proj-card:not(.bento-pos-0) .zen-proj-tag:nth-child(n+3) {
-      display: none;
-    }
-
-    .zen-proj-action-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 0 0;
-      border-top: 1px solid #f1f5f9;
-      margin-top: 2px;
-    }
-    .zen-proj-cta-text {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #003366;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       display: flex;
       align-items: center;
       gap: 7px;
-      transition: color 0.2s ease;
     }
-    .zen-proj-card:hover .zen-proj-cta-text {
-      color: #cc0000;
+    .zen-pan-spec-val img {
+      height: 18px;
+      width: auto;
+      max-width: 64px;
+      object-fit: contain;
+      flex-shrink: 0;
+      transform: none !important;
     }
-    .zen-proj-cta-btn-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: rgba(0, 51, 102, 0.08);
-      border: 1px solid rgba(0, 51, 102, 0.16);
-      color: #003366;
-      display: flex;
+    .zen-pan-cta-btn {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      font-size: 0.90rem;
-      transition: all 0.2s ease;
-    }
-    .zen-proj-card:hover .zen-proj-cta-btn-icon {
+      gap: 8px;
       background: #cc0000;
-      border-color: #cc0000;
       color: #ffffff;
-      transform: scale(1.08);
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(204, 0, 0, 0.28);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .zen-panorama-section .zen-proj-card:hover .zen-pan-cta-btn {
+      background: #a80000;
+      transform: translateY(-1px);
     }
 
-    /* Bento Slide Transition & Pager Controls */
-    @keyframes bentoSlideInNext {
-      from { opacity: 0; transform: translateX(26px); }
-      to   { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes bentoSlideInPrev {
-      from { opacity: 0; transform: translateX(-26px); }
-      to   { opacity: 1; transform: translateX(0); }
-    }
-    .zen-proj-slider-track.anim-next .zen-proj-card:not(.bento-hidden) {
-      animation: bentoSlideInNext 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    }
-    .zen-proj-slider-track.anim-prev .zen-proj-card:not(.bento-hidden) {
-      animation: bentoSlideInPrev 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    }
-
-    .zen-bento-pager {
+    /* Timeline Bottom Pager */
+    .zen-bento-pager,
+    .zen-panorama-pager {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 14px;
-      margin-top: 28px;
+      margin-top: 16px;
     }
     .zen-bento-arrow {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: #ffffff;
       border: 1.5px solid #cbd5e1;
@@ -2709,26 +2601,32 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
+      font-size: 1rem;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-      transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
     }
     .zen-bento-arrow:hover {
       background: #cc0000;
       border-color: #cc0000;
       color: #ffffff;
-      transform: scale(1.08);
     }
     .zen-bento-dots {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
+      gap: 6px;
+      padding: 7px 14px;
       background: #ffffff;
       border: 1.5px solid #e2e8f0;
       border-radius: 50px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .zen-bento-dots::-webkit-scrollbar {
+      display: none;
     }
     .zen-bento-dot {
       width: 8px;
@@ -2738,13 +2636,14 @@
       padding: 0;
       background: #cbd5e1;
       cursor: pointer;
+      flex-shrink: 0;
       transition: all 0.25s ease;
     }
     .zen-bento-dot:hover {
       background: #64748b;
     }
     .zen-bento-dot.active {
-      width: 24px;
+      width: 28px;
       border-radius: 6px;
       background: #cc0000;
     }
@@ -2758,143 +2657,94 @@
     }
 
     @media (max-width: 991.98px) {
-      .zen-bento-header {
-        flex-direction: column;
-        align-items: flex-start;
+      .zen-panorama-section .zen-proj-slider-track { height: 525px; }
+      .zen-panorama-section {
+        --pan-w: calc(100vw - 88px);
+        --pan-offset: calc((100vw - 60px) * 0.96);
       }
-      .zen-proj-filter-bar {
-        justify-content: flex-start;
+      .zen-panorama-section .zen-proj-card {
+        height: auto;
+        min-height: 495px;
       }
-      .zen-proj-slider-track,
-      .zen-proj-slider-track.bento-count-2 {
-        grid-template-columns: repeat(2, 1fr);
-        grid-auto-rows: auto;
-        gap: 16px;
+      .zen-panorama-section .zen-proj-media { height: 325px; }
+      .zen-panorama-section .zen-proj-prev { left: 10px; top: 162px; }
+      .zen-panorama-section .zen-proj-next { right: 10px; top: 162px; }
+      .zen-panorama-footer {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 14px;
       }
-      .zen-proj-slider-track .zen-proj-card,
-      .zen-proj-slider-track.bento-mode-all .zen-proj-card.bento-pos-0,
-      .zen-proj-slider-track.bento-mode-all .zen-proj-card.bento-pos-1,
-      .zen-proj-slider-track.bento-mode-all .zen-proj-card.bento-pos-2,
-      .zen-proj-slider-track.bento-count-3 .zen-proj-card.bento-pos-0,
-      .zen-proj-slider-track.bento-count-3 .zen-proj-card.bento-pos-1,
-      .zen-proj-slider-track.bento-count-3 .zen-proj-card.bento-pos-2,
-      .zen-proj-slider-track.bento-count-4 .zen-proj-card,
-      .zen-proj-slider-track.bento-count-4 .zen-proj-card.bento-pos-3,
-      .zen-proj-slider-track.bento-count-2 .zen-proj-card {
-        grid-column: span 1 !important;
-        grid-row: span 1 !important;
-        flex-direction: column !important;
+      .zen-pan-spec-col:nth-child(3) {
+        grid-column: 1 / -1;
       }
-      .zen-proj-slider-track.bento-count-4 .zen-proj-card.bento-pos-3 .zen-proj-media {
-        flex: 0 0 auto;
-        width: 100%;
-        border-right: none;
+      .zen-pan-spec-col:nth-child(3) .zen-pan-spec-val {
+        white-space: normal;
+        overflow: visible;
+        line-height: 1.35;
       }
-      .zen-proj-slider-track.bento-count-4 .zen-proj-card.bento-pos-3 .zen-proj-info {
-        padding: 14px 16px 16px;
-      }
-      .zen-proj-slider-track.bento-mode-all .zen-proj-card.bento-pos-0 {
-        grid-column: span 2 !important;
-      }
-      .zen-proj-slides-track,
-      .zen-proj-media > .zen-proj-img {
-        height: 210px;
-      }
-      .zen-proj-card.bento-pos-0 .zen-proj-slides-track,
-      .zen-proj-card.bento-pos-0 .zen-proj-media > .zen-proj-img {
-        height: 290px;
+      .zen-pan-cta-btn {
+        grid-column: 1 / -1;
+        justify-content: center;
       }
     }
 
     @media (max-width: 575.98px) {
-      .zen-projects-section {
-        padding: 48px 0 46px;
+      [data-aos="fade-left"]:not(.aos-animate),
+      [data-aos="fade-right"]:not(.aos-animate) {
+        transform: translate3d(0, 14px, 0) !important;
       }
-      .zen-proj-slider-track,
-      .zen-proj-slider-track.bento-count-2 {
-        grid-template-columns: 1fr;
-        grid-auto-rows: auto;
-        gap: 16px;
+      .zen-projects-section { padding: 48px 0 46px; }
+      .zen-panorama-section .zen-proj-slider-track { height: 472px; }
+      .zen-panorama-section {
+        --pan-w: calc(100vw - 28px);
       }
-      .zen-proj-slider-track .zen-proj-card,
-      .zen-proj-slider-track.bento-mode-all .zen-proj-card.bento-pos-0 {
-        grid-column: span 1 !important;
-        grid-row: span 1 !important;
+      .zen-panorama-section .zen-proj-card {
+        height: auto;
+        min-height: 446px;
+        border-radius: 18px;
       }
-      .zen-proj-slides-track,
-      .zen-proj-media > .zen-proj-img,
-      .zen-proj-card.bento-pos-0 .zen-proj-slides-track,
-      .zen-proj-card.bento-pos-0 .zen-proj-media > .zen-proj-img {
-        height: 215px;
+      .zen-panorama-section .zen-proj-card.panorama-prev,
+      .zen-panorama-section .zen-proj-card.panorama-next {
+        opacity: 0;
+        pointer-events: none;
       }
-      .zen-proj-card.bento-pos-0 .zen-proj-title,
-      .zen-proj-title {
-        font-size: 1.05rem;
+      .zen-panorama-section .zen-proj-media { height: 225px; }
+      .zen-panorama-title-overlay { left: 16px; right: 16px; bottom: 12px; font-size: 1.05rem; }
+      .zen-panorama-section .zen-proj-info { padding: 12px 14px; }
+      .zen-panorama-section .zen-proj-nav-btn {
+        width: 38px;
+        height: 38px;
+        top: 112px;
       }
-      .zen-proj-info,
-      .zen-proj-card.bento-pos-0 .zen-proj-info {
-        padding: 13px 14px 14px;
-        gap: 6px;
+      .zen-panorama-section .zen-proj-prev { left: 20px; }
+      .zen-panorama-section .zen-proj-next { right: 20px; }
+      .zen-bento-pager,
+      .zen-panorama-pager { gap: 8px; }
+      .zen-bento-arrow { width: 34px; height: 34px; font-size: 0.85rem; }
+      .zen-bento-dots { gap: 4px; padding: 6px 10px; }
+      .zen-bento-dot { width: 6px; height: 6px; }
+      .zen-bento-dot.active { width: 18px; }
+      .zen-bento-page-counter { min-width: 44px; font-size: 0.74rem; }
+        top: 122px;
       }
-      .zen-proj-client-badge {
-        padding: 8px 6px 8px 12px;
-        gap: 6px;
-      }
-      .zen-proj-client-name {
-        font-size: 0.70rem;
-        letter-spacing: 0.3px;
-      }
-      .zen-proj-top-badge {
-        margin: 7px 12px 7px 4px;
-        padding: 4px 9px;
-        font-size: 0.68rem;
-      }
+      .zen-panorama-section .zen-proj-prev { left: 20px; }
+      .zen-panorama-section .zen-proj-next { right: 20px; }
       .zen-proj-filter-bar {
-        display: flex;
         flex-wrap: nowrap;
         justify-content: flex-start;
         overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
         width: 100%;
         padding: 2px 24px 8px 0;
-        gap: 8px;
-        -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
-        mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
       }
-      .zen-proj-filter-bar::-webkit-scrollbar {
-        display: none;
-      }
-      .zen-proj-chip {
-        flex-shrink: 0;
-        white-space: nowrap;
-        min-height: 40px;
-        display: inline-flex;
-        align-items: center;
-        padding: 8px 14px;
-        font-size: 0.78rem;
-      }
+      .zen-proj-filter-bar::-webkit-scrollbar { display: none; }
+      .zen-proj-chip { flex-shrink: 0; white-space: nowrap; padding: 7px 14px; font-size: 0.76rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .zen-proj-card,
+      .zen-panorama-section .zen-proj-card,
       .zen-proj-slide-img,
-      .zen-proj-img,
-      .zen-proj-cta-btn-icon,
-      .zen-bento-arrow,
-      .zen-bento-dot {
+      .zen-proj-img {
         transition: none !important;
-      }
-      .zen-proj-slider-track.anim-next .zen-proj-card:not(.bento-hidden),
-      .zen-proj-slider-track.anim-prev .zen-proj-card:not(.bento-hidden) {
-        animation: none !important;
-      }
-      .zen-proj-card:hover {
-        transform: none !important;
-      }
-      .zen-proj-card:hover .zen-proj-slide-img.active,
-      .zen-proj-card:hover .zen-proj-img {
-        transform: none !important;
       }
     }
 
@@ -2914,15 +2764,15 @@
     }
     .lightbox-content {
       position: relative;
-      max-width: 1050px;
-      max-height: 90vh;
+      max-width: min(94vw, 1520px);
+      max-height: 92vh;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
     .lightbox-img {
       max-width: 100%;
-      max-height: 75vh;
+      max-height: 82vh;
       border-radius: 12px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
       object-fit: contain;
@@ -4441,6 +4291,23 @@
   color: #0f172a;
   transition: box-shadow 0.3s ease;
 }
+.acrow-3d-stage.is-revealed {
+  animation: acrow3dReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes acrow3dReveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.acrow-3d-close-btn {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #b00009;
+}
+.acrow-3d-close-btn:hover {
+  background: #b00009;
+  border-color: #b00009;
+  color: #ffffff;
+}
 .acrow-3d-stage.pulse-highlight {
   box-shadow: 0 0 0 3px #b00009, 0 22px 54px rgba(10, 17, 40, 0.22);
 }
@@ -4557,6 +4424,41 @@
 }
 .acrow-3d-canvas-wrap:active {
   cursor: grabbing;
+}
+
+.acrow-3d-accbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding: 10px 22px;
+  background: #f1f5f9;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.74rem;
+}
+.acrow-3d-acc-label {
+  font-weight: 800;
+  color: #1b154a;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 4px;
+}
+.acrow-3d-acc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.acrow-3d-acc-chip i {
+  color: #b00009;
+  font-size: 0.7rem;
 }
 
 .acrow-3d-footerbar {

@@ -698,7 +698,7 @@
 
 
 
-            title: "ACROW Eco-Form Panel",
+            title: "ACROW Eco-Form Panels",
 
 
 
@@ -718,7 +718,7 @@
 
 
 
-            cover: "assets/images/ebook-covers/acrow-eco-form-cover.webp",
+            cover: "assets/images/ebook-covers/acrow-eco-form-cover.jpg",
 
 
 
@@ -826,7 +826,7 @@
 
 
 
-            title: "ACROW Tech-Form System",
+            title: "ACROW TECH-Form Panels",
 
 
 
@@ -846,7 +846,7 @@
 
 
 
-            cover: "assets/images/ebook-covers/acrow-tech-form-cover.webp",
+            cover: "assets/images/ebook-covers/acrow-tech-form-cover.jpg",
 
 
 
@@ -890,7 +890,7 @@
 
 
 
-            title: "ACROW H-20 & Soldier Wall",
+            title: "ACROW Dynamic H-20",
 
 
 
@@ -910,7 +910,7 @@
 
 
 
-            cover: "assets/images/ebook-covers/acrow-h20-wall-soldier-cover.webp",
+            cover: "assets/images/ebook-covers/acrow-h20-wall-soldier-cover.jpg",
 
 
 
@@ -1338,7 +1338,7 @@
 
 
 
-            title: "ACROW Shorebrace Table Form",
+            title: "ACROW Shorebrace Frame",
 
 
 
@@ -1358,7 +1358,7 @@
 
 
 
-            cover: "assets/images/ebook-covers/acrow-shorebrace-table-form-cover.webp",
+            cover: "assets/images/ebook-covers/acrow-shorebrace-table-form-cover.jpg",
 
 
 
@@ -1594,7 +1594,7 @@
 
 
 
-            title: "ACROW Vari-Form System",
+            title: "ACROW Vari-Form Advance",
 
 
 
@@ -1614,7 +1614,7 @@
 
 
 
-            cover: "assets/images/ebook-covers/acrow-vari-form-system-cover.webp",
+            cover: "assets/images/ebook-covers/acrow-vari-form-system-cover.jpg",
 
 
 
@@ -1838,6 +1838,22 @@
 
 
 
+          },
+          {
+            id: 22,
+            title: "ACROW Crane Climbing System",
+            sub: "Consoles grimpantes de coffrage pour noyaux, silos, piles de ponts et tours de grande hauteur",
+            category: "walls",
+            categoryName: "Coffrage Grimpant",
+            pdf: "pdf/acrow-crane-climbing-system.pdf",
+            cover: "assets/images/ebook-covers/acrow-crane-climbing-system-cover.jpg",
+            norm: "EN 12812 · Sécurité 3 Niveaux",
+            specs: [
+              { icon: "bi-building-up", label: "Ouvrages", val: "Noyaux, piles & tours IGH" },
+              { icon: "bi-layers-half", label: "Plateformes", val: "3 niveaux + échelles d'accès" },
+              { icon: "bi-diagram-3", label: "Ancrage", val: "Consoles triangulées CB" },
+              { icon: "bi-shield-check", label: "Sécurité", val: "Garde-corps & trappes intégrées" }
+            ]
           }
 
 
@@ -3062,18 +3078,93 @@
 
 
 
-          // Clic sur une carte -> ouvre la lightbox en HD sur la photo active
+          // Enrichissement Modèle 3 Panorama : titre sur photo + barre blanche 3 colonnes
+          if (media && !media.querySelector('.zen-panorama-title-overlay')) {
+            const titleEl = card.querySelector('.zen-proj-title');
+            if (titleEl) {
+              const ovTitle = document.createElement('h3');
+              ovTitle.className = 'zen-panorama-title-overlay';
+              ovTitle.textContent = titleEl.textContent.trim();
+              media.appendChild(ovTitle);
+            }
+          }
+          const infoBox = card.querySelector('.zen-proj-info');
+          if (infoBox && !infoBox.querySelector('.zen-panorama-footer')) {
+            const cLogo = card.querySelector('.zen-proj-client-logo');
+            const cName = card.querySelector('.zen-proj-client-name');
+            const locEl = card.querySelector('.zen-proj-top-badge');
+            const tags = Array.from(card.querySelectorAll('.zen-proj-tag')).slice(0, 2).map(t => t.textContent.trim()).join(' · ');
 
+            const panFooter = document.createElement('div');
+            panFooter.className = 'zen-panorama-footer';
 
+            const colClient = document.createElement('div');
+            colClient.className = 'zen-pan-spec-col';
+            colClient.innerHTML = '<span class="zen-pan-spec-label">Partenaire</span>';
+            const valClient = document.createElement('div');
+            valClient.className = 'zen-pan-spec-val';
+            if (cLogo && cLogo.getAttribute('src')) {
+              const li = document.createElement('img');
+              li.src = cLogo.getAttribute('src');
+              li.alt = cName ? cName.textContent.trim() : '';
+              valClient.appendChild(li);
+            }
+            const spanClient = document.createElement('span');
+            spanClient.textContent = cName ? cName.textContent.trim() : 'ACROW DZ';
+            valClient.appendChild(spanClient);
+            colClient.appendChild(valClient);
 
+            const colLoc = document.createElement('div');
+            colLoc.className = 'zen-pan-spec-col';
+            colLoc.innerHTML = '<span class="zen-pan-spec-label">Localisation</span>';
+            const valLoc = document.createElement('div');
+            valLoc.className = 'zen-pan-spec-val';
+            valLoc.innerHTML = '<i class="bi bi-geo-alt-fill text-danger"></i><span></span>';
+            valLoc.querySelector('span').textContent = locEl ? locEl.textContent.trim() : 'Algérie';
+            colLoc.appendChild(valLoc);
+
+            const colSys = document.createElement('div');
+            colSys.className = 'zen-pan-spec-col';
+            colSys.innerHTML = '<span class="zen-pan-spec-label">Systèmes ACROW</span>';
+            const valSys = document.createElement('div');
+            valSys.className = 'zen-pan-spec-val';
+            valSys.textContent = tags || 'Coffrage & Étaiement';
+            colSys.appendChild(valSys);
+
+            const ctaBtn = document.createElement('button');
+            ctaBtn.type = 'button';
+            ctaBtn.className = 'zen-pan-cta-btn';
+            const pCount = photos.length || 1;
+            ctaBtn.innerHTML = `Voir les ${pCount} photo${pCount > 1 ? 's' : ''} HD <i class="bi bi-arrow-right"></i>`;
+            ctaBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (!card.classList.contains('panorama-center')) {
+                card.click();
+                return;
+              }
+              const activeSlider = cardSliders.find(s => s.card === card);
+              openLightbox(photos, cardTitle, activeSlider ? activeSlider.getCurrentIndex() : 0);
+            });
+
+            panFooter.appendChild(colClient);
+            panFooter.appendChild(colLoc);
+            panFooter.appendChild(colSys);
+            panFooter.appendChild(ctaBtn);
+            infoBox.appendChild(panFooter);
+          }
+
+          // Clic sur la carte centrale -> lightbox HD ; clic sur carte voisine -> recentrer
           card.addEventListener('click', () => {
-
-
-
-            openLightbox(photos, cardTitle, currentSlide);
-
-
-
+            if (card.classList.contains('panorama-prev')) {
+              if (bentoPrevBtn) bentoPrevBtn.click();
+              return;
+            }
+            if (card.classList.contains('panorama-next')) {
+              if (bentoNextBtn) bentoNextBtn.click();
+              return;
+            }
+            const activeSlider = cardSliders.find(s => s.card === card);
+            openLightbox(photos, cardTitle, activeSlider ? activeSlider.getCurrentIndex() : 0);
           });
 
 
@@ -3086,474 +3177,173 @@
 
 
 
-        // Gestion du Slider Bento Cinématique Sombre (3 projets / slide) & Filtres
-
+        // Contrôleur Carrousel Panorama Spotlight (Modèle 3 : Focus Central + Aperçu Voisins)
         const bentoPager = document.getElementById('zenBentoPager');
-
         const bentoPrevBtn = document.getElementById('zenBentoPrev');
-
         const bentoNextBtn = document.getElementById('zenBentoNext');
-
+        const projPrevArrow = document.getElementById('zenProjPrevBtn');
+        const projNextArrow = document.getElementById('zenProjNextBtn');
         const bentoDotsWrap = document.getElementById('zenBentoDots');
-
         const bentoCounter = document.getElementById('zenBentoCounter');
-
-        const ITEMS_PER_SLIDE = 3;
-
         let currentBentoPage = 0;
-
         let activeFilter = 'all';
 
-
-
-        function renderBentoSlide(filter, pageIdx = 0, direction = '') {
-
+        function renderBentoSlide(filter, pageIdx = 0) {
           activeFilter = filter || 'all';
-
-          track.classList.remove('bento-mode-all', 'bento-expanded', 'bento-count-2', 'bento-count-3', 'bento-count-4', 'anim-next', 'anim-prev');
-
-
-
           const matchingCards = [];
 
           cards.forEach(card => {
-
-            for (let i = 0; i < cards.length; i++) {
-
-              card.classList.remove(`bento-pos-${i}`);
-
-            }
-
-            card.classList.add('bento-hidden');
-
-            card.style.display = 'none';
-
-
-
+            card.classList.remove('panorama-center', 'panorama-prev', 'panorama-next', 'panorama-off-left', 'panorama-off-right', 'bento-hidden', 'is-visible');
             const cat = card.getAttribute('data-category');
-
             if (activeFilter === 'all' || cat === activeFilter) {
-
               matchingCards.push(card);
-
+            } else {
+              card.classList.add('bento-hidden');
             }
-
           });
 
+          const total = matchingCards.length;
+          if (!total) return;
 
+          currentBentoPage = ((pageIdx % total) + total) % total;
+          const prevIdx = (currentBentoPage - 1 + total) % total;
+          const nextIdx = (currentBentoPage + 1) % total;
 
-          // Si catégorie filtrée avec <= 4 cartes, afficher toutes sur 1 slide (ex: Rail 4 cartes)
-
-          const perSlide = (activeFilter !== 'all' && matchingCards.length <= 4) ? matchingCards.length : ITEMS_PER_SLIDE;
-
-          const totalPages = Math.max(1, Math.ceil(matchingCards.length / perSlide));
-
-          currentBentoPage = ((pageIdx % totalPages) + totalPages) % totalPages;
-
-
-
-          const start = currentBentoPage * perSlide;
-
-          const visibleCards = matchingCards.slice(start, start + perSlide);
-
-
-
-          track.classList.add(`bento-count-${visibleCards.length}`);
-
-          visibleCards.forEach((card, idx) => {
-
-            card.classList.remove('bento-hidden');
-
-            card.style.display = 'flex';
-
-            card.classList.add(`bento-pos-${idx}`);
-
+          matchingCards.forEach((card, idx) => {
+            card.classList.add('is-visible');
+            if (idx === currentBentoPage) {
+              card.classList.add('panorama-center');
+            } else if (total > 1 && idx === prevIdx) {
+              card.classList.add('panorama-prev');
+            } else if (total > 2 && idx === nextIdx) {
+              card.classList.add('panorama-next');
+            } else {
+              // Positionner hors-champ selon le côté le plus proche
+              const forwardDist = (idx - currentBentoPage + total) % total;
+              card.classList.add(forwardDist <= total / 2 ? 'panorama-off-right' : 'panorama-off-left');
+            }
           });
-
-
-
-          if (direction === 'next' || direction === 'prev') {
-
-            void track.offsetWidth; // trigger CSS slide animation cleanly
-
-            track.classList.add(`anim-${direction}`);
-
-          }
-
-
-
-          if (bentoPager) {
-
-            bentoPager.style.display = totalPages > 1 ? 'flex' : 'none';
-
-          }
 
           if (bentoCounter) {
-
             const curStr = String(currentBentoPage + 1).padStart(2, '0');
-
-            const totStr = String(totalPages).padStart(2, '0');
-
+            const totStr = String(total).padStart(2, '0');
             bentoCounter.textContent = `${curStr} / ${totStr}`;
-
           }
 
           if (bentoDotsWrap) {
-
             bentoDotsWrap.innerHTML = '';
-
-            for (let p = 0; p < totalPages; p++) {
-
+            matchingCards.forEach((card, p) => {
               const dot = document.createElement('button');
-
               dot.type = 'button';
-
               dot.className = 'zen-bento-dot' + (p === currentBentoPage ? ' active' : '');
-
-              dot.setAttribute('aria-label', `Page ${p + 1} sur ${totalPages}`);
-
+              const titleText = card.querySelector('.zen-proj-title')?.textContent?.trim() || `Projet ${p + 1}`;
+              dot.setAttribute('aria-label', titleText);
+              dot.title = titleText;
               dot.addEventListener('click', () => {
-
-                if (p !== currentBentoPage) {
-
-                  renderBentoSlide(activeFilter, p, p > currentBentoPage ? 'next' : 'prev');
-
-                }
-
+                if (p !== currentBentoPage) renderBentoSlide(activeFilter, p);
               });
-
               bentoDotsWrap.appendChild(dot);
-
-            }
-
+            });
           }
-
         }
-
-
 
         renderBentoSlide('all', 0);
 
+        const stepPrev = () => renderBentoSlide(activeFilter, currentBentoPage - 1);
+        const stepNext = () => renderBentoSlide(activeFilter, currentBentoPage + 1);
 
+        if (bentoPrevBtn) bentoPrevBtn.addEventListener('click', stepPrev);
+        if (bentoNextBtn) bentoNextBtn.addEventListener('click', stepNext);
+        if (projPrevArrow) projPrevArrow.addEventListener('click', stepPrev);
+        if (projNextArrow) projNextArrow.addEventListener('click', stepNext);
 
-        if (bentoPrevBtn) {
-
-          bentoPrevBtn.addEventListener('click', () => {
-
-            renderBentoSlide(activeFilter, currentBentoPage - 1, 'prev');
-
-          });
-
-        }
-
-        if (bentoNextBtn) {
-
-          bentoNextBtn.addEventListener('click', () => {
-
-            renderBentoSlide(activeFilter, currentBentoPage + 1, 'next');
-
-          });
-
-        }
-
-
-
-        // Support swipe tactile sur mobile/tablette pour slider les projets
-
+        // Support swipe tactile sur mobile/tablette
         let bentoTouchX = 0;
-
         track.addEventListener('touchstart', (e) => {
-
           if (e.touches && e.touches.length === 1) bentoTouchX = e.touches[0].clientX;
-
         }, { passive: true });
-
         track.addEventListener('touchend', (e) => {
-
           if (!e.changedTouches || e.changedTouches.length === 0) return;
-
           const dx = e.changedTouches[0].clientX - bentoTouchX;
-
-          if (Math.abs(dx) > 55) {
-
-            renderBentoSlide(activeFilter, currentBentoPage + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev');
-
+          if (Math.abs(dx) > 48) {
+            if (dx < 0) stepNext();
+            else stepPrev();
           }
-
         }, { passive: true });
-
-
 
         filterChips.forEach(chip => {
-
           chip.addEventListener('click', () => {
-
             filterChips.forEach(c => c.classList.remove('active'));
-
             chip.classList.add('active');
-
             const filter = chip.getAttribute('data-filter') || 'all';
-
-            renderBentoSlide(filter, 0, 'next');
-
+            renderBentoSlide(filter, 0);
           });
-
         });
 
-
-
         // Lightbox Plein Écran pour voir les photos du chantier
-
-
-
         const lightbox = document.getElementById('projectLightbox');
-
-
-
         const lightboxImg = document.getElementById('lightboxImg');
-
-
-
         const lightboxCaption = document.getElementById('lightboxCaption');
-
-
-
         const closeBtn = document.getElementById('lightboxClose');
-
-
-
         const lbPrev = document.getElementById('lightboxPrev');
-
-
-
         const lbNext = document.getElementById('lightboxNext');
 
-
-
-
-
-
-
         let currentPhotos = [];
-
-
-
         let currentPhotoIdx = 0;
-
-
-
         let currentTitle = '';
 
-
-
-
-
-
-
         function openLightbox(photos, title, startIdx = 0) {
-
-
-
           cardSliders.forEach(s => s.stop());
-
-
-
           currentPhotos = photos;
-
-
-
           currentPhotoIdx = startIdx;
-
-
-
           currentTitle = title;
-
-
-
           updateLightboxImage();
-
-
-
           lightbox.classList.add('active');
-
-
-
           document.documentElement.style.overflow = 'hidden';
-
-
-
           document.body.style.overflow = 'hidden';
-
-
-
         }
-
-
-
-
-
-
 
         function closeLightbox() {
-
-
-
           lightbox.classList.remove('active');
-
-
-
           document.documentElement.style.overflow = '';
-
-
-
-        document.body.style.overflow = '';
-
-
-
+          document.body.style.overflow = '';
           cardSliders.forEach(s => s.start());
-
-
-
         }
-
-
-
-
-
-
 
         function updateLightboxImage() {
-
-
-
           if (!currentPhotos.length) return;
-
-
-
           lightboxImg.src = currentPhotos[currentPhotoIdx];
-
-
-
           lightboxCaption.innerHTML = `<strong>${currentTitle}</strong> — Photo ${currentPhotoIdx + 1} / ${currentPhotos.length}`;
-
-
-
         }
-
-
-
-
-
-
 
         if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
-
-
-
         if (lbPrev) {
-
-
-
           lbPrev.addEventListener('click', (e) => {
-
-
-
             e.stopPropagation();
-
-
-
             currentPhotoIdx = (currentPhotoIdx - 1 + currentPhotos.length) % currentPhotos.length;
-
-
-
             updateLightboxImage();
-
-
-
           });
-
-
-
         }
-
-
-
         if (lbNext) {
-
-
-
           lbNext.addEventListener('click', (e) => {
-
-
-
             e.stopPropagation();
-
-
-
             currentPhotoIdx = (currentPhotoIdx + 1) % currentPhotos.length;
-
-
-
             updateLightboxImage();
-
-
-
           });
-
-
-
         }
-
-
-
-
-
-
 
         if (lightbox) {
-
-
-
           lightbox.addEventListener('click', (e) => {
-
-
-
             if (e.target === lightbox) closeLightbox();
-
-
-
           });
-
-
-
         }
 
-
-
         window.addEventListener('keydown', (e) => {
-
-
-
           if (lightbox && lightbox.classList.contains('active')) {
-
-
-
             if (e.key === 'Escape') closeLightbox();
-
-
-
             else if (e.key === 'ArrowLeft' && lbPrev) lbPrev.click();
-
-
-
             else if (e.key === 'ArrowRight' && lbNext) lbNext.click();
-
-
-
           }
-
-
-
         });
 
 
@@ -5305,7 +5095,7 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const targets = document.querySelectorAll(
-    '.corporate-compact-card, .service-acc-panel, .zen-proj-card, .faq-support-card, .faq-modern-item, .contact-quick-clean, .contact-card-box'
+    '.corporate-compact-card, .service-acc-panel, .faq-support-card, .faq-modern-item, .contact-quick-clean, .contact-card-box'
   );
 
   if (!targets.length || prefersReduced || !('IntersectionObserver' in window)) {

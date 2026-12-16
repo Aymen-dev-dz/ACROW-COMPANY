@@ -144,82 +144,6 @@
 
         ]
 
-      },
-
-      {
-
-        "@type": "FAQPage",
-
-        "@id": "https://acrow-dz.com/#faq",
-
-        "mainEntity": [
-
-          {
-
-            "@type": "Question",
-
-            "name": "Proposez-vous la livraison du matériel sur chantier ?",
-
-            "acceptedAnswer": {
-
-              "@type": "Answer",
-
-              "text": "Oui, tout à fait. Nous assurons la livraison de notre matériel sur l'ensemble des 58 wilayas d'Algérie grâce à notre flotte logistique dédiée et nos partenaires transporteurs."
-
-            }
-
-          },
-
-          {
-
-            "@type": "Question",
-
-            "name": "Peut-on louer le matériel sur une longue durée ?",
-
-            "acceptedAnswer": {
-
-              "@type": "Answer",
-
-              "text": "Absolument. Nous proposons des contrats de location modulables (courte, moyenne et longue durée) adaptés aux cadences de votre chantier, avec possibilité de renouvellement ou d'option d'achat."
-
-            }
-
-          },
-
-          {
-
-            "@type": "Question",
-
-            "name": "Offrez-vous une assistance technique et un accompagnement sur site ?",
-
-            "acceptedAnswer": {
-
-              "@type": "Answer",
-
-              "text": "Oui. Nos ingénieurs et superviseurs de montage interviennent directement sur vos chantiers pour former vos équipes, valider les montages et s'assurer du respect rigoureux des règles de sécurité."
-
-            }
-
-          },
-
-          {
-
-            "@type": "Question",
-
-            "name": "Le matériel est-il conforme aux normes internationales ?",
-
-            "acceptedAnswer": {
-
-              "@type": "Answer",
-
-              "text": "Oui, sans compromis. L'ensemble de nos coffrages et échafaudages est fabriqué et contrôlé selon les normes internationales strictes ISO 9001 et les normes européennes EN 12810 / EN 12811."
-
-            }
-
-          }
-
-        ]
-
       }
 
     ]
@@ -344,8 +268,6 @@
 
             <li class="nav-item"><a class="nav-link" href="#clients"><i class="bi bi-people-fill d-lg-none me-2 text-danger"></i>Clients</a></li>
 
-            <li class="nav-item"><a class="nav-link" href="#faq"><i class="bi bi-question-circle-fill d-lg-none me-2 text-danger"></i>FAQ</a></li>
-
             <li class="nav-item"><a class="nav-link" href="#contact"><i class="bi bi-envelope-fill d-lg-none me-2 text-danger"></i>Contact</a></li>
 
           </ul>
@@ -426,9 +348,15 @@
 
         <a href="#produits" class="btn btn-hero-outline">
 
-          <i class="bi bi-book-half text-danger me-1"></i> 20 Catalogues Produits
+          <i class="bi bi-book-half text-danger me-1"></i> 21 Catalogues Produits
 
         </a>
+
+        <button type="button" class="btn btn-hero-outline" id="heroOpen3DBtn">
+
+          <i class="bi bi-box text-danger me-1"></i> Modèles 3D
+
+        </button>
 
       </div>
 
@@ -1211,9 +1139,9 @@
 
       <div class="kiosk-filter-bar" data-aos="fade-up" data-aos-delay="100" role="tablist" aria-label="Filtrer les catalogues par catégorie">
 
-        <button type="button" class="kiosk-filter-chip active" data-filter="all">Tous (21)</button>
+        <button type="button" class="kiosk-filter-chip active" data-filter="all">Tous (22)</button>
 
-        <button type="button" class="kiosk-filter-chip" data-filter="walls">Voiles &amp; Murs (6)</button>
+        <button type="button" class="kiosk-filter-chip" data-filter="walls">Voiles &amp; Murs (7)</button>
 
         <button type="button" class="kiosk-filter-chip" data-filter="slabs">Dalles &amp; Poutres (6)</button>
 
@@ -1295,9 +1223,9 @@
             <i class="bi bi-file-earmark-arrow-down-fill"></i>
             <span>Télécharger PDF</span>
           </a>
-          <button type="button" class="kiosk-hud-3d-btn" id="kioskFocus3DBtn" title="Inspecter l'assemblage 3D interactif">
+          <button type="button" class="kiosk-hud-3d-btn" id="kioskFocus3DBtn" aria-expanded="false" aria-controls="acrow3dStage" title="Afficher l'assemblage 3D interactif et ses accessoires">
             <i class="bi bi-box"></i>
-            <span>Modèle 3D Interactif</span>
+            <span>Afficher Modèle 3D</span>
           </button>
         </div>
       </div>
@@ -1310,7 +1238,7 @@
       <!-- ==========================================
            SHOWROOM 3D CAD INTERACTIF (THREE.JS WEBGL)
            ========================================== -->
-      <div class="acrow-3d-stage" id="acrow3dStage" data-aos="fade-up">
+      <div class="acrow-3d-stage" id="acrow3dStage" hidden>
         <div class="acrow-3d-topbar">
           <div class="acrow-3d-title-wrap">
             <span class="acrow-3d-badge"><i class="bi bi-badge-3d-fill"></i> CAD 3D</span>
@@ -1379,10 +1307,15 @@
             <button type="button" class="acrow-3d-btn" id="acrow3dExpandBtn" title="Agrandir / Quitter plein écran" aria-label="Plein écran 3D">
               <i class="bi bi-arrows-fullscreen"></i>
             </button>
+            <button type="button" class="acrow-3d-btn acrow-3d-close-btn" id="acrow3dCloseBtn" title="Fermer la visionneuse 3D" aria-label="Fermer la visionneuse 3D">
+              <i class="bi bi-x-lg"></i> <span>Fermer</span>
+            </button>
           </div>
         </div>
 
         <div class="acrow-3d-canvas-wrap" id="acrow3dCanvasWrap" aria-label="Visionneuse 3D interactive du système sélectionné"></div>
+
+        <div class="acrow-3d-accbar" id="acrow3dAccBar" aria-label="Accessoires officiels du système affiché"></div>
 
         <div class="acrow-3d-footerbar">
           <div class="acrow-3d-presets" role="group" aria-label="Accès rapide modèles 3D phares">
@@ -1397,6 +1330,7 @@
             <button type="button" class="acrow-3d-preset" data-3d-id="9">Poteau V.M.C</button>
             <button type="button" class="acrow-3d-preset" data-3d-id="19">Étai Alu-Prop</button>
             <button type="button" class="acrow-3d-preset" data-3d-id="21">Tunnel Form</button>
+            <button type="button" class="acrow-3d-preset" data-3d-id="22">Crane Climbing</button>
           </div>
           <span class="acrow-3d-hint"><i class="bi bi-mouse me-1"></i> Glisser pour pivoter 360° · Molette pour zoomer</span>
         </div>
@@ -1412,23 +1346,19 @@
 
 
 
-
-
   <!-- ==========================================
 
        SECTION PROJETS RÉALISÉS (SLIDER AÉRÉ ÉPURÉ & PRESTIGE)
 
        ========================================== -->
 
-  <section class="py-5 zen-projects-section" id="projets" data-aos="fade-up">
+  <section class="py-5 zen-projects-section zen-panorama-section" id="projets" data-aos="fade-up">
 
-    <div class="container my-2" style="max-width: 1380px;">
+    <div class="container my-2" style="max-width: 1320px;">
 
-      
+      <!-- Section Header Centré (Modèle 3 Panorama Spotlight) -->
 
-      <!-- Section Header Bento Cinématique -->
-
-      <div class="zen-bento-header" data-aos="fade-up">
+      <div class="zen-bento-header zen-bento-header--centered" data-aos="fade-up">
 
         <div class="zen-bento-header-left">
 
@@ -1450,11 +1380,11 @@
 
 
 
-        <!-- Filtres Catégories Glassmorphic -->
+        <!-- Filtres Catégories Pill -->
 
         <div class="zen-proj-filter-bar" role="tablist" aria-label="Filtrer les projets par secteur">
 
-          <button type="button" class="zen-proj-chip active" data-filter="all">Tous (11)</button>
+          <button type="button" class="zen-proj-chip active" data-filter="all">Tous (12)</button>
 
           <button type="button" class="zen-proj-chip" data-filter="energie">Énergie &amp; Pétrole (2)</button>
 
@@ -1462,17 +1392,19 @@
 
           <button type="button" class="zen-proj-chip" data-filter="hydraulique">Barrages &amp; Eau (2)</button>
 
-          <button type="button" class="zen-proj-chip" data-filter="batiment">Bâtiments &amp; Silos (3)</button>
+          <button type="button" class="zen-proj-chip" data-filter="batiment">Bâtiments &amp; Silos (4)</button>
 
         </div>
 
       </div>
 
+    </div>
 
 
-      <!-- Slider Spacieux à 3 Cartes avec Flèches de Navigation -->
 
-      <div class="zen-proj-slider-container" data-aos="fade-up" data-aos-delay="150">
+    <!-- Carrousel Panorama Pleine Largeur (Spotlight Central + Aperçu Voisins) -->
+
+    <div class="zen-proj-slider-container zen-panorama-container" data-aos="fade-up" data-aos-delay="150">
 
         
 
@@ -1490,9 +1422,85 @@
 
         <div class="zen-proj-slider-track" id="zenProjSliderTrack">
 
+          <!-- Projet 12 : Silos Céréaliers Stratégiques d'Oran — COSIDER -->
+
+          <div class="zen-proj-card" data-category="batiment" data-photos="[&quot;assets/images/projects/silos-oran-cosider/photo_1.png&quot;, &quot;assets/images/projects/silos-oran-cosider/photo_2.png&quot;, &quot;assets/images/projects/silos-oran-cosider/photo_3.png&quot;, &quot;assets/images/projects/silos-oran-cosider/photo_4.png&quot;, &quot;assets/images/projects/silos-oran-cosider/photo_5.png&quot;]" data-title="Silos Céréaliers Stratégiques d'Oran — COSIDER">
+
+            <div class="zen-proj-media">
+
+              <span class="zen-proj-client-badge">
+
+                <img src="assets/images/projects/silos-oran-cosider/logo.png" alt="COSIDER" class="zen-proj-client-logo" />
+
+                <span class="zen-proj-client-name">COSIDER</span>
+
+              </span>
+
+              <span class="zen-proj-top-badge">
+
+                <i class="bi bi-geo-alt-fill text-danger"></i> Oran, Algérie
+
+              </span>
+
+              <img src="assets/images/projects/silos-oran-cosider/photo_1.png" alt="Silos Céréaliers Stratégiques d'Oran" class="zen-proj-img" loading="eager" decoding="async" />
+
+              <span class="zen-proj-count-badge">
+
+                <i class="bi bi-camera-fill me-1"></i> 5 photos HD
+
+              </span>
+
+            </div>
+
+            <div class="zen-proj-info">
+
+              <div class="zen-proj-meta-row">
+
+                <span class="zen-proj-sector-badge"><i class="bi bi-archive-fill"></i> Agro-Industrie &amp; Silos</span>
+
+                <span class="zen-proj-system-badge"><i class="bi bi-patch-check-fill text-danger"></i> Batteries de Silos</span>
+
+              </div>
+
+              <h3 class="zen-proj-title">Silos Céréaliers Stratégiques d'Oran</h3>
+
+              <div class="zen-proj-tags-list">
+
+                <span class="zen-proj-tag"><i class="bi bi-check2"></i> Coffrage Circulaire Grimpant</span>
+
+                <span class="zen-proj-tag"><i class="bi bi-check2"></i> Poutrelles H20 &amp; Ring-Lock</span>
+
+                <span class="zen-proj-tag"><i class="bi bi-check2"></i> Coulage Continu Jour / Nuit</span>
+
+              </div>
+
+              <div class="zen-proj-action-bar">
+
+                <div class="zen-proj-cta-text">
+
+                  <i class="bi bi-images text-danger"></i>
+
+                  <span>Explorer le chantier en haute définition</span>
+
+                </div>
+
+                <div class="zen-proj-cta-btn-icon">
+
+                  <i class="bi bi-arrow-up-right"></i>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
           <!-- Projet 9 : Silos Portuaires & Agricoles de 100 000 Tonnes -->
 
-          <div class="zen-proj-card" data-category="batiment" data-photos="[&quot;assets/images/projects/silos-cereales-si-mustapha/silo-acrow-banner.webp&quot;, &quot;assets/images/projects/silos-cereales-si-mustapha/silo-acrow-aerial.webp&quot;, &quot;assets/images/projects/silos-cereales-si-mustapha/silo-acrow-core.webp&quot;, &quot;assets/images/projects/silos-cereales-si-mustapha/photo_1.jpg&quot;, &quot;assets/images/projects/silos-cereales-si-mustapha/photo_2.webp&quot;, &quot;assets/images/projects/silos-cereales-si-mustapha/photo_4.webp&quot;, &quot;assets/images/projects/silos-cereales-si-mustapha/photo_5.webp&quot;, &quot;assets/images/projects/silos-cereales-si-mustapha/photo_6.jpg&quot;]" data-title="Silos Portuaires & Agricoles de 100 000 Tonnes — GCB">
+          <div class="zen-proj-card" data-category="batiment" data-photos="[&quot;assets/images/projects/silos-cereales-si-mustapha/silo-acrow-banner.webp&quot;, &quot;assets/images/projects/silos-cereales-si-mustapha/silo-acrow-aerial.webp&quot;, &quot;assets/images/projects/silos-cereales-si-mustapha/silo-acrow-core.webp&quot;, &quot;assets/images/projects/silos-cereales-si-mustapha/photo_1.jpg&quot;, &quot;assets/images/projects/silos-cereales-si-mustapha/photo_2.jpg&quot;, &quot;assets/images/projects/silos-cereales-si-mustapha/photo_4.jpg&quot;, &quot;assets/images/projects/silos-cereales-si-mustapha/photo_5.jpg&quot;, &quot;assets/images/projects/silos-cereales-si-mustapha/photo_6.jpg&quot;]" data-title="Silos Portuaires & Agricoles de 100 000 Tonnes — GCB">
 
             <div class="zen-proj-media">
 
@@ -1568,7 +1576,7 @@
 
           <!-- Projet 1 : Unités de Séparation & Décarbonatation — Alrar -->
 
-          <div class="zen-proj-card" data-category="energie" data-photos="[&quot;assets/images/projects/sonatrach-alrar/photo_1.webp&quot;, &quot;assets/images/projects/sonatrach-alrar/photo_2.webp&quot;, &quot;assets/images/projects/sonatrach-alrar/photo_3.webp&quot;]" data-title="Unités de Séparation & Décarbonatation — Alrar — GCB">
+          <div class="zen-proj-card" data-category="energie" data-photos="[&quot;assets/images/projects/sonatrach-alrar/photo_1.jpg&quot;, &quot;assets/images/projects/sonatrach-alrar/photo_2.jpg&quot;, &quot;assets/images/projects/sonatrach-alrar/photo_3.jpg&quot;]" data-title="Unités de Séparation & Décarbonatation — Alrar — GCB">
 
             <div class="zen-proj-media">
 
@@ -1586,7 +1594,7 @@
 
               </span>
 
-              <img src="assets/images/projects/sonatrach-alrar/photo_1.webp" alt="Unités de Séparation & Décarbonatation — Alrar" class="zen-proj-img" loading="lazy" />
+              <img src="assets/images/projects/sonatrach-alrar/photo_1.jpg" alt="Unités de Séparation & Décarbonatation — Alrar" class="zen-proj-img" loading="lazy" />
 
               <span class="zen-proj-count-badge">
 
@@ -1720,7 +1728,7 @@
 
           <!-- Projet 3 : Barrage Hydraulique d'Oued Ksari -->
 
-          <div class="zen-proj-card" data-category="hydraulique" data-photos="[&quot;assets/images/projects/barrage-oued-ksari/photo_1.webp&quot;, &quot;assets/images/projects/barrage-oued-ksari/photo_2.webp&quot;]" data-title="Barrage Hydraulique d'Oued Ksari — NUROL Construction">
+          <div class="zen-proj-card" data-category="hydraulique" data-photos="[&quot;assets/images/projects/barrage-oued-ksari/photo_1.jpg&quot;, &quot;assets/images/projects/barrage-oued-ksari/photo_2.jpg&quot;]" data-title="Barrage Hydraulique d'Oued Ksari — NUROL Construction">
 
             <div class="zen-proj-media">
 
@@ -1738,7 +1746,7 @@
 
               </span>
 
-              <img src="assets/images/projects/barrage-oued-ksari/photo_1.webp" alt="Barrage Hydraulique d'Oued Ksari" class="zen-proj-img" loading="lazy" />
+              <img src="assets/images/projects/barrage-oued-ksari/photo_1.jpg" alt="Barrage Hydraulique d'Oued Ksari" class="zen-proj-img" loading="lazy" />
 
               <span class="zen-proj-count-badge">
 
@@ -1796,7 +1804,7 @@
 
           <!-- Projet 4 : Stations de Dessalement d'Eau de Mer (Cap Djinet & Oran) -->
 
-          <div class="zen-proj-card" data-category="hydraulique" data-photos="[&quot;assets/images/projects/dessalement-boumerdes-oran/photo_1.webp&quot;, &quot;assets/images/projects/dessalement-boumerdes-oran/photo_2.jpg&quot;]" data-title="Stations de Dessalement d'Eau de Mer (Cap Djinet & Oran) — GCB">
+          <div class="zen-proj-card" data-category="hydraulique" data-photos="[&quot;assets/images/projects/dessalement-boumerdes-oran/photo_1.jpg&quot;, &quot;assets/images/projects/dessalement-boumerdes-oran/photo_2.jpg&quot;]" data-title="Stations de Dessalement d'Eau de Mer (Cap Djinet & Oran) — GCB">
 
             <div class="zen-proj-media">
 
@@ -1814,7 +1822,7 @@
 
               </span>
 
-              <img src="assets/images/projects/dessalement-boumerdes-oran/photo_1.webp" alt="Stations de Dessalement d'Eau de Mer (Cap Djinet & Oran)" class="zen-proj-img" loading="lazy" />
+              <img src="assets/images/projects/dessalement-boumerdes-oran/photo_1.jpg" alt="Stations de Dessalement d'Eau de Mer (Cap Djinet & Oran)" class="zen-proj-img" loading="lazy" />
 
               <span class="zen-proj-count-badge">
 
@@ -1872,7 +1880,7 @@
 
           <!-- Projet 5 : Extension du Métro d'Alger (Viaducs & Stations) -->
 
-          <div class="zen-proj-card" data-category="transport" data-photos="[&quot;assets/images/projects/metro-alger-extension/photo_1.webp&quot;, &quot;assets/images/projects/metro-alger-extension/photo_2.webp&quot;, &quot;assets/images/projects/metro-alger-extension/photo_3.webp&quot;]" data-title="Extension du Métro d'Alger (Viaducs & Stations) — Entreprise Métro d'Alger / Cosider">
+          <div class="zen-proj-card" data-category="transport" data-photos="[&quot;assets/images/projects/metro-alger-extension/photo_1.jpg&quot;, &quot;assets/images/projects/metro-alger-extension/photo_2.jpg&quot;, &quot;assets/images/projects/metro-alger-extension/photo_3.jpg&quot;]" data-title="Extension du Métro d'Alger (Viaducs & Stations) — Entreprise Métro d'Alger / Cosider">
 
             <div class="zen-proj-media">
 
@@ -1890,7 +1898,7 @@
 
               </span>
 
-              <img src="assets/images/projects/metro-alger-extension/photo_1.webp" alt="Extension du Métro d'Alger (Viaducs & Stations)" class="zen-proj-img" loading="lazy" />
+              <img src="assets/images/projects/metro-alger-extension/photo_1.jpg" alt="Extension du Métro d'Alger (Viaducs & Stations)" class="zen-proj-img" loading="lazy" />
 
               <span class="zen-proj-count-badge">
 
@@ -1948,7 +1956,7 @@
 
           <!-- Projet 6 : Extension Souterraine de la Ligne du Métro d'Alger -->
 
-          <div class="zen-proj-card" data-category="transport" data-photos="[&quot;assets/images/projects/metro-alger-ligne/photo_1.webp&quot;, &quot;assets/images/projects/metro-alger-ligne/photo_2.webp&quot;]" data-title="Extension Souterraine de la Ligne du Métro d'Alger — Cosider TP / EMA">
+          <div class="zen-proj-card" data-category="transport" data-photos="[&quot;assets/images/projects/metro-alger-ligne/photo_2.jpg&quot;, &quot;assets/images/projects/metro-alger-ligne/photo_1.jpg&quot;]" data-title="Extension Souterraine de la Ligne du Métro d'Alger — Cosider TP / EMA">
 
             <div class="zen-proj-media">
 
@@ -1966,7 +1974,7 @@
 
               </span>
 
-              <img src="assets/images/projects/metro-alger-ligne/photo_1.webp" alt="Extension Souterraine de la Ligne du Métro d'Alger" class="zen-proj-img" loading="lazy" />
+              <img src="assets/images/projects/metro-alger-ligne/photo_2.jpg" alt="Extension Souterraine de la Ligne du Métro d'Alger" class="zen-proj-img" loading="lazy" />
 
               <span class="zen-proj-count-badge">
 
@@ -2024,7 +2032,7 @@
 
           <!-- Projet 7 : Complexe d'Extraction de Gaz & Pétrole -->
 
-          <div class="zen-proj-card" data-category="energie" data-photos="[&quot;assets/images/projects/sonatrach-gaz-petrole/photo_1.webp&quot;, &quot;assets/images/projects/sonatrach-gaz-petrole/photo_2.webp&quot;]" data-title="Complexe d'Extraction de Gaz & Pétrole — GCB">
+          <div class="zen-proj-card" data-category="energie" data-photos="[&quot;assets/images/projects/sonatrach-gaz-petrole/photo_1.jpg&quot;, &quot;assets/images/projects/sonatrach-gaz-petrole/photo_2.jpg&quot;]" data-title="Complexe d'Extraction de Gaz & Pétrole — GCB">
 
             <div class="zen-proj-media">
 
@@ -2042,7 +2050,7 @@
 
               </span>
 
-              <img src="assets/images/projects/sonatrach-gaz-petrole/photo_1.webp" alt="Complexe d'Extraction de Gaz & Pétrole" class="zen-proj-img" loading="lazy" />
+              <img src="assets/images/projects/sonatrach-gaz-petrole/photo_1.jpg" alt="Complexe d'Extraction de Gaz & Pétrole" class="zen-proj-img" loading="lazy" />
 
               <span class="zen-proj-count-badge">
 
@@ -2100,7 +2108,7 @@
 
           <!-- Projet 8 : Nouveau Siège Social SONATRACH -->
 
-          <div class="zen-proj-card" data-category="batiment" data-photos="[&quot;assets/images/projects/sonatrach-siege-alger/photo_1.jpg&quot;, &quot;assets/images/projects/sonatrach-siege-alger/photo_2.webp&quot;]" data-title="Nouveau Siège Social SONATRACH — GCB">
+          <div class="zen-proj-card" data-category="batiment" data-photos="[&quot;assets/images/projects/sonatrach-siege-alger/photo_1.jpg&quot;, &quot;assets/images/projects/sonatrach-siege-alger/photo_2.jpg&quot;]" data-title="Nouveau Siège Social SONATRACH — GCB">
 
             <div class="zen-proj-media">
 
@@ -2176,7 +2184,7 @@
 
           <!-- Projet 10 : 4ème Rocade Sud : Lots 1 & 2 (Hannacha — Berrouaghia) -->
 
-          <div class="zen-proj-card" data-category="transport" data-photos="[&quot;assets/images/projects/quatrieme-rocade-sud/photo_1.jpg&quot;, &quot;assets/images/projects/quatrieme-rocade-sud/photo_2.webp&quot;]" data-title="4ème Rocade Sud : Lots 1 & 2 (Hannacha — Berrouaghia) — ANA (Agence Nationale des Autoroutes)">
+          <div class="zen-proj-card" data-category="transport" data-photos="[&quot;assets/images/projects/quatrieme-rocade-sud/photo_1.jpg&quot;, &quot;assets/images/projects/quatrieme-rocade-sud/photo_2.jpg&quot;]" data-title="4ème Rocade Sud : Lots 1 & 2 (Hannacha — Berrouaghia) — ANA (Agence Nationale des Autoroutes)">
 
             <div class="zen-proj-media">
 
@@ -2342,33 +2350,31 @@
 
 
 
-      <!-- Contrôles Slider Bento (Précédent / Points / Suivant) -->
+      <!-- Contrôles Timeline Panorama (Barre Chronologique & Compteur) -->
 
-      <div class="zen-bento-pager" id="zenBentoPager" aria-label="Navigation des projets">
+      <div class="container">
 
-        <button type="button" class="zen-bento-arrow" id="zenBentoPrev" aria-label="Projets précédents" title="Slide précédent">
+        <div class="zen-bento-pager zen-panorama-pager" id="zenBentoPager" aria-label="Navigation des projets">
 
-          <i class="bi bi-chevron-left"></i>
+          <button type="button" class="zen-bento-arrow" id="zenBentoPrev" aria-label="Projet précédent" title="Projet précédent">
 
-        </button>
+            <i class="bi bi-chevron-left"></i>
 
-        <div class="zen-bento-dots" id="zenBentoDots" role="tablist" aria-label="Pages de projets"></div>
+          </button>
 
-        <span class="zen-bento-page-counter" id="zenBentoCounter">01 / 04</span>
+          <div class="zen-bento-dots" id="zenBentoDots" role="tablist" aria-label="Sélection des projets"></div>
 
-        <button type="button" class="zen-bento-arrow" id="zenBentoNext" aria-label="Projets suivants" title="Slide suivant">
+          <span class="zen-bento-page-counter" id="zenBentoCounter">01 / 12</span>
 
-          <i class="bi bi-chevron-right"></i>
+          <button type="button" class="zen-bento-arrow" id="zenBentoNext" aria-label="Projet suivant" title="Projet suivant">
 
-        </button>
+            <i class="bi bi-chevron-right"></i>
+
+          </button>
+
+        </div>
 
       </div>
-
-
-
-
-
-    </div>
 
   </section>
 
@@ -2452,304 +2458,6 @@
           <div class="swiper-slide"><div class="client-card"><img src="assets/images/ISLAND.jpg" alt="Island" class="client-logo" decoding="async"></div></div>
           <div class="swiper-slide"><div class="client-card"><img src="assets/images/aamal.jpeg" alt="Aamal" class="client-logo" decoding="async"></div></div>
         </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-
-  <!-- ==========================================
-
-       SECTION QUESTIONS FRÉQUENTES (SPLIT ÉDITORIAL PRO)
-
-       ========================================== -->
-
-  <section class="py-5 faq-modern-section" id="faq" data-aos="fade-up">
-
-    <div class="container my-2" style="max-width: 1240px;">
-
-      <div class="row g-4 g-lg-5 align-items-start">
-
-
-
-        <!-- Colonne Gauche : Titre + Carte Support Direct -->
-
-        <div class="col-lg-5" data-aos="fade-up">
-
-          <div class="faq-sticky-aside">
-
-            <div class="zen-bento-eyebrow">Support &amp; Renseignements</div>
-
-            <h2 class="section-title text-start mb-3">
-
-              Questions fréquentes
-
-            </h2>
-
-            <p class="section-sub text-start mb-4">
-
-              Retrouvez les réponses aux questions les plus courantes des entrepreneurs, bureaux d'études et maîtres d'ouvrage.
-
-            </p>
-
-
-
-            <div class="faq-support-card">
-
-              <div class="faq-support-badge"><i class="bi bi-headset me-1"></i> Assistance Ingénierie</div>
-
-              <h3 class="faq-support-title">Besoin d'une réponse technique rapide ?</h3>
-
-              <p class="faq-support-desc">
-
-                Nos ingénieurs étudient vos plans et vous transmettent un devis chiffré sous 24h ouvrées.
-
-              </p>
-
-              <div class="d-flex flex-wrap gap-2">
-
-                <a href="devis.html" class="faq-support-btn-primary">
-
-                  <i class="bi bi-file-earmark-text-fill"></i> Demander un devis
-
-                </a>
-
-                <a href="https://wa.me/21328230945?text=Bonjour%20ACROW%20DZ,%20j'ai%20une%20question%20technique" target="_blank" rel="noopener" class="faq-support-btn-wa">
-
-                  <i class="bi bi-whatsapp"></i> WhatsApp
-
-                </a>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-
-        <!-- Colonne Droite : Accordéon 6 Questions -->
-
-        <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
-
-          <div class="accordion faq-modern-list" id="faqAccordion">
-
-
-
-            <div class="accordion-item faq-modern-item">
-
-              <h3 class="accordion-header" id="q1">
-
-                <button class="accordion-button faq-modern-btn" type="button" data-bs-toggle="collapse" data-bs-target="#a1" aria-expanded="true" aria-controls="a1">
-
-                  <span class="faq-q-left">
-
-                    <span class="faq-q-num">01</span>
-
-                    <span>Proposez-vous la livraison du matériel sur chantier ?</span>
-
-                  </span>
-
-                  <span class="faq-toggle-icon" aria-hidden="true"></span>
-
-                </button>
-
-              </h3>
-
-              <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-
-                <div class="accordion-body faq-modern-body">
-
-                  Oui, tout à fait. Nous assurons la livraison de notre matériel sur l'ensemble des <strong>58 wilayas d'Algérie</strong> grâce à notre flotte logistique dédiée et nos partenaires transporteurs.
-
-                </div>
-
-              </div>
-
-            </div>
-
-
-
-            <div class="accordion-item faq-modern-item">
-
-              <h3 class="accordion-header" id="q2">
-
-                <button class="accordion-button collapsed faq-modern-btn" type="button" data-bs-toggle="collapse" data-bs-target="#a2" aria-expanded="false" aria-controls="a2">
-
-                  <span class="faq-q-left">
-
-                    <span class="faq-q-num">02</span>
-
-                    <span>Peut-on louer le matériel sur une longue durée ?</span>
-
-                  </span>
-
-                  <span class="faq-toggle-icon" aria-hidden="true"></span>
-
-                </button>
-
-              </h3>
-
-              <div id="a2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-
-                <div class="accordion-body faq-modern-body">
-
-                  Absolument. Nous proposons des contrats de location modulables (courte, moyenne et longue durée) adaptés aux cadences de votre chantier, avec possibilité de renouvellement ou d'option d'achat.
-
-                </div>
-
-              </div>
-
-            </div>
-
-
-
-            <div class="accordion-item faq-modern-item">
-
-              <h3 class="accordion-header" id="q3">
-
-                <button class="accordion-button collapsed faq-modern-btn" type="button" data-bs-toggle="collapse" data-bs-target="#a3" aria-expanded="false" aria-controls="a3">
-
-                  <span class="faq-q-left">
-
-                    <span class="faq-q-num">03</span>
-
-                    <span>Quel est le délai pour un devis et une étude de calepinage 3D ?</span>
-
-                  </span>
-
-                  <span class="faq-toggle-icon" aria-hidden="true"></span>
-
-                </button>
-
-              </h3>
-
-              <div id="a3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-
-                <div class="accordion-body faq-modern-body">
-
-                  Notre bureau d'études analyse vos plans (DWG / PDF) et vous remet une proposition technique et financière complète sous <strong>24 à 48h</strong>, incluant les plans d'implantation et notes de calcul.
-
-                </div>
-
-              </div>
-
-            </div>
-
-
-
-            <div class="accordion-item faq-modern-item">
-
-              <h3 class="accordion-header" id="q4">
-
-                <button class="accordion-button collapsed faq-modern-btn" type="button" data-bs-toggle="collapse" data-bs-target="#a4" aria-expanded="false" aria-controls="a4">
-
-                  <span class="faq-q-left">
-
-                    <span class="faq-q-num">04</span>
-
-                    <span>Offrez-vous une assistance technique et un accompagnement sur site ?</span>
-
-                  </span>
-
-                  <span class="faq-toggle-icon" aria-hidden="true"></span>
-
-                </button>
-
-              </h3>
-
-              <div id="a4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-
-                <div class="accordion-body faq-modern-body">
-
-                  Oui. Nos ingénieurs et superviseurs de montage interviennent directement sur vos chantiers pour former vos équipes, valider les montages et s'assurer du respect rigoureux des règles de sécurité.
-
-                </div>
-
-              </div>
-
-            </div>
-
-
-
-            <div class="accordion-item faq-modern-item">
-
-              <h3 class="accordion-header" id="q5">
-
-                <button class="accordion-button collapsed faq-modern-btn" type="button" data-bs-toggle="collapse" data-bs-target="#a5" aria-expanded="false" aria-controls="a5">
-
-                  <span class="faq-q-left">
-
-                    <span class="faq-q-num">05</span>
-
-                    <span>Le matériel est-il conforme aux normes internationales ?</span>
-
-                  </span>
-
-                  <span class="faq-toggle-icon" aria-hidden="true"></span>
-
-                </button>
-
-              </h3>
-
-              <div id="a5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-
-                <div class="accordion-body faq-modern-body">
-
-                  Oui, sans compromis. L'ensemble de nos coffrages et échafaudages est fabriqué et contrôlé selon les normes internationales strictes <strong>ISO 9001</strong> et les normes européennes <strong>EN 12810 / EN 12811</strong>.
-
-                </div>
-
-              </div>
-
-            </div>
-
-
-
-            <div class="accordion-item faq-modern-item">
-
-              <h3 class="accordion-header" id="q6">
-
-                <button class="accordion-button collapsed faq-modern-btn" type="button" data-bs-toggle="collapse" data-bs-target="#a6" aria-expanded="false" aria-controls="a6">
-
-                  <span class="faq-q-left">
-
-                    <span class="faq-q-num">06</span>
-
-                    <span>Proposez-vous la maintenance et le reconditionnement de nos équipements ?</span>
-
-                  </span>
-
-                  <span class="faq-toggle-icon" aria-hidden="true"></span>
-
-                </button>
-
-              </h3>
-
-              <div id="a6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-
-                <div class="accordion-body faq-modern-body">
-
-                  Oui, notre atelier de <strong>Khemis El Khechna</strong> assure le redressement, le remplacement de peaux coffrantes, le sablage et la remise en conformité de vos parcs de coffrage et d'échafaudage.
-
-                </div>
-
-              </div>
-
-            </div>
-
-
-
-          </div>
-
-        </div>
-
-
 
       </div>
 
@@ -3196,8 +2904,6 @@
             <li><a href="#projets" class="footer-link"><i class="bi bi-chevron-right footer-arrow"></i>Projets Réalisés</a></li>
 
             <li><a href="#clients" class="footer-link"><i class="bi bi-chevron-right footer-arrow"></i>Nos Clients</a></li>
-
-            <li><a href="#faq" class="footer-link"><i class="bi bi-chevron-right footer-arrow"></i>FAQ</a></li>
 
             <li><a href="#contact" class="footer-link"><i class="bi bi-chevron-right footer-arrow"></i>Contact</a></li>
 
