@@ -5090,71 +5090,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 /* ==========================================================================
-   SMOOTH CARD SCROLL REVEAL (FAST, STAGGERED, ZERO BLANK SECTIONS)
-   ========================================================================== */
-document.addEventListener('DOMContentLoaded', () => {
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const targets = document.querySelectorAll(
-    '.corporate-compact-card, .service-acc-panel, .faq-support-card, .faq-modern-item, .contact-quick-clean, .contact-card-box'
-  );
-
-  if (!targets.length || prefersReduced || !('IntersectionObserver' in window)) {
-    return;
-  }
-
-  targets.forEach((el, idx) => {
-    // Alternate Left / Right slide-in direction
-    if (idx % 2 === 1) {
-      el.classList.add('acrow-reveal-right');
-    }
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.95) {
-      el.classList.add('acrow-card-reveal', 'is-visible');
-    } else {
-      el.classList.add('acrow-card-reveal');
-      el.style.transitionDelay = `${(idx % 4) * 45}ms`;
-    }
-  });
-
-  const revealObserver = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        obs.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold: 0.05,
-    rootMargin: '40px 0px 40px 0px'
-  });
-
-  targets.forEach(el => {
-    if (!el.classList.contains('is-visible')) {
-      revealObserver.observe(el);
-    }
-  });
-
-  // Ensure Bento project cards revealed on slide/filter changes are always visible
-  const projetsSection = document.getElementById('projets');
-  if (projetsSection) {
-    projetsSection.addEventListener('click', (e) => {
-      if (e.target.closest('.zen-proj-chip, .zen-bento-arrow, .zen-bento-dot')) {
-        projetsSection.querySelectorAll('.zen-proj-card').forEach(c => {
-          c.classList.add('is-visible');
-        });
-      }
-    });
-  }
-});
-
-/* ==========================================================================
-   ACROW MOTION CONTROLLER (SCROLL PROGRESS, HERO PARALLAX, HEADER REVEALS)
+   ACROW MOTION CONTROLLER — SECTION & CARD SCROLL CHOREOGRAPHY
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced) return;
 
-  // 1. Top Scroll Progress Indicator
+  // 1. Top Scroll Progress Indicator & Hero Scroll Parallax
   const progressBar = document.createElement('div');
   progressBar.className = 'acrow-scroll-progress';
   progressBar.setAttribute('aria-hidden', 'true');
@@ -5182,49 +5124,98 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   window.addEventListener('scroll', () => {
-    if (!motionRaf) {
-      motionRaf = requestAnimationFrame(updateScrollMotion);
-    }
+    if (!motionRaf) motionRaf = requestAnimationFrame(updateScrollMotion);
   }, { passive: true });
   updateScrollMotion();
 
-  // 2. Section Headers & Filter Bar Scroll Reveal
-  if ('IntersectionObserver' in window) {
-    const headerTargets = document.querySelectorAll(
-      'section .text-center.mb-4, section .text-center.mb-3, .zen-bento-header, .kiosk-filter-bar, #faq .col-lg-5, footer .row > div'
-    );
+  if (!('IntersectionObserver' in window)) return;
 
-    const headerObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.08,
-      rootMargin: '0px 0px -24px 0px'
-    });
-
-    headerTargets.forEach((el, idx) => {
-      const rect = el.getBoundingClientRect();
-      el.classList.add('acrow-header-reveal');
-      if (rect.top < window.innerHeight * 0.92) {
-        el.classList.add('is-visible');
-      } else {
-        el.style.transitionDelay = `${(idx % 3) * 55}ms`;
-        headerObserver.observe(el);
+  // 2. Section-Level Entrance Reveal (every main section below hero)
+  const sections = document.querySelectorAll('#about, #services, #produits, #projets, #clients, #contact');
+  const sectionObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
       }
     });
+  }, { threshold: 0.04, rootMargin: '0px 0px -30px 0px' });
 
-    // Safeguard for fast jumps / anchor links so passed headers never stay hidden
-    window.addEventListener('scroll', () => {
-      headerTargets.forEach(el => {
-        if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top < window.innerHeight * 0.95) {
-          el.classList.add('is-visible');
-          headerObserver.unobserve(el);
-        }
-      });
-    }, { passive: true });
-  }
+  sections.forEach(sec => {
+    sec.classList.add('acrow-sec-reveal');
+    const rect = sec.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.94) {
+      sec.classList.add('is-visible');
+    } else {
+      sectionObserver.observe(sec);
+    }
+  });
+
+  // 3. Staggered Card, Stage & Feature Block Scroll Reveal across All Sections
+  const cardTargets = document.querySelectorAll(
+    '#about .col-lg-7, #about .col-lg-5, .corporate-compact-card, ' +
+    '.service-acc-panel, ' +
+    '.kiosk-stage-container, .kiosk-hud, ' +
+    '.zen-panorama-container, .zen-panorama-pager, ' +
+    '.clients-modern-section .swiper, ' +
+    '.contact-quick-clean, .contact-card-box, #contact iframe'
+  );
+
+  const cardObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+
+  cardTargets.forEach((el, idx) => {
+    if (idx % 2 === 1) el.classList.add('acrow-reveal-right');
+    el.classList.add('acrow-card-reveal');
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.94) {
+      el.classList.add('is-visible');
+    } else {
+      el.style.transitionDelay = `${(idx % 5) * 65}ms`;
+      cardObserver.observe(el);
+    }
+  });
+
+  // 4. Section Headers & Underline Sweep Reveal
+  const headerTargets = document.querySelectorAll(
+    'section .text-center.mb-4, section .text-center.mb-3, .zen-bento-header, .kiosk-filter-bar, footer .row > div'
+  );
+
+  const headerObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+  headerTargets.forEach((el, idx) => {
+    el.classList.add('acrow-header-reveal');
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) {
+      el.classList.add('is-visible');
+    } else {
+      el.style.transitionDelay = `${(idx % 3) * 60}ms`;
+      headerObserver.observe(el);
+    }
+  });
+
+  // 5. Safeguard on fast anchor jumps / programmatic scroll so passed blocks always appear cleanly
+  const revealAllVisibleOrPassed = () => {
+    const vh = window.innerHeight * 0.97;
+    document.querySelectorAll('.acrow-sec-reveal:not(.is-visible), .acrow-card-reveal:not(.is-visible), .acrow-header-reveal:not(.is-visible)').forEach(el => {
+      if (el.getBoundingClientRect().top < vh) {
+        el.classList.add('is-visible');
+      }
+    });
+  };
+  window.addEventListener('scroll', revealAllVisibleOrPassed, { passive: true });
+  window.addEventListener('hashchange', () => setTimeout(revealAllVisibleOrPassed, 120));
 });

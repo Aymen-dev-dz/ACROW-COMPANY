@@ -4060,32 +4060,55 @@
 /* ==========================================
    SMOOTH CARD SCROLL TRANSITIONS (ALTERNATING LEFT / RIGHT)
    ========================================== */
+.acrow-sec-reveal {
+  opacity: 0;
+  transform: translate3d(0, 40px, 0) scale(0.986);
+  transition: opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.acrow-sec-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
 .acrow-card-reveal {
-  opacity: 0.15;
-  transform: translate3d(-44px, 0, 0);
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  transform: translate3d(0, 34px, 0) scale(0.975);
+  transition: opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 .acrow-card-reveal.acrow-reveal-right {
-  transform: translate3d(44px, 0, 0);
+  transform: translate3d(0, 38px, 0) scale(0.975);
 }
 .acrow-card-reveal.is-visible,
 .acrow-card-reveal.acrow-reveal-right.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 /* Préserver la transition fluide de l'accordéon #services (flex) */
 .service-acc-panel.acrow-card-reveal {
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
               flex 0.85s cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 0.45s ease,
               border-color 0.45s ease;
 }
+.acrow-header-reveal .zen-bento-eyebrow::before,
+.acrow-header-reveal .zen-bento-eyebrow::after {
+  transform: scaleX(0);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.14s;
+}
+.acrow-header-reveal.is-visible .zen-bento-eyebrow::before,
+.acrow-header-reveal.is-visible .zen-bento-eyebrow::after {
+  transform: scaleX(1);
+}
 @media (prefers-reduced-motion: reduce) {
+  .acrow-sec-reveal,
   .acrow-card-reveal,
-  .acrow-card-reveal.acrow-reveal-right {
+  .acrow-card-reveal.acrow-reveal-right,
+  .acrow-header-reveal {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
