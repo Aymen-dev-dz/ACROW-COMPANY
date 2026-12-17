@@ -3809,6 +3809,15 @@
 
 
 
+    window.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') {
+        const backdrop = document.getElementById('ebookModalBackdrop');
+        if (backdrop && backdrop.classList.contains('active')) {
+          closeEbookModal();
+        }
+      }
+    });
+
     function closeEbookModal() {
 
 

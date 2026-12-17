@@ -17,6 +17,7 @@ const MIME_TYPES = {
   '.gif': 'image/gif',
   '.ico': 'image/x-icon',
   '.mp4': 'video/mp4',
+  '.webp': 'image/webp',
   '.pdf': 'application/pdf',
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
@@ -36,6 +37,8 @@ const server = http.createServer((req, res) => {
   let reqUrl = decodeURI(req.url.split('?')[0]);
   if (reqUrl === '/' || reqUrl === '') {
     reqUrl = '/index.html';
+  } else if (reqUrl === '/favicon.ico') {
+    reqUrl = '/assets/images/logo.png';
   }
 
   const filePath = path.join(ROOT, reqUrl);
@@ -76,6 +79,12 @@ const server = http.createServer((req, res) => {
       });
 
       const fileStream = fs.createReadStream(filePath, { start, end });
+      res.on('close', () => {
+        if (!fileStream.destroyed) fileStream.destroy();
+      });
+      fileStream.on('error', () => {
+        if (!res.writableEnded) res.end();
+      });
       fileStream.pipe(res);
       return;
     }

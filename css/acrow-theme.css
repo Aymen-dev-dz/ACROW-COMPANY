@@ -2287,6 +2287,49 @@
       box-shadow: 0 6px 18px rgba(204, 0, 0, 0.28);
     }
 
+    /* Bouton Vidéos Projets en Cours (#projets -> projets-en-cours.html) */
+    .zen-proj-videos-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 4px;
+    }
+    .zen-proj-videos-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: #003366;
+      color: #ffffff;
+      border: 1.5px solid #003366;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(0, 51, 102, 0.20);
+      transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .zen-proj-videos-cta:hover {
+      background: #cc0000;
+      border-color: #cc0000;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(204, 0, 0, 0.30);
+    }
+    .zen-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff4d4d;
+      box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.75);
+      animation: zenLivePulse 1.8s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes zenLivePulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.75); }
+      70% { box-shadow: 0 0 0 8px rgba(255, 77, 77, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); }
+    }
+
     /* Panorama Spotlight Stage */
     .zen-proj-slider-container.zen-panorama-container {
       position: relative;
@@ -2526,7 +2569,7 @@
     }
     .zen-panorama-footer {
       display: grid;
-      grid-template-columns: 0.95fr 0.78fr 1.6fr auto;
+      grid-template-columns: 0.9fr 0.75fr 1.75fr auto;
       align-items: center;
       gap: 16px;
     }
@@ -2553,6 +2596,12 @@
       display: flex;
       align-items: center;
       gap: 7px;
+    }
+    .zen-pan-spec-col:nth-child(3) .zen-pan-spec-val {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      line-height: 1.28;
     }
     .zen-pan-spec-val img {
       height: 18px;
@@ -4523,6 +4572,20 @@
   box-shadow: 0 4px 12px rgba(176, 0, 9, 0.22);
 }
 
+.acrow-3d-btn.is-active,
+.acrow-3d-btn.is-active:hover,
+.acrow-3d-btn.is-active:focus {
+  background: #1b154a !important;
+  border-color: #1b154a !important;
+  color: #ffffff !important;
+}
+.acrow-3d-preset.is-active,
+.acrow-3d-preset.is-active:hover,
+.acrow-3d-preset.is-active:focus {
+  background: #b00009 !important;
+  border-color: #b00009 !important;
+  color: #ffffff !important;
+}
 .acrow-3d-hint {
   font-size: 0.76rem;
   font-weight: 500;

@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vidéos des Projets en Cours — ACROW DZ | Coffrage &amp; Échafaudage</title>
+  <meta name="description" content="Suivez en vidéo Full HD 1080p les chantiers actifs ACROW DZ en Algérie : Silos Céréaliers d'Oran (COSIDER) et Silos Portuaires de Si Mustapha (GCB)." />
+  <meta name="theme-color" content="#003366" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/acrow-theme.css" />
+
+  <style>
+    body {
+      background: #040d1b;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* En-tête Cinématique */
+    .pv-hero {
+      position: relative;
+      background: radial-gradient(circle at 15% 15%, rgba(204, 0, 0, 0.20), transparent 44%),
+                  radial-gradient(circle at 88% 25%, rgba(37, 99, 235, 0.20), transparent 45%),
+                  linear-gradient(135deg, #041022 0%, #071936 55%, #040d1b 100%);
+      color: #ffffff;
+      padding: 36px 0 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+    }
+    .pv-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+    .pv-hero .container { position: relative; z-index: 2; }
+    .pv-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(204, 0, 0, 0.20);
+      border: 1px solid rgba(255, 110, 110, 0.44);
+      color: #fecaca;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .pv-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+      animation: pvPulse 1.8s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pvPulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .pv-hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.7rem, 3vw, 2.45rem);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    .pv-hero p.lead {
+      color: rgba(203, 213, 225, 0.90);
+      font-size: 0.96rem;
+      max-width: 680px;
+      margin-bottom: 0;
+    }
+    .pv-kpi-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .pv-kpi-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .pv-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .pv-back-btn:hover {
+      background: #cc0000;
+      border-color: #cc0000;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Studio Theater Split Layout */
+    .pv-main {
+      flex: 1 0 auto;
+      padding: 32px 0 64px;
+      background: linear-gradient(180deg, #040d1b 0%, #071429 45%, #f3f6fa 45.1%, #f3f6fa 100%);
+    }
+    .pv-theater-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
+      gap: 22px;
+      align-items: stretch;
+      margin-bottom: 40px;
+    }
+
+    .pv-cinema-card {
+      background: #09172d;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .pv-video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #020813;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .pv-ambient-bg {
+      position: absolute;
+      inset: -12%;
+      background-size: cover;
+      background-position: center;
+      filter: blur(28px) brightness(0.32) saturate(1.25);
+      transform: scale(1.1);
+      pointer-events: none;
+      z-index: 0;
+      transition: background-image 0.35s ease;
+    }
+    .pv-video-stage video {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: filter 0.25s ease;
+    }
+    .pv-video-stage video.is-hd-enhanced {
+      filter: contrast(1.06) saturate(1.08) brightness(1.02);
+    }
+
+    /* Barre d'outils vidéo Pro (Vitesse + Netteté HD + Plein écran) */
+    .pv-player-toolbar {
+      background: #050f20;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pv-toolbar-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pv-tb-label {
+      font-size: 0.70rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      margin-right: 4px;
+    }
+    .pv-tb-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+    .pv-tb-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+    .pv-tb-btn.active,
+    .pv-tb-btn.active:hover,
+    .pv-tb-btn.active:focus {
+      background: #cc0000 !important;
+      border-color: #cc0000 !important;
+      color: #ffffff !important;
+    }
+
+    .pv-cinema-footer {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
+    }
+    .pv-meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .pv-badge-client {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #f1f5f9;
+      color: #003366;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .pv-badge-client img {
+      height: 16px;
+      width: auto;
+      max-width: 68px;
+      object-fit: contain;
+    }
+    .pv-badge-loc {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(204, 0, 0, 0.08);
+      color: #cc0000;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .pv-badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(22, 163, 74, 0.12);
+      color: #166534;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+    .pv-active-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      color: #003366;
+      font-size: clamp(1.06rem, 1.55vw, 1.32rem);
+      margin: 0 0 3px;
+    }
+    .pv-active-desc {
+      margin: 0;
+      color: #475569;
+      font-size: 0.86rem;
+    }
+    .pv-devis-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #cc0000;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(204, 0, 0, 0.26);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .pv-devis-btn:hover {
+      background: #a80000;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Panneau Droit : Sélecteur des 2 Chantiers + Specs */
+    .pv-side-panel {
+      background: #09172d;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.40);
+    }
+    .pv-side-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      padding-bottom: 12px;
+    }
+    .pv-side-head h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0;
+      color: #ffffff;
+    }
+    .pv-filter-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pv-filter-chip {
+      background: rgba(255, 255, 255, 0.07);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pv-filter-chip.active {
+      background: #cc0000;
+      border-color: #cc0000;
+      color: #ffffff;
+    }
+
+    .pv-playlist {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pv-card {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 15px;
+      border: 1.5px solid rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 126px 1fr;
+      align-items: stretch;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+    .pv-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-2px);
+    }
+    .pv-card.is-playing {
+      background: rgba(204, 0, 0, 0.14);
+      border-color: #cc0000;
+      box-shadow: 0 10px 26px rgba(204, 0, 0, 0.22);
+    }
+    .pv-card.is-hidden { display: none !important; }
+    .pv-card-thumb {
+      position: relative;
+      background: #040d1b;
+      min-height: 98px;
+      overflow: hidden;
+    }
+    .pv-card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pv-play-mini {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(4, 13, 27, 0.35);
+      color: #ffffff;
+      font-size: 1.65rem;
+    }
+    .pv-card-body {
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      min-width: 0;
+    }
+    .pv-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #fca5a5;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .pv-card-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      color: #ffffff;
+      font-size: 0.88rem;
+      margin: 0;
+      line-height: 1.3;
+    }
+    .pv-card-sub {
+      color: #94a3b8;
+      font-size: 0.74rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Fiche Technique Directe */
+    .pv-tech-box {
+      margin-top: auto;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .pv-tech-box-title {
+      font-size: 0.70rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+      color: #fca5a5;
+      margin-bottom: 10px;
+    }
+    .pv-tech-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.78rem;
+    }
+    .pv-tech-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .pv-tech-row span { color: #94a3b8; }
+    .pv-tech-row strong { color: #ffffff; text-align: right; }
+
+    /* Galerie Photos Associées du Chantier Actif */
+    .pv-gallery-panel {
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid #dbe4f0;
+      padding: 24px 28px;
+      box-shadow: 0 12px 32px rgba(0, 26, 51, 0.06);
+      color: #0f172a;
+    }
+    .pv-gallery-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .pv-gallery-head h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #003366;
+      margin: 0;
+    }
+    .pv-photos-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .pv-photo-tile {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      background: #061428;
+    }
+    .pv-photo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .pv-photo-tile:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Simple Modal Aperçu Photo Full HD */
+    .pv-photo-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 8, 18, 0.94);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .pv-photo-modal.active { display: flex; }
+    .pv-photo-modal img {
+      max-width: min(94vw, 1440px);
+      max-height: 85vh;
+      border-radius: 14px;
+      object-fit: contain;
+    }
+    .pv-photo-modal-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 991.98px) {
+      .pv-theater-grid { grid-template-columns: 1fr; }
+      .pv-photos-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 575.98px) {
+      .pv-hero { padding: 26px 0 24px; }
+      .pv-main { padding: 20px 0 42px; }
+      .pv-cinema-footer { padding: 14px 16px; }
+      .pv-devis-btn { width: 100%; justify-content: center; }
+      .pv-card { grid-template-columns: 102px 1fr; }
+      .pv-gallery-panel { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR OFFICIELLE ACROW DZ -->
+  <header class="modern-navbar sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light py-0">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <img src="assets/images/logo.svg" alt="ACROW DZ Logo" class="logo-navbar" />
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Menu de navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
+          <ul class="navbar-nav align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html#hero">Accueil</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#about">À propos</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#services">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#produits">Produits</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#projets">Projets</a></li>
+            <li class="nav-item"><a class="nav-link active" href="projets-en-cours.html">Vidéos Chantiers</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+          </ul>
+          <div class="nav-actions-group d-flex align-items-center ms-lg-3 mt-3 mt-lg-0">
+            <a href="devis.html" class="btn btn-devis-nav">
+              <i class="bi bi-file-earmark-text-fill"></i>
+              <span>Devis gratuit</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO VIDÉOS PROJETS EN COURS -->
+  <section class="pv-hero">
+    <div class="container" style="max-width: 1320px;">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+        <div>
+          <div class="pv-eyebrow">
+            <span class="pv-live-dot"></span>
+            Suivi Terrain Full HD · Chantiers Actifs
+          </div>
+          <h1>Projets en Cours en Vidéo</h1>
+          <p class="lead">
+            Immersion haute définition sur nos chantiers stratégiques en cours d'exécution à <strong>Oran</strong> et <strong>Si Mustapha</strong>.
+          </p>
+          <div class="pv-kpi-pills">
+            <span class="pv-kpi-pill"><i class="bi bi-camera-video-fill text-danger"></i> 2 Chantiers Stratégiques</span>
+            <span class="pv-kpi-pill"><i class="bi bi-badge-hd-fill text-info"></i> Flux Full HD 1080p</span>
+            <span class="pv-kpi-pill"><i class="bi bi-speedometer2 text-warning"></i> Mode Time-Lapse (1.5× / 2×)</span>
+          </div>
+        </div>
+        <a href="index.html#projets" class="pv-back-btn">
+          <i class="bi bi-arrow-left"></i> Retour aux projets réalisés
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- THÉÂTRE VIDÉO + PLAYLIST + GALERIE -->
+  <main class="pv-main">
+    <div class="container" style="max-width: 1320px;">
+
+      <div class="pv-theater-grid">
+
+        <!-- Lecteur Cinéma Principal -->
+        <div class="pv-cinema-card">
+          <div class="pv-video-stage">
+            <div class="pv-ambient-bg" id="pvAmbientBg" style="background-image: url('assets/images/projects/silos-oran-cosider/photo_2.png');"></div>
+            <video id="pvMainVideo" class="is-hd-enhanced" src="assets/videos/oran-silos-1080p.mp4" controls playsinline preload="metadata" poster="assets/images/projects/silos-oran-cosider/photo_2.png">
+              Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+            </video>
+          </div>
+
+          <!-- Contrôles Pro : Vitesse, Netteté HD, Plein écran -->
+          <div class="pv-player-toolbar">
+            <div class="pv-toolbar-group">
+              <span class="pv-tb-label">Vitesse :</span>
+              <button type="button" class="pv-tb-btn active" data-pv-speed="1">1×</button>
+              <button type="button" class="pv-tb-btn" data-pv-speed="1.5">1.5×</button>
+              <button type="button" class="pv-tb-btn" data-pv-speed="2">2× Rapide</button>
+            </div>
+            <div class="pv-toolbar-group">
+              <button type="button" class="pv-tb-btn active" id="pvEnhanceBtn" title="Activer l'accentuation netteté et contraste HD">
+                <i class="bi bi-stars"></i> Netteté HD
+              </button>
+              <button type="button" class="pv-tb-btn" id="pvFullscreenBtn" title="Plein écran">
+                <i class="bi bi-arrows-fullscreen"></i> Plein écran
+              </button>
+            </div>
+          </div>
+
+          <div class="pv-cinema-footer">
+            <div style="min-width: 0; flex: 1 1 380px;">
+              <div class="pv-meta-badges">
+                <span class="pv-badge-client" id="pvActiveClient">
+                  <img src="assets/images/projects/silos-oran-cosider/logo.png" alt="COSIDER" id="pvActiveClientLogo" />
+                  <span id="pvActiveClientText">COSIDER Construction</span>
+                </span>
+                <span class="pv-badge-loc" id="pvActiveLocation"><i class="bi bi-geo-alt-fill"></i> Oran, Algérie</span>
+                <span class="pv-badge-status"><span class="pv-live-dot" style="background:#16a34a;"></span> En cours</span>
+              </div>
+              <h2 class="pv-active-title" id="pvActiveTitle">Silos Céréaliers Stratégiques d'Oran — COSIDER</h2>
+              <p class="pv-active-desc" id="pvActiveDesc">Coffrage circulaire grimpant, poutrelles H20 et tours d'accès Ring-Lock en exploitation continue sur les batteries de silos à Oran.</p>
+            </div>
+            <a href="devis.html?projet=Silos%20C%C3%A9r%C3%A9aliers%20Strat%C3%A9giques%20d'Oran" class="pv-devis-btn" id="pvDevisLink">
+              <i class="bi bi-file-earmark-check"></i> Demander un devis similaire
+            </a>
+          </div>
+        </div>
+
+        <!-- Panneau Droit : Chantiers & Fiche Technique -->
+        <aside class="pv-side-panel">
+          <div class="pv-side-head">
+            <h2><i class="bi bi-collection-play-fill text-danger me-2"></i>Chantiers en Cours (2)</h2>
+          </div>
+
+          <div class="pv-filter-bar" role="tablist" aria-label="Filtrer les vidéos par chantier">
+            <button type="button" class="pv-filter-chip active" data-pv-filter="all">Tous (2)</button>
+            <button type="button" class="pv-filter-chip" data-pv-filter="oran">Silo Oran (1)</button>
+            <button type="button" class="pv-filter-chip" data-pv-filter="simustapha">Si Mustapha (1)</button>
+          </div>
+
+          <div class="pv-playlist" id="pvVideoGrid">
+
+            <!-- Vidéo 1 : Silo Oran -->
+            <article class="pv-card is-playing"
+                     data-pv-key="oran"
+                     data-pv-cat="oran"
+                     data-pv-src="assets/videos/oran-silos-1080p.mp4"
+                     data-pv-poster="assets/images/projects/silos-oran-cosider/photo_2.png"
+                     data-pv-logo="assets/images/projects/silos-oran-cosider/logo.png"
+                     data-pv-client="COSIDER Construction"
+                     data-pv-loc="Oran, Algérie"
+                     data-pv-title="Silos Céréaliers Stratégiques d'Oran — COSIDER"
+                     data-pv-desc="Coffrage circulaire grimpant, poutrelles H20 et tours d'accès Ring-Lock en exploitation continue sur les batteries de silos à Oran."
+                     data-pv-sys="Circulaire Grimpant · H20 · Ring-Lock"
+                     data-pv-cad="Coulage continu Jour / Nuit"
+                     data-pv-dur="2:13 · Full HD 1080p">
+              <div class="pv-card-thumb">
+                <img src="assets/images/projects/silos-oran-cosider/photo_2.png" alt="Vidéo chantier Silos d'Oran COSIDER" loading="eager" />
+                <div class="pv-play-mini"><i class="bi bi-play-circle-fill"></i></div>
+              </div>
+              <div class="pv-card-body">
+                <div class="pv-card-meta">
+                  <span>COSIDER · Oran</span>
+                  <span>2:13</span>
+                </div>
+                <h3 class="pv-card-title">Silos Céréaliers Stratégiques d'Oran</h3>
+                <div class="pv-card-sub">Full HD 1080p · Coffrage grimpant</div>
+              </div>
+            </article>
+
+            <!-- Vidéo 2 : Silo Si Mustapha -->
+            <article class="pv-card"
+                     data-pv-key="simustapha"
+                     data-pv-cat="simustapha"
+                     data-pv-src="assets/videos/si-mustapha-1080p.mp4"
+                     data-pv-poster="assets/images/projects/silos-cereales-si-mustapha/silo-acrow-banner.webp"
+                     data-pv-logo="assets/images/gcb.png"
+                     data-pv-client="GCB"
+                     data-pv-loc="Si Mustapha, Algérie"
+                     data-pv-title="Silos Portuaires &amp; Agricoles 100 000 T — Si Mustapha"
+                     data-pv-desc="Déploiement complet du système circulaire glissant, passerelles de sécurité périmétriques et tours Ring-Lock à Si Mustapha."
+                     data-pv-sys="Circulaire Glissant · Ring-Lock"
+                     data-pv-cad="100 000 Tonnes · Hauteur 45 m"
+                     data-pv-dur="2:56 · Full HD 1080p">
+              <div class="pv-card-thumb">
+                <img src="assets/images/projects/silos-cereales-si-mustapha/silo-acrow-banner.webp" alt="Vidéo chantier Silos Si Mustapha GCB" loading="eager" />
+                <div class="pv-play-mini"><i class="bi bi-play-circle-fill"></i></div>
+              </div>
+              <div class="pv-card-body">
+                <div class="pv-card-meta">
+                  <span>GCB · Si Mustapha</span>
+                  <span>2:56</span>
+                </div>
+                <h3 class="pv-card-title">Silos Portuaires 100 000 T — Si Mustapha</h3>
+                <div class="pv-card-sub">Full HD 1080p · Systèmes glissants</div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Fiche Technique Dynamique -->
+          <div class="pv-tech-box">
+            <div class="pv-tech-box-title"><i class="bi bi-clipboard2-data-fill me-1"></i> Dossier Technique Chantier</div>
+            <div class="pv-tech-row"><span>Partenaire</span><strong id="pvTechPartner">COSIDER Construction</strong></div>
+            <div class="pv-tech-row"><span>Localisation</span><strong id="pvTechLoc">Oran, Algérie</strong></div>
+            <div class="pv-tech-row"><span>Systèmes ACROW</span><strong id="pvTechSys">Circulaire Grimpant · H20 · Ring-Lock</strong></div>
+            <div class="pv-tech-row"><span>Performance</span><strong id="pvTechCad">Coulage continu Jour / Nuit</strong></div>
+            <div class="pv-tech-row"><span>Format Vidéo</span><strong id="pvTechDur">2:13 · Full HD 1080p</strong></div>
+          </div>
+        </aside>
+
+      </div>
+
+      <!-- Galerie Photos HD Synchronisée avec la Vidéo Active -->
+      <div class="pv-gallery-panel">
+        <div class="pv-gallery-head">
+          <h3 id="pvGalleryTitle"><i class="bi bi-images text-danger me-2"></i>Clichés Terrain HD — Silos Céréaliers d'Oran</h3>
+          <a href="index.html#projets" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-bold">
+            Voir tous les projets (12) <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+        <div class="pv-photos-strip" id="pvPhotosStrip"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal Photo HD -->
+  <div class="pv-photo-modal" id="pvPhotoModal" role="dialog" aria-modal="true" aria-label="Photo Full HD du chantier">
+    <button type="button" class="pv-photo-modal-close" id="pvPhotoModalClose" aria-label="Fermer">&times;</button>
+    <img src="" alt="Aperçu chantier ACROW DZ" id="pvPhotoModalImg" />
+  </div>
+
+  <!-- FOOTER OFFICIEL ACROW DZ -->
+  <footer class="footer-modern pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div style="background:#fff; display:inline-flex; align-items:center; padding:6px 14px; border-radius:10px; margin-bottom:20px; box-shadow: 0 4px 16px rgba(0,0,0,0.3);">
+            <img src="assets/images/logo.svg" alt="ACROW DZ" style="height:30px; width:auto; object-fit:contain;" />
+          </div>
+          <p class="small" style="color: rgba(255, 255, 255, 0.8);">
+            ACROW DZ — Vente, location et études techniques de matériel de coffrage et échafaudage en Algérie.
+          </p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6 text-uppercase fw-bold mb-3" style="color: #f87171;">Navigation Rapide</h3>
+          <ul class="list-unstyled d-flex flex-column gap-2 small">
+            <li><a href="index.html#hero" class="footer-link">Accueil</a></li>
+            <li><a href="index.html#produits" class="footer-link">Catalogues Produits &amp; 3D</a></li>
+            <li><a href="index.html#projets" class="footer-link">Projets Réalisés</a></li>
+            <li><a href="projets-en-cours.html" class="footer-link">Vidéos Projets en Cours</a></li>
+            <li><a href="devis.html" class="footer-link">Demander un devis</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6 text-uppercase fw-bold mb-3" style="color: #f87171;">Contact Direct</h3>
+          <p class="small mb-2"><i class="bi bi-geo-alt-fill me-2" style="color:#f87171;"></i>Dar El Beïda, 16033 Alger</p>
+          <p class="small mb-2"><i class="bi bi-telephone-fill me-2" style="color:#f87171;"></i><a href="tel:+21328230945" class="text-white text-decoration-none fw-bold">+213 28 23 09 45</a></p>
+          <p class="small mb-0"><i class="bi bi-envelope-fill me-2" style="color:#f87171;"></i><a href="mailto:acrow-dz@acrow.co" class="text-white text-decoration-none">acrow-dz@acrow.co</a></p>
+        </div>
+      </div>
+      <hr class="my-4" style="border-color: rgba(255,255,255,0.15)" />
+      <div class="small opacity-75 text-center">&copy; 2012 – 2026 ACROW DZ — Tous droits réservés.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (() => {
+      const PROJECT_PHOTOS = {
+        oran: {
+          heading: "Clichés Terrain Full HD — Silos Céréaliers d'Oran (COSIDER)",
+          photos: [
+            "assets/images/projects/silos-oran-cosider/photo_1.png",
+            "assets/images/projects/silos-oran-cosider/photo_2.png",
+            "assets/images/projects/silos-oran-cosider/photo_3.png",
+            "assets/images/projects/silos-oran-cosider/photo_4.png"
+          ]
+        },
+        simustapha: {
+          heading: "Clichés Terrain HD — Silos Portuaires 100 000 T (Si Mustapha)",
+          photos: [
+            "assets/images/projects/silos-cereales-si-mustapha/silo-acrow-banner.webp",
+            "assets/images/projects/silos-cereales-si-mustapha/silo-acrow-aerial.webp",
+            "assets/images/projects/silos-cereales-si-mustapha/silo-acrow-core.webp",
+            "assets/images/projects/silos-cereales-si-mustapha/photo_1.jpg"
+          ]
+        }
+      };
+
+      const video = document.getElementById('pvMainVideo');
+      const ambientBg = document.getElementById('pvAmbientBg');
+      const activeClientText = document.getElementById('pvActiveClientText');
+      const activeClientLogo = document.getElementById('pvActiveClientLogo');
+      const activeLoc = document.getElementById('pvActiveLocation');
+      const activeTitle = document.getElementById('pvActiveTitle');
+      const activeDesc = document.getElementById('pvActiveDesc');
+      const devisLink = document.getElementById('pvDevisLink');
+
+      const techPartner = document.getElementById('pvTechPartner');
+      const techLoc = document.getElementById('pvTechLoc');
+      const techSys = document.getElementById('pvTechSys');
+      const techCad = document.getElementById('pvTechCad');
+      const techDur = document.getElementById('pvTechDur');
+
+      const galleryTitle = document.getElementById('pvGalleryTitle');
+      const photosStrip = document.getElementById('pvPhotosStrip');
+      const photoModal = document.getElementById('pvPhotoModal');
+      const photoModalImg = document.getElementById('pvPhotoModalImg');
+      const photoModalClose = document.getElementById('pvPhotoModalClose');
+
+      const speedBtns = Array.from(document.querySelectorAll('[data-pv-speed]'));
+      const enhanceBtn = document.getElementById('pvEnhanceBtn');
+      const fullscreenBtn = document.getElementById('pvFullscreenBtn');
+      const cards = Array.from(document.querySelectorAll('#pvVideoGrid .pv-card'));
+      const filterChips = Array.from(document.querySelectorAll('[data-pv-filter]'));
+
+      let currentSpeed = 1;
+
+      function renderGallery(key) {
+        const entry = PROJECT_PHOTOS[key] || PROJECT_PHOTOS.oran;
+        if (galleryTitle) {
+          galleryTitle.innerHTML = `<i class="bi bi-images text-danger me-2"></i>${entry.heading}`;
+        }
+        if (!photosStrip) return;
+        photosStrip.innerHTML = '';
+        entry.photos.forEach((src, i) => {
+          const tile = document.createElement('div');
+          tile.className = 'pv-photo-tile';
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = `${entry.heading} — Photo ${i + 1}`;
+          img.loading = 'eager';
+          tile.appendChild(img);
+          tile.addEventListener('click', () => {
+            if (photoModal && photoModalImg) {
+              photoModalImg.src = src;
+              photoModal.classList.add('active');
+            }
+          });
+          photosStrip.appendChild(tile);
+        });
+      }
+
+      function selectCard(card, autoPlay = true) {
+        if (!card || !video) return;
+        cards.forEach(c => c.classList.remove('is-playing'));
+        card.classList.add('is-playing');
+
+        const {
+          pvKey, pvSrc, pvPoster, pvLogo, pvClient,
+          pvLoc, pvTitle, pvDesc, pvSys, pvCad, pvDur
+        } = card.dataset;
+
+        video.pause();
+        video.poster = pvPoster || '';
+        if (ambientBg && pvPoster) ambientBg.style.backgroundImage = `url('${pvPoster}')`;
+        video.src = pvSrc || '';
+        video.load();
+        video.playbackRate = currentSpeed;
+        if (autoPlay) video.play().catch(() => {});
+
+        if (activeClientText) activeClientText.textContent = pvClient || 'ACROW DZ';
+        if (activeClientLogo) {
+          if (pvLogo) { activeClientLogo.src = pvLogo; activeClientLogo.hidden = false; }
+          else activeClientLogo.hidden = true;
+        }
+        if (activeLoc) activeLoc.innerHTML = `<i class="bi bi-geo-alt-fill"></i> ${pvLoc || 'Algérie'}`;
+        if (activeTitle) activeTitle.textContent = pvTitle || 'Chantier ACROW DZ';
+        if (activeDesc) activeDesc.textContent = pvDesc || '';
+        if (devisLink) devisLink.href = `devis.html?projet=${encodeURIComponent(pvTitle || '')}`;
+
+        if (techPartner) techPartner.textContent = pvClient || '';
+        if (techLoc) techLoc.textContent = pvLoc || '';
+        if (techSys) techSys.textContent = pvSys || '';
+        if (techCad) techCad.textContent = pvCad || '';
+        if (techDur) techDur.textContent = pvDur || '';
+
+        renderGallery(pvKey || 'oran');
+      }
+
+      cards.forEach(card => {
+        card.addEventListener('click', () => selectCard(card, true));
+      });
+
+      speedBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentSpeed = parseFloat(btn.dataset.pvSpeed || '1');
+          speedBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          if (video) video.playbackRate = currentSpeed;
+        });
+      });
+
+      if (enhanceBtn && video) {
+        enhanceBtn.addEventListener('click', () => {
+          const active = video.classList.toggle('is-hd-enhanced');
+          enhanceBtn.classList.toggle('active', active);
+        });
+      }
+
+      if (fullscreenBtn && video) {
+        fullscreenBtn.addEventListener('click', () => {
+          if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
+        });
+      }
+
+      filterChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          filterChips.forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          const f = chip.dataset.pvFilter || 'all';
+          cards.forEach(c => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.pvCat !== f));
+        });
+      });
+
+      if (photoModalClose && photoModal) {
+        photoModalClose.addEventListener('click', () => photoModal.classList.remove('active'));
+        photoModal.addEventListener('click', (e) => {
+          if (e.target === photoModal) photoModal.classList.remove('active');
+        });
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && photoModal.classList.contains('active')) {
+            photoModal.classList.remove('active');
+          }
+        });
+      }
+
+      renderGallery('oran');
+    })();
+  </script>
+</body>
+</html>
