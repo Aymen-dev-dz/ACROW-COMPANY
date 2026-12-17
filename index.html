@@ -2540,21 +2540,76 @@
 
 
 
-  <!-- Visionneuse Lightbox Plein Écran (Photos HD) -->
+  <!-- Visionneuse Studio HD Moderne (Projets & Advanced Project) -->
 
-  <div class="project-lightbox" id="projectLightbox" role="dialog" aria-modal="true" aria-label="Vue agrandie du chantier">
+  <div class="project-lightbox" id="projectLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
 
-    <div class="lightbox-content">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
 
-      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fermer la vue agrandie">&times;</button>
+    <div class="lightbox-shell" id="lightboxShell">
 
-      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Photo précédente"><i class="bi bi-chevron-left"></i></button>
+      <!-- Barre Supérieure Frosted Glass -->
+      <div class="lightbox-topbar">
+        <div class="lightbox-head-meta">
+          <div class="lightbox-badges-row">
+            <span class="lightbox-brand-badge"><img src="assets/images/logo.png" alt="ACROW DZ" /></span>
+            <span class="lightbox-meta-pill lightbox-loc-pill" id="lightboxLocationPill">
+              <i class="bi bi-geo-alt-fill text-danger"></i>
+              <span id="lightboxLocation">Algérie</span>
+            </span>
+            <span class="lightbox-meta-pill lightbox-sector-pill" id="lightboxSectorPill">
+              <i class="bi bi-layers-fill"></i>
+              <span id="lightboxSector">Ingénierie ACROW</span>
+            </span>
+          </div>
+          <h3 class="lightbox-title" id="lightboxTitle">Projet ACROW DZ</h3>
+        </div>
 
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Aperçu agrandi du projet ACROW" class="lightbox-img" id="lightboxImg" />
+        <div class="lightbox-toolbar">
+          <div class="lightbox-counter-pill" id="lightboxCounter">01 / 01</div>
+          <button type="button" class="lightbox-tool-btn" id="lightboxZoomBtn" aria-label="Zoomer sur la photo" title="Zoom (Z)">
+            <i class="bi bi-zoom-in"></i>
+          </button>
+          <button type="button" class="lightbox-tool-btn" id="lightboxPlayBtn" aria-label="Diaporama automatique" title="Diaporama (Espace)">
+            <i class="bi bi-play-fill"></i>
+          </button>
+          <a href="devis.html" class="lightbox-quote-btn" id="lightboxQuoteBtn" title="Demander une étude similaire">
+            <i class="bi bi-file-earmark-text-fill"></i>
+            <span class="d-none d-md-inline">Devis similaire</span>
+          </a>
+          <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fermer la vue agrandie" title="Fermer (Échap)">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+      </div>
 
-      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Photo suivante"><i class="bi bi-chevron-right"></i></button>
+      <!-- Scène Centrale Cinéma -->
+      <div class="lightbox-stage" id="lightboxStage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Photo précédente" title="Précédente (←)">
+          <i class="bi bi-chevron-left"></i>
+        </button>
 
-      <div class="lightbox-caption" id="lightboxCaption"></div>
+        <div class="lightbox-media-frame" id="lightboxMediaFrame">
+          <div class="lightbox-loader" id="lightboxLoader" aria-hidden="true">
+            <span class="lightbox-spinner"></span>
+          </div>
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Aperçu agrandi du projet ACROW" class="lightbox-img" id="lightboxImg" draggable="false" />
+          <div class="lightbox-zoom-hint" id="lightboxZoomHint">Double-cliquez pour zoomer · Glissez en mode zoom</div>
+        </div>
+
+        <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Photo suivante" title="Suivante (→)">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Barre Inférieure : Légende + Pellicule de Miniatures -->
+      <div class="lightbox-bottombar">
+        <div class="lightbox-caption-row">
+          <div class="lightbox-caption" id="lightboxCaption"></div>
+          <div class="lightbox-systems-text" id="lightboxSystems"></div>
+        </div>
+        <div class="lightbox-thumbs" id="lightboxThumbs" role="tablist" aria-label="Miniatures du projet"></div>
+      </div>
 
     </div>
 

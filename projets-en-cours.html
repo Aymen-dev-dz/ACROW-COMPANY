@@ -27,26 +27,14 @@
       flex-direction: column;
     }
 
-    /* En-tête Clair & Architectural */
+    /* En-tête Fond Blanc Épuré */
     .pv-hero {
       position: relative;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(204, 0, 0, 0.04), transparent 44%),
-        radial-gradient(circle at 88% 22%, rgba(0, 51, 102, 0.05), transparent 46%),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      background: #ffffff;
       color: #0f172a;
-      padding: 36px 0 32px;
+      padding: 28px 0 24px;
       border-bottom: 1px solid #e2e8f0;
       overflow: hidden;
-    }
-    .pv-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: linear-gradient(rgba(0, 51, 102, 0.03) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(0, 51, 102, 0.03) 1px, transparent 1px);
-      background-size: 40px 40px;
-      pointer-events: none;
     }
     .pv-hero .container { position: relative; z-index: 2; }
     .pv-eyebrow {
@@ -136,15 +124,15 @@
     /* Studio Theater Split Layout — Fond Blanc */
     .pv-main {
       flex: 1 0 auto;
-      padding: 34px 0 64px;
+      padding: 28px 0 48px;
       background: #ffffff;
     }
     .pv-theater-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
-      gap: 22px;
+      gap: 24px;
       align-items: stretch;
-      margin-bottom: 36px;
+      margin-bottom: 0;
     }
 
     .pv-cinema-card {
@@ -160,22 +148,11 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #061224;
+      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-    }
-    .pv-ambient-bg {
-      position: absolute;
-      inset: -12%;
-      background-size: cover;
-      background-position: center;
-      filter: blur(28px) brightness(0.35) saturate(1.2);
-      transform: scale(1.1);
-      pointer-events: none;
-      z-index: 0;
-      transition: background-image 0.35s ease;
     }
     .pv-video-stage video {
       position: relative;
@@ -499,97 +476,15 @@
     .pv-tech-row span { color: #64748b; }
     .pv-tech-row strong { color: #003366; text-align: right; }
 
-    /* Galerie Photos Associées du Chantier Actif */
-    .pv-gallery-panel {
-      background: #ffffff;
-      border-radius: 20px;
-      border: 1px solid #dbe4f0;
-      padding: 24px 28px;
-      box-shadow: 0 12px 32px rgba(0, 26, 51, 0.06);
-      color: #0f172a;
-    }
-    .pv-gallery-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .pv-gallery-head h3 {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: #003366;
-      margin: 0;
-    }
-    .pv-photos-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .pv-photo-tile {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid #e2e8f0;
-      cursor: pointer;
-      background: #061428;
-    }
-    .pv-photo-tile img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-    }
-    .pv-photo-tile:hover img {
-      transform: scale(1.06);
-    }
-
-    /* Simple Modal Aperçu Photo Full HD */
-    .pv-photo-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 8, 18, 0.94);
-      z-index: 9999;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .pv-photo-modal.active { display: flex; }
-    .pv-photo-modal img {
-      max-width: min(94vw, 1440px);
-      max-height: 85vh;
-      border-radius: 14px;
-      object-fit: contain;
-    }
-    .pv-photo-modal-close {
-      position: fixed;
-      top: 18px;
-      right: 24px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      font-size: 1.3rem;
-      cursor: pointer;
-    }
-
     @media (max-width: 991.98px) {
       .pv-theater-grid { grid-template-columns: 1fr; }
-      .pv-photos-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 575.98px) {
-      .pv-hero { padding: 26px 0 24px; }
-      .pv-main { padding: 20px 0 42px; }
+      .pv-hero { padding: 20px 0 18px; }
+      .pv-main { padding: 20px 0 36px; }
       .pv-cinema-footer { padding: 14px 16px; }
       .pv-devis-btn { width: 100%; justify-content: center; }
       .pv-card { grid-template-columns: 102px 1fr; }
-      .pv-gallery-panel { padding: 16px; }
     }
   </style>
 </head>
@@ -597,7 +492,7 @@
 
   <!-- NAVBAR OFFICIELLE ACROW DZ -->
   <nav class="navbar navbar-expand-lg sticky-top modern-navbar">
-    <div class="container">
+    <div class="container" style="max-width: 1320px;">
       <a class="navbar-brand p-0" href="index.html#hero">
         <img src="assets/images/logo.svg" alt="ACROW DZ Logo" class="logo-navbar" />
       </a>
@@ -639,11 +534,6 @@
           <p class="lead">
             Immersion haute définition sur nos chantiers stratégiques en cours d'exécution à <strong>Oran</strong> et <strong>Si Mustapha</strong>.
           </p>
-          <div class="pv-kpi-pills">
-            <span class="pv-kpi-pill"><i class="bi bi-camera-video-fill text-danger"></i> 2 Chantiers Stratégiques</span>
-            <span class="pv-kpi-pill"><i class="bi bi-badge-hd-fill text-primary"></i> Flux Full HD 1080p</span>
-            <span class="pv-kpi-pill"><i class="bi bi-speedometer2 text-danger"></i> Mode Time-Lapse (1.5× / 2×)</span>
-          </div>
         </div>
         <a href="index.html#projets" class="pv-back-btn">
           <i class="bi bi-arrow-left"></i> Retour aux projets réalisés
@@ -661,7 +551,6 @@
         <!-- Lecteur Cinéma Principal -->
         <div class="pv-cinema-card">
           <div class="pv-video-stage">
-            <div class="pv-ambient-bg" id="pvAmbientBg" style="background-image: url('assets/images/projects/silos-oran-cosider/photo_2.png');"></div>
             <video id="pvMainVideo" class="is-hd-enhanced" src="assets/videos/oran-silos-1080p.mp4" controls playsinline preload="metadata" poster="assets/images/projects/silos-oran-cosider/photo_2.png">
               Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
             </video>
@@ -789,29 +678,12 @@
 
       </div>
 
-      <!-- Galerie Photos HD Synchronisée avec la Vidéo Active -->
-      <div class="pv-gallery-panel">
-        <div class="pv-gallery-head">
-          <h3 id="pvGalleryTitle"><i class="bi bi-images text-danger me-2"></i>Clichés Terrain HD — Silos Céréaliers d'Oran</h3>
-          <a href="index.html#projets" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-bold">
-            Voir tous les projets (12) <i class="bi bi-arrow-right ms-1"></i>
-          </a>
-        </div>
-        <div class="pv-photos-strip" id="pvPhotosStrip"></div>
-      </div>
-
     </div>
   </main>
 
-  <!-- Modal Photo HD -->
-  <div class="pv-photo-modal" id="pvPhotoModal" role="dialog" aria-modal="true" aria-label="Photo Full HD du chantier">
-    <button type="button" class="pv-photo-modal-close" id="pvPhotoModalClose" aria-label="Fermer">&times;</button>
-    <img src="" alt="Aperçu chantier ACROW DZ" id="pvPhotoModalImg" />
-  </div>
-
   <!-- FOOTER OFFICIEL ACROW DZ -->
   <footer class="footer-modern pt-5 pb-4">
-    <div class="container">
+    <div class="container" style="max-width: 1320px;">
       <div class="row g-4">
         <div class="col-md-4">
           <div style="background:#fff; display:inline-flex; align-items:center; padding:6px 14px; border-radius:10px; margin-bottom:20px; box-shadow: 0 4px 16px rgba(0,0,0,0.3);">
@@ -846,29 +718,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     (() => {
-      const PROJECT_PHOTOS = {
-        oran: {
-          heading: "Clichés Terrain Full HD — Silos Céréaliers d'Oran (COSIDER)",
-          photos: [
-            "assets/images/projects/silos-oran-cosider/photo_1.png",
-            "assets/images/projects/silos-oran-cosider/photo_2.png",
-            "assets/images/projects/silos-oran-cosider/photo_3.png",
-            "assets/images/projects/silos-oran-cosider/photo_4.png"
-          ]
-        },
-        simustapha: {
-          heading: "Clichés Terrain HD — Silos Portuaires 100 000 T (Si Mustapha)",
-          photos: [
-            "assets/images/projects/silos-cereales-si-mustapha/silo-acrow-banner.webp",
-            "assets/images/projects/silos-cereales-si-mustapha/silo-acrow-aerial.webp",
-            "assets/images/projects/silos-cereales-si-mustapha/silo-acrow-core.webp",
-            "assets/images/projects/silos-cereales-si-mustapha/photo_1.jpg"
-          ]
-        }
-      };
-
       const video = document.getElementById('pvMainVideo');
-      const ambientBg = document.getElementById('pvAmbientBg');
       const activeClientText = document.getElementById('pvActiveClientText');
       const activeClientLogo = document.getElementById('pvActiveClientLogo');
       const activeLoc = document.getElementById('pvActiveLocation');
@@ -882,12 +732,6 @@
       const techCad = document.getElementById('pvTechCad');
       const techDur = document.getElementById('pvTechDur');
 
-      const galleryTitle = document.getElementById('pvGalleryTitle');
-      const photosStrip = document.getElementById('pvPhotosStrip');
-      const photoModal = document.getElementById('pvPhotoModal');
-      const photoModalImg = document.getElementById('pvPhotoModalImg');
-      const photoModalClose = document.getElementById('pvPhotoModalClose');
-
       const speedBtns = Array.from(document.querySelectorAll('[data-pv-speed]'));
       const enhanceBtn = document.getElementById('pvEnhanceBtn');
       const fullscreenBtn = document.getElementById('pvFullscreenBtn');
@@ -896,44 +740,18 @@
 
       let currentSpeed = 1;
 
-      function renderGallery(key) {
-        const entry = PROJECT_PHOTOS[key] || PROJECT_PHOTOS.oran;
-        if (galleryTitle) {
-          galleryTitle.innerHTML = `<i class="bi bi-images text-danger me-2"></i>${entry.heading}`;
-        }
-        if (!photosStrip) return;
-        photosStrip.innerHTML = '';
-        entry.photos.forEach((src, i) => {
-          const tile = document.createElement('div');
-          tile.className = 'pv-photo-tile';
-          const img = document.createElement('img');
-          img.src = src;
-          img.alt = `${entry.heading} — Photo ${i + 1}`;
-          img.loading = 'eager';
-          tile.appendChild(img);
-          tile.addEventListener('click', () => {
-            if (photoModal && photoModalImg) {
-              photoModalImg.src = src;
-              photoModal.classList.add('active');
-            }
-          });
-          photosStrip.appendChild(tile);
-        });
-      }
-
       function selectCard(card, autoPlay = true) {
         if (!card || !video) return;
         cards.forEach(c => c.classList.remove('is-playing'));
         card.classList.add('is-playing');
 
         const {
-          pvKey, pvSrc, pvPoster, pvLogo, pvClient,
+          pvSrc, pvPoster, pvLogo, pvClient,
           pvLoc, pvTitle, pvDesc, pvSys, pvCad, pvDur
         } = card.dataset;
 
         video.pause();
         video.poster = pvPoster || '';
-        if (ambientBg && pvPoster) ambientBg.style.backgroundImage = `url('${pvPoster}')`;
         video.src = pvSrc || '';
         video.load();
         video.playbackRate = currentSpeed;
@@ -954,8 +772,6 @@
         if (techSys) techSys.textContent = pvSys || '';
         if (techCad) techCad.textContent = pvCad || '';
         if (techDur) techDur.textContent = pvDur || '';
-
-        renderGallery(pvKey || 'oran');
       }
 
       cards.forEach(card => {
@@ -997,20 +813,6 @@
           }
         });
       });
-
-      if (photoModalClose && photoModal) {
-        photoModalClose.addEventListener('click', () => photoModal.classList.remove('active'));
-        photoModal.addEventListener('click', (e) => {
-          if (e.target === photoModal) photoModal.classList.remove('active');
-        });
-        window.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && photoModal.classList.contains('active')) {
-            photoModal.classList.remove('active');
-          }
-        });
-      }
-
-      renderGallery('oran');
     })();
   </script>
 </body>
