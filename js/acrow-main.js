@@ -5092,7 +5092,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-        const targetPos = targetEl.getBoundingClientRect().top + window.scrollY - (headerHeight - 2);
+        const targetPos = targetEl.getBoundingClientRect().top + window.scrollY - (headerHeight + 12);
 
 
 
