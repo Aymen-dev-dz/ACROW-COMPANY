@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    ACROW DZ — FEUILLE DE STYLE PRINCIPALE & COMPOSANTS INTERACTIFS
    Palette officielle : Bleu Acrow (#003366) | Rouge Vif (#CC0000)
    ========================================================================== */
@@ -2373,6 +2373,9 @@
       color: #ffffff;
       transform: translateY(-50%) scale(1.08);
     }
+    .zen-panorama-section .zen-proj-nav-btn.is-hidden-nav {
+      display: none !important;
+    }
     .zen-panorama-section .zen-proj-prev {
       left: max(14px, calc(50% - min(34vw, 450px) - 25px));
     }
@@ -2508,6 +2511,27 @@
       margin: 0;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
       pointer-events: none;
+    }
+    .zen-panorama-caption-stack {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      bottom: 16px;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .zen-panorama-caption-stack .zen-panorama-title-overlay {
+      position: static;
+      margin-bottom: 5px;
+    }
+    .zen-panorama-sub-overlay {
+      margin: 0;
+      color: rgba(241, 245, 249, 0.94);
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1.38;
+      max-width: 760px;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.72);
     }
 
     /* Hide legacy header badges inside photo — cleanly shown in 3-col white spec footer */
@@ -2758,7 +2782,12 @@
       }
       .zen-panorama-section .zen-proj-media { height: 225px; }
       .zen-panorama-title-overlay { left: 16px; right: 16px; bottom: 12px; font-size: 1.05rem; }
+      .zen-panorama-caption-stack { left: 16px; right: 16px; bottom: 12px; }
+      .zen-panorama-caption-stack .zen-panorama-title-overlay { margin-bottom: 3px; }
+      .zen-panorama-sub-overlay { font-size: 0.74rem; line-height: 1.3; }
       .zen-panorama-section .zen-proj-info { padding: 12px 14px; }
+      .zen-pan-spec-val { font-size: 0.78rem; gap: 5px; }
+      .zen-pan-spec-val img { max-width: 44px; height: 16px; }
       .zen-panorama-section .zen-proj-nav-btn {
         width: 38px;
         height: 38px;
@@ -2773,10 +2802,6 @@
       .zen-bento-dot { width: 6px; height: 6px; }
       .zen-bento-dot.active { width: 18px; }
       .zen-bento-page-counter { min-width: 44px; font-size: 0.74rem; }
-        top: 122px;
-      }
-      .zen-panorama-section .zen-proj-prev { left: 20px; }
-      .zen-panorama-section .zen-proj-next { right: 20px; }
       .zen-proj-filter-bar {
         flex-wrap: nowrap;
         justify-content: flex-start;
@@ -4043,7 +4068,8 @@
     font-size: 0.76rem;
     white-space: nowrap;
   }
-}
+}
+
 
 
 /* ==========================================
@@ -4606,4 +4632,10 @@
   .acrow-3d-footerbar {
     padding: 12px 14px;
   }
+}
+
+#advanced-project.zen-projects-section {
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  scroll-margin-top: 86px;
 }

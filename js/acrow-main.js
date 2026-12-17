@@ -1,4 +1,4 @@
-﻿/**
+/**
 
 
 
@@ -2378,7 +2378,29 @@
 
 
 
-      initZenProjectsSlider();
+      initZenProjectsSlider({
+        sectionId: 'projets',
+        trackId: 'zenProjSliderTrack',
+        prevId: 'zenProjPrevBtn',
+        nextId: 'zenProjNextBtn',
+        pagerPrevId: 'zenBentoPrev',
+        pagerNextId: 'zenBentoNext',
+        dotsId: 'zenBentoDots',
+        counterId: 'zenBentoCounter',
+        defaultLoc: 'Algérie'
+      });
+
+      initZenProjectsSlider({
+        sectionId: 'advanced-project',
+        trackId: 'advpProjSliderTrack',
+        prevId: 'advpProjPrevBtn',
+        nextId: 'advpProjNextBtn',
+        pagerPrevId: 'advpBentoPrev',
+        pagerNextId: 'advpBentoNext',
+        dotsId: 'advpBentoDots',
+        counterId: 'advpBentoCounter',
+        defaultLoc: 'Tanzanie'
+      });
 
 
 
@@ -2386,31 +2408,33 @@
 
 
 
-      function initZenProjectsSlider() {
+      function initZenProjectsSlider(cfg = {}) {
+        const sectionEl = cfg.sectionId ? document.getElementById(cfg.sectionId) : null;
+        const defaultLoc = cfg.defaultLoc || 'Algérie';
 
 
 
-        const track = document.getElementById('zenProjSliderTrack');
+        const track = document.getElementById(cfg.trackId || 'zenProjSliderTrack');
 
 
 
-        const prevBtn = document.getElementById('zenProjPrevBtn');
+        const prevBtn = document.getElementById(cfg.prevId || 'zenProjPrevBtn');
 
 
 
-        const nextBtn = document.getElementById('zenProjNextBtn');
+        const nextBtn = document.getElementById(cfg.nextId || 'zenProjNextBtn');
 
 
 
-        const filterChips = document.querySelectorAll('.zen-proj-chip');
+        const filterChips = sectionEl ? sectionEl.querySelectorAll('.zen-proj-chip') : document.querySelectorAll('.zen-proj-chip');
 
 
 
-        const cards = document.querySelectorAll('.zen-proj-card');
+        const cards = sectionEl ? sectionEl.querySelectorAll('.zen-proj-card') : document.querySelectorAll('.zen-proj-card');
 
 
 
-        const sliderContainer = document.querySelector('.zen-proj-slider-container');
+        const sliderContainer = sectionEl ? sectionEl.querySelector('.zen-proj-slider-container') : document.querySelector('.zen-proj-slider-container');
 
 
 
@@ -3078,14 +3102,26 @@
 
 
 
-          // Enrichissement Modèle 3 Panorama : titre sur photo + barre blanche 3 colonnes
+          // Enrichissement Modèle 3 Panorama : titre sur photo (+ sous-titre optionnel data-desc) + barre blanche 3 colonnes
           if (media && !media.querySelector('.zen-panorama-title-overlay')) {
             const titleEl = card.querySelector('.zen-proj-title');
+            const descText = card.getAttribute('data-desc');
             if (titleEl) {
               const ovTitle = document.createElement('h3');
               ovTitle.className = 'zen-panorama-title-overlay';
               ovTitle.textContent = titleEl.textContent.trim();
-              media.appendChild(ovTitle);
+              if (descText) {
+                const capStack = document.createElement('div');
+                capStack.className = 'zen-panorama-caption-stack';
+                const ovSub = document.createElement('p');
+                ovSub.className = 'zen-panorama-sub-overlay';
+                ovSub.textContent = descText.trim();
+                capStack.appendChild(ovTitle);
+                capStack.appendChild(ovSub);
+                media.appendChild(capStack);
+              } else {
+                media.appendChild(ovTitle);
+              }
             }
           }
           const infoBox = card.querySelector('.zen-proj-info');
@@ -3120,7 +3156,7 @@
             const valLoc = document.createElement('div');
             valLoc.className = 'zen-pan-spec-val';
             valLoc.innerHTML = '<i class="bi bi-geo-alt-fill text-danger"></i><span></span>';
-            valLoc.querySelector('span').textContent = locEl ? locEl.textContent.trim() : 'Algérie';
+            valLoc.querySelector('span').textContent = locEl ? locEl.textContent.trim() : defaultLoc;
             colLoc.appendChild(valLoc);
 
             const colSys = document.createElement('div');
@@ -3143,7 +3179,9 @@
                 return;
               }
               const activeSlider = cardSliders.find(s => s.card === card);
-              openLightbox(photos, cardTitle, activeSlider ? activeSlider.getCurrentIndex() : 0);
+              if (window.__acrowOpenLightbox) {
+                window.__acrowOpenLightbox(photos, cardTitle, activeSlider ? activeSlider.getCurrentIndex() : 0);
+              }
             });
 
             panFooter.appendChild(colClient);
@@ -3164,7 +3202,9 @@
               return;
             }
             const activeSlider = cardSliders.find(s => s.card === card);
-            openLightbox(photos, cardTitle, activeSlider ? activeSlider.getCurrentIndex() : 0);
+            if (window.__acrowOpenLightbox) {
+              window.__acrowOpenLightbox(photos, cardTitle, activeSlider ? activeSlider.getCurrentIndex() : 0);
+            }
           });
 
 
@@ -3178,13 +3218,13 @@
 
 
         // Contrôleur Carrousel Panorama Spotlight (Modèle 3 : Focus Central + Aperçu Voisins)
-        const bentoPager = document.getElementById('zenBentoPager');
-        const bentoPrevBtn = document.getElementById('zenBentoPrev');
-        const bentoNextBtn = document.getElementById('zenBentoNext');
-        const projPrevArrow = document.getElementById('zenProjPrevBtn');
-        const projNextArrow = document.getElementById('zenProjNextBtn');
-        const bentoDotsWrap = document.getElementById('zenBentoDots');
-        const bentoCounter = document.getElementById('zenBentoCounter');
+        const bentoPager = sectionEl ? sectionEl.querySelector('.zen-bento-pager') : document.getElementById('zenBentoPager');
+        const bentoPrevBtn = document.getElementById(cfg.pagerPrevId || 'zenBentoPrev');
+        const bentoNextBtn = document.getElementById(cfg.pagerNextId || 'zenBentoNext');
+        const projPrevArrow = document.getElementById(cfg.prevId || 'zenProjPrevBtn');
+        const projNextArrow = document.getElementById(cfg.nextId || 'zenProjNextBtn');
+        const bentoDotsWrap = document.getElementById(cfg.dotsId || 'zenBentoDots');
+        const bentoCounter = document.getElementById(cfg.counterId || 'zenBentoCounter');
         let currentBentoPage = 0;
         let activeFilter = 'all';
 
@@ -3204,6 +3244,17 @@
 
           const total = matchingCards.length;
           if (!total) return;
+
+          const singleCard = total <= 1;
+          if (projPrevArrow) {
+            projPrevArrow.style.display = singleCard ? 'none' : '';
+            projPrevArrow.classList.toggle('is-hidden-nav', singleCard);
+          }
+          if (projNextArrow) {
+            projNextArrow.style.display = singleCard ? 'none' : '';
+            projNextArrow.classList.toggle('is-hidden-nav', singleCard);
+          }
+          if (bentoPager) bentoPager.style.display = singleCard ? 'none' : '';
 
           currentBentoPage = ((pageIdx % total) + total) % total;
           const prevIdx = (currentBentoPage - 1 + total) % total;
@@ -3280,71 +3331,74 @@
           });
         });
 
-        // Lightbox Plein Écran pour voir les photos du chantier
+        // Enregistrement global des sliders pour pause/reprise lightbox
+        window.__acrowAllCardSliders = window.__acrowAllCardSliders || [];
+        window.__acrowAllCardSliders.push(...cardSliders);
+
+        // Lightbox Plein Écran partagé (initialisé une seule fois)
         const lightbox = document.getElementById('projectLightbox');
-        const lightboxImg = document.getElementById('lightboxImg');
-        const lightboxCaption = document.getElementById('lightboxCaption');
-        const closeBtn = document.getElementById('lightboxClose');
-        const lbPrev = document.getElementById('lightboxPrev');
-        const lbNext = document.getElementById('lightboxNext');
+        if (lightbox && !lightbox.dataset.bound) {
+          lightbox.dataset.bound = '1';
+          const lightboxImg = document.getElementById('lightboxImg');
+          const lightboxCaption = document.getElementById('lightboxCaption');
+          const closeBtn = document.getElementById('lightboxClose');
+          const lbPrev = document.getElementById('lightboxPrev');
+          const lbNext = document.getElementById('lightboxNext');
 
-        let currentPhotos = [];
-        let currentPhotoIdx = 0;
-        let currentTitle = '';
+          let currentPhotos = [];
+          let currentPhotoIdx = 0;
+          let currentTitle = '';
 
-        function openLightbox(photos, title, startIdx = 0) {
-          cardSliders.forEach(s => s.stop());
-          currentPhotos = photos;
-          currentPhotoIdx = startIdx;
-          currentTitle = title;
-          updateLightboxImage();
-          lightbox.classList.add('active');
-          document.documentElement.style.overflow = 'hidden';
-          document.body.style.overflow = 'hidden';
-        }
+          function updateLightboxImage() {
+            if (!currentPhotos.length) return;
+            lightboxImg.src = currentPhotos[currentPhotoIdx];
+            lightboxCaption.innerHTML = `<strong>${currentTitle}</strong> — Photo ${currentPhotoIdx + 1} / ${currentPhotos.length}`;
+          }
 
-        function closeLightbox() {
-          lightbox.classList.remove('active');
-          document.documentElement.style.overflow = '';
-          document.body.style.overflow = '';
-          cardSliders.forEach(s => s.start());
-        }
-
-        function updateLightboxImage() {
-          if (!currentPhotos.length) return;
-          lightboxImg.src = currentPhotos[currentPhotoIdx];
-          lightboxCaption.innerHTML = `<strong>${currentTitle}</strong> — Photo ${currentPhotoIdx + 1} / ${currentPhotos.length}`;
-        }
-
-        if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
-        if (lbPrev) {
-          lbPrev.addEventListener('click', (e) => {
-            e.stopPropagation();
-            currentPhotoIdx = (currentPhotoIdx - 1 + currentPhotos.length) % currentPhotos.length;
+          window.__acrowOpenLightbox = function (photos, title, startIdx = 0) {
+            (window.__acrowAllCardSliders || []).forEach(s => s.stop());
+            currentPhotos = photos;
+            currentPhotoIdx = startIdx;
+            currentTitle = title;
             updateLightboxImage();
-          });
-        }
-        if (lbNext) {
-          lbNext.addEventListener('click', (e) => {
-            e.stopPropagation();
-            currentPhotoIdx = (currentPhotoIdx + 1) % currentPhotos.length;
-            updateLightboxImage();
-          });
-        }
+            lightbox.classList.add('active');
+            document.documentElement.style.overflow = 'hidden';
+            document.body.style.overflow = 'hidden';
+          };
 
-        if (lightbox) {
+          function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.documentElement.style.overflow = '';
+            document.body.style.overflow = '';
+            (window.__acrowAllCardSliders || []).forEach(s => s.start());
+          }
+
+          if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+          if (lbPrev) {
+            lbPrev.addEventListener('click', (e) => {
+              e.stopPropagation();
+              currentPhotoIdx = (currentPhotoIdx - 1 + currentPhotos.length) % currentPhotos.length;
+              updateLightboxImage();
+            });
+          }
+          if (lbNext) {
+            lbNext.addEventListener('click', (e) => {
+              e.stopPropagation();
+              currentPhotoIdx = (currentPhotoIdx + 1) % currentPhotos.length;
+              updateLightboxImage();
+            });
+          }
           lightbox.addEventListener('click', (e) => {
             if (e.target === lightbox) closeLightbox();
           });
+          window.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('active')) {
+              if (e.key === 'Escape') closeLightbox();
+              else if (e.key === 'ArrowLeft' && lbPrev) lbPrev.click();
+              else if (e.key === 'ArrowRight' && lbNext) lbNext.click();
+            }
+          });
         }
-
-        window.addEventListener('keydown', (e) => {
-          if (lightbox && lightbox.classList.contains('active')) {
-            if (e.key === 'Escape') closeLightbox();
-            else if (e.key === 'ArrowLeft' && lbPrev) lbPrev.click();
-            else if (e.key === 'ArrowRight' && lbNext) lbNext.click();
-          }
-        });
 
 
 
@@ -5140,7 +5194,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!('IntersectionObserver' in window)) return;
 
   // 2. Section-Level Entrance Reveal (every main section below hero)
-  const sections = document.querySelectorAll('#about, #services, #produits, #projets, #clients, #contact');
+  const sections = document.querySelectorAll('#about, #services, #advanced-project, #produits, #projets, #clients, #contact');
   const sectionObserver = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {

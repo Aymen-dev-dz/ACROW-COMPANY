@@ -19,31 +19,32 @@
 
   <style>
     body {
-      background: #040d1b;
-      color: #f8fafc;
+      background: #ffffff;
+      color: #0f172a;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    /* En-tête Cinématique */
+    /* En-tête Clair & Architectural */
     .pv-hero {
       position: relative;
-      background: radial-gradient(circle at 15% 15%, rgba(204, 0, 0, 0.20), transparent 44%),
-                  radial-gradient(circle at 88% 25%, rgba(37, 99, 235, 0.20), transparent 45%),
-                  linear-gradient(135deg, #041022 0%, #071936 55%, #040d1b 100%);
-      color: #ffffff;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(204, 0, 0, 0.04), transparent 44%),
+        radial-gradient(circle at 88% 22%, rgba(0, 51, 102, 0.05), transparent 46%),
+        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      color: #0f172a;
       padding: 36px 0 32px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      border-bottom: 1px solid #e2e8f0;
       overflow: hidden;
     }
     .pv-hero::before {
       content: '';
       position: absolute;
       inset: 0;
-      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-image: linear-gradient(rgba(0, 51, 102, 0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 51, 102, 0.03) 1px, transparent 1px);
       background-size: 40px 40px;
       pointer-events: none;
     }
@@ -52,9 +53,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(204, 0, 0, 0.20);
-      border: 1px solid rgba(255, 110, 110, 0.44);
-      color: #fecaca;
+      background: rgba(204, 0, 0, 0.08);
+      border: 1px solid rgba(204, 0, 0, 0.22);
+      color: #cc0000;
       padding: 5px 13px;
       border-radius: 999px;
       font-size: 0.72rem;
@@ -80,12 +81,13 @@
     .pv-hero h1 {
       font-family: 'Montserrat', sans-serif;
       font-weight: 900;
+      color: #003366;
       font-size: clamp(1.7rem, 3vw, 2.45rem);
       margin-bottom: 8px;
       letter-spacing: -0.02em;
     }
     .pv-hero p.lead {
-      color: rgba(203, 213, 225, 0.90);
+      color: #475569;
       font-size: 0.96rem;
       max-width: 680px;
       margin-bottom: 0;
@@ -100,27 +102,29 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #e2e8f0;
+      background: #ffffff;
+      border: 1px solid #dbe4f0;
+      color: #003366;
       padding: 5px 12px;
       border-radius: 999px;
       font-size: 0.74rem;
-      font-weight: 600;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 26, 51, 0.04);
     }
     .pv-back-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.10);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #ffffff;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: #003366;
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 0.83rem;
       font-weight: 700;
       text-decoration: none;
-      transition: background 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 26, 51, 0.05);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
     .pv-back-btn:hover {
       background: #cc0000;
@@ -129,25 +133,25 @@
       transform: translateY(-1px);
     }
 
-    /* Studio Theater Split Layout */
+    /* Studio Theater Split Layout — Fond Blanc */
     .pv-main {
       flex: 1 0 auto;
-      padding: 32px 0 64px;
-      background: linear-gradient(180deg, #040d1b 0%, #071429 45%, #f3f6fa 45.1%, #f3f6fa 100%);
+      padding: 34px 0 64px;
+      background: #ffffff;
     }
     .pv-theater-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
       gap: 22px;
       align-items: stretch;
-      margin-bottom: 40px;
+      margin-bottom: 36px;
     }
 
     .pv-cinema-card {
-      background: #09172d;
+      background: #ffffff;
       border-radius: 22px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      border: 1px solid #dbe4f0;
+      box-shadow: 0 18px 46px rgba(0, 26, 51, 0.08);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -156,7 +160,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #020813;
+      background: #061224;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -167,7 +171,7 @@
       inset: -12%;
       background-size: cover;
       background-position: center;
-      filter: blur(28px) brightness(0.32) saturate(1.25);
+      filter: blur(28px) brightness(0.35) saturate(1.2);
       transform: scale(1.1);
       pointer-events: none;
       z-index: 0;
@@ -186,11 +190,11 @@
       filter: contrast(1.06) saturate(1.08) brightness(1.02);
     }
 
-    /* Barre d'outils vidéo Pro (Vitesse + Netteté HD + Plein écran) */
+    /* Barre d'outils vidéo Pro (Fond Blanc / Slate) */
     .pv-player-toolbar {
-      background: #050f20;
-      border-top: 1px solid rgba(255, 255, 255, 0.10);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
       padding: 10px 18px;
       display: flex;
       flex-wrap: wrap;
@@ -209,14 +213,14 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #94a3b8;
+      color: #475569;
       margin-right: 4px;
     }
     .pv-tb-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #e2e8f0;
-      padding: 5px 11px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #003366;
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 0.74rem;
       font-weight: 700;
@@ -227,8 +231,9 @@
       transition: all 0.18s ease;
     }
     .pv-tb-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
+      background: #f1f5f9;
+      border-color: #003366;
+      color: #003366;
     }
     .pv-tb-btn.active,
     .pv-tb-btn.active:hover,
@@ -328,22 +333,23 @@
       transform: translateY(-1px);
     }
 
-    /* Panneau Droit : Sélecteur des 2 Chantiers + Specs */
+    /* Panneau Droit : Sélecteur des 2 Chantiers + Specs (Carte Blanche Pro) */
     .pv-side-panel {
-      background: #09172d;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #ffffff;
+      border: 1px solid #dbe4f0;
       border-radius: 22px;
       padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 14px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.40);
+      box-shadow: 0 18px 46px rgba(0, 26, 51, 0.07);
+      color: #0f172a;
     }
     .pv-side-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      border-bottom: 1px solid #e2e8f0;
       padding-bottom: 12px;
     }
     .pv-side-head h2 {
@@ -353,7 +359,7 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       margin: 0;
-      color: #ffffff;
+      color: #003366;
     }
     .pv-filter-bar {
       display: flex;
@@ -361,15 +367,19 @@
       flex-wrap: wrap;
     }
     .pv-filter-chip {
-      background: rgba(255, 255, 255, 0.07);
-      color: #cbd5e1;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid #cbd5e1;
       border-radius: 999px;
       padding: 5px 12px;
       font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
+    }
+    .pv-filter-chip:hover {
+      border-color: #003366;
+      color: #003366;
     }
     .pv-filter-chip.active {
       background: #cc0000;
@@ -383,30 +393,31 @@
       gap: 12px;
     }
     .pv-card {
-      background: rgba(255, 255, 255, 0.04);
+      background: #f8fafc;
       border-radius: 15px;
-      border: 1.5px solid rgba(255, 255, 255, 0.10);
+      border: 1.5px solid #e2e8f0;
       overflow: hidden;
       cursor: pointer;
       display: grid;
       grid-template-columns: 126px 1fr;
       align-items: stretch;
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
     }
     .pv-card:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.28);
+      background: #ffffff;
+      border-color: #94a3b8;
+      box-shadow: 0 8px 20px rgba(0, 26, 51, 0.06);
       transform: translateY(-2px);
     }
     .pv-card.is-playing {
-      background: rgba(204, 0, 0, 0.14);
+      background: #fff5f5;
       border-color: #cc0000;
-      box-shadow: 0 10px 26px rgba(204, 0, 0, 0.22);
+      box-shadow: 0 10px 24px rgba(204, 0, 0, 0.12);
     }
     .pv-card.is-hidden { display: none !important; }
     .pv-card-thumb {
       position: relative;
-      background: #040d1b;
+      background: #0f172a;
       min-height: 98px;
       overflow: hidden;
     }
@@ -422,7 +433,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(4, 13, 27, 0.35);
+      background: rgba(6, 20, 40, 0.30);
       color: #ffffff;
       font-size: 1.65rem;
     }
@@ -440,20 +451,20 @@
       align-items: center;
       font-size: 0.68rem;
       font-weight: 800;
-      color: #fca5a5;
+      color: #cc0000;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
     .pv-card-title {
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
-      color: #ffffff;
+      color: #003366;
       font-size: 0.88rem;
       margin: 0;
       line-height: 1.3;
     }
     .pv-card-sub {
-      color: #94a3b8;
+      color: #64748b;
       font-size: 0.74rem;
       white-space: nowrap;
       overflow: hidden;
@@ -463,8 +474,8 @@
     /* Fiche Technique Directe */
     .pv-tech-box {
       margin-top: auto;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       border-radius: 14px;
       padding: 14px 16px;
     }
@@ -473,7 +484,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.10em;
-      color: #fca5a5;
+      color: #cc0000;
       margin-bottom: 10px;
     }
     .pv-tech-row {
@@ -481,12 +492,12 @@
       justify-content: space-between;
       gap: 10px;
       padding: 6px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      border-bottom: 1px solid #e2e8f0;
       font-size: 0.78rem;
     }
     .pv-tech-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .pv-tech-row span { color: #94a3b8; }
-    .pv-tech-row strong { color: #ffffff; text-align: right; }
+    .pv-tech-row span { color: #64748b; }
+    .pv-tech-row strong { color: #003366; text-align: right; }
 
     /* Galerie Photos Associées du Chantier Actif */
     .pv-gallery-panel {
@@ -585,37 +596,35 @@
 <body>
 
   <!-- NAVBAR OFFICIELLE ACROW DZ -->
-  <header class="modern-navbar sticky-top">
-    <nav class="navbar navbar-expand-lg navbar-light py-0">
-      <div class="container">
-        <a class="navbar-brand d-flex align-items-center" href="index.html">
-          <img src="assets/images/logo.svg" alt="ACROW DZ Logo" class="logo-navbar" />
-        </a>
+  <nav class="navbar navbar-expand-lg sticky-top modern-navbar">
+    <div class="container">
+      <a class="navbar-brand p-0" href="index.html#hero">
+        <img src="assets/images/logo.svg" alt="ACROW DZ Logo" class="logo-navbar" />
+      </a>
 
-        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Menu de navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Menu de navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-        <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
-          <ul class="navbar-nav align-items-lg-center">
-            <li class="nav-item"><a class="nav-link" href="index.html#hero">Accueil</a></li>
-            <li class="nav-item"><a class="nav-link" href="index.html#about">À propos</a></li>
-            <li class="nav-item"><a class="nav-link" href="index.html#services">Services</a></li>
-            <li class="nav-item"><a class="nav-link" href="index.html#produits">Produits</a></li>
-            <li class="nav-item"><a class="nav-link" href="index.html#projets">Projets</a></li>
-            <li class="nav-item"><a class="nav-link active" href="projets-en-cours.html">Vidéos Chantiers</a></li>
-            <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
-          </ul>
-          <div class="nav-actions-group d-flex align-items-center ms-lg-3 mt-3 mt-lg-0">
-            <a href="devis.html" class="btn btn-devis-nav">
-              <i class="bi bi-file-earmark-text-fill"></i>
-              <span>Devis gratuit</span>
-            </a>
-          </div>
+      <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
+        <ul class="navbar-nav align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html#hero">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#advanced-project">Advanced Project</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#produits">Produits</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#projets">Projets</a></li>
+          <li class="nav-item"><a class="nav-link active" href="projets-en-cours.html">Vidéos Chantiers</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions-group d-flex align-items-center ms-lg-3 mt-3 mt-lg-0">
+          <a href="devis.html" class="btn btn-devis-nav">
+            <i class="bi bi-file-earmark-text-fill"></i>
+            <span>Devis gratuit</span>
+          </a>
         </div>
       </div>
-    </nav>
-  </header>
+    </div>
+  </nav>
 
   <!-- HERO VIDÉOS PROJETS EN COURS -->
   <section class="pv-hero">
@@ -632,8 +641,8 @@
           </p>
           <div class="pv-kpi-pills">
             <span class="pv-kpi-pill"><i class="bi bi-camera-video-fill text-danger"></i> 2 Chantiers Stratégiques</span>
-            <span class="pv-kpi-pill"><i class="bi bi-badge-hd-fill text-info"></i> Flux Full HD 1080p</span>
-            <span class="pv-kpi-pill"><i class="bi bi-speedometer2 text-warning"></i> Mode Time-Lapse (1.5× / 2×)</span>
+            <span class="pv-kpi-pill"><i class="bi bi-badge-hd-fill text-primary"></i> Flux Full HD 1080p</span>
+            <span class="pv-kpi-pill"><i class="bi bi-speedometer2 text-danger"></i> Mode Time-Lapse (1.5× / 2×)</span>
           </div>
         </div>
         <a href="index.html#projets" class="pv-back-btn">
@@ -981,6 +990,11 @@
           chip.classList.add('active');
           const f = chip.dataset.pvFilter || 'all';
           cards.forEach(c => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.pvCat !== f));
+          const activeCard = cards.find(c => c.classList.contains('is-playing'));
+          if (!activeCard || activeCard.classList.contains('is-hidden')) {
+            const firstVisible = cards.find(c => !c.classList.contains('is-hidden'));
+            if (firstVisible) selectCard(firstVisible, false);
+          }
         });
       });
 
