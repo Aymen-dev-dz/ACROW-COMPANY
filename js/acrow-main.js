@@ -151,11 +151,11 @@
 
 
       const navLinks = document.querySelectorAll(".modern-navbar .nav-link");
-
-
+      const navDropdownItems = document.querySelectorAll(".modern-navbar .dropdown-item");
+      const navProjetsToggle = document.getElementById("navProjetsDropdown");
 
       const trackedSections = Array.from(document.querySelectorAll("header.hero, section[id]"))
-        .filter(sec => document.querySelector(`.modern-navbar .nav-link[href="#${sec.id}"]`));
+        .filter(sec => document.querySelector(`.modern-navbar a[href="#${sec.id}"]`));
 
       function updateActiveNav() {
         const headerOffset = 160;
@@ -172,60 +172,24 @@
           }
         }
 
-
-
-
-
-
-
         if (!currentId && window.scrollY < 200) {
-
-
-
           currentId = "hero";
-
-
-
         }
 
-
-
-
-
-
+        let inProjectsGroup = (currentId === "projets" || currentId === "advanced-project" || currentId === "clients");
 
         navLinks.forEach(link => {
-
-
-
           const href = link.getAttribute("href");
-
-
-
-          if (href === `#${currentId}`) {
-
-
-
-            link.classList.add("active");
-
-
-
+          if (link === navProjetsToggle) {
+            link.classList.toggle("active", inProjectsGroup);
           } else {
-
-
-
-            link.classList.remove("active");
-
-
-
+            link.classList.toggle("active", href === `#${currentId}`);
           }
-
-
-
         });
 
-
-
+        navDropdownItems.forEach(item => {
+          item.classList.toggle("active", item.getAttribute("href") === `#${currentId}`);
+        });
       }
 
 
@@ -302,7 +266,7 @@
 
 
 
-        mainNavbarCollapse.querySelectorAll(".nav-link, .btn-devis-nav").forEach(item => {
+        mainNavbarCollapse.querySelectorAll(".nav-link:not(.dropdown-toggle), .dropdown-item, .btn-devis-nav").forEach(item => {
 
 
 

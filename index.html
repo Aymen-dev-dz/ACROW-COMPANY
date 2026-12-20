@@ -250,27 +250,29 @@
 
 
 
-        <!-- Nav Links & CTA Actions -->
+        <!-- Nav Links & CTA Actions (Option 2 : Pilule Flottante Centrée) -->
 
-        <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
+        <div class="collapse navbar-collapse" id="mainNavbar">
 
-          <ul class="navbar-nav align-items-lg-center">
-
-            <li class="nav-item"><a class="nav-link active" href="#hero"><i class="bi bi-house-door-fill d-lg-none me-2 text-danger"></i>Accueil</a></li>
-
-            <li class="nav-item"><a class="nav-link" href="#about"><i class="bi bi-info-circle-fill d-lg-none me-2 text-danger"></i>À propos</a></li>
+          <ul class="navbar-nav align-items-lg-center mx-lg-auto nav-floating-pill">
 
             <li class="nav-item"><a class="nav-link" href="#services"><i class="bi bi-gear-wide-connected d-lg-none me-2 text-danger"></i>Services</a></li>
 
-            <li class="nav-item"><a class="nav-link" href="#advanced-project"><i class="bi bi-compass-fill d-lg-none me-2 text-danger"></i>Advanced Project</a></li>
-
             <li class="nav-item"><a class="nav-link" href="#produits"><i class="bi bi-box-seam-fill d-lg-none me-2 text-danger"></i>Produits</a></li>
 
-            <li class="nav-item"><a class="nav-link" href="#projets"><i class="bi bi-buildings-fill d-lg-none me-2 text-danger"></i>Projets</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#projets" id="navProjetsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-buildings-fill d-lg-none me-2 text-danger"></i>Projets
+              </a>
+              <ul class="dropdown-menu nav-pill-dropdown" aria-labelledby="navProjetsDropdown">
+                <li><a class="dropdown-item" href="#projets"><i class="bi bi-buildings-fill text-danger"></i> Projets Réalisés</a></li>
+                <li><a class="dropdown-item" href="#advanced-project"><i class="bi bi-compass-fill text-primary"></i> Advanced Project</a></li>
+                <li><a class="dropdown-item" href="projets-en-cours.html"><i class="bi bi-play-circle-fill text-danger"></i> Vidéos Chantiers</a></li>
+                <li><a class="dropdown-item" href="#clients"><i class="bi bi-people-fill text-primary"></i> Clients &amp; Partenaires</a></li>
+              </ul>
+            </li>
 
-            <li class="nav-item"><a class="nav-link" href="projets-en-cours.html"><i class="bi bi-play-circle-fill d-lg-none me-2 text-danger"></i>Vidéos Chantiers</a></li>
-
-            <li class="nav-item"><a class="nav-link" href="#clients"><i class="bi bi-people-fill d-lg-none me-2 text-danger"></i>Clients</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about"><i class="bi bi-info-circle-fill d-lg-none me-2 text-danger"></i>À propos</a></li>
 
             <li class="nav-item"><a class="nav-link" href="#contact"><i class="bi bi-envelope-fill d-lg-none me-2 text-danger"></i>Contact</a></li>
 
@@ -280,7 +282,11 @@
 
           <!-- CTA Action -->
 
-          <div class="nav-actions-group d-flex align-items-center ms-lg-3 mt-3 mt-lg-0">
+          <div class="nav-actions-group d-flex align-items-center gap-2 mt-3 mt-lg-0">
+
+            <a href="tel:+21328230945" class="nav-phone-circle d-none d-lg-inline-flex" aria-label="Appeler ACROW DZ (+213 28 23 09 45)" title="Appeler +213 28 23 09 45">
+              <i class="bi bi-telephone"></i>
+            </a>
 
             <a href="devis.html" class="btn btn-devis-nav">
 
@@ -310,7 +316,7 @@
 
   <header class="hero" id="hero" data-aos="fade-up">
 
-    <video autoplay muted loop playsinline preload="metadata" poster="assets/images/hero-poster.webp" class="video-bg">
+    <video autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/images/hero-poster.webp" class="video-bg">
 
       <source src="assets/images/hero-optimized.mp4" type="video/mp4">
 

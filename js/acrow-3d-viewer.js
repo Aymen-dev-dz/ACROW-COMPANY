@@ -108,15 +108,19 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   });
 
   const galvTex = makeCanvasTex(256, (ctx, s) => {
-    ctx.fillStyle = '#cbd5e1';
+    ctx.fillStyle = '#dde5ee';
     ctx.fillRect(0, 0, s, s);
-    for (let i = 0; i < 420; i++) {
-      const shade = 175 + Math.floor(Math.random() * 55);
-      ctx.fillStyle = `rgba(${shade}, ${shade + 5}, ${shade + 12}, 0.45)`;
+    for (let i = 0; i < 650; i++) {
+      const shade = 192 + Math.floor(Math.random() * 56);
+      ctx.fillStyle = `rgba(${shade}, ${Math.min(255, shade + 4)}, ${Math.min(255, shade + 10)}, 0.42)`;
       ctx.beginPath();
-      ctx.moveTo(Math.random() * s, Math.random() * s);
-      ctx.lineTo(Math.random() * s, Math.random() * s);
-      ctx.lineTo(Math.random() * s, Math.random() * s);
+      const x = Math.random() * s;
+      const y = Math.random() * s;
+      const r = 4 + Math.random() * 14;
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + (Math.random() - 0.5) * r * 2, y + (Math.random() - 0.5) * r * 2);
+      ctx.lineTo(x + (Math.random() - 0.5) * r * 2, y + (Math.random() - 0.5) * r * 2);
+      ctx.closePath();
       ctx.fill();
     }
   }, 2, 2);
@@ -178,7 +182,9 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     cobalt: new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.40, roughness: 0.30 }),
     navy: new THREE.MeshStandardMaterial({ color: 0x1b154a, metalness: 0.46, roughness: 0.30 }),
     yellowAlu: new THREE.MeshStandardMaterial({ color: 0xf5c400, metalness: 0.34, roughness: 0.28 }),
-    galv: new THREE.MeshStandardMaterial({ map: galvTex, color: 0xdbe4ee, metalness: 0.88, roughness: 0.22 }),
+    galv: new THREE.MeshStandardMaterial({ map: galvTex, color: 0xe2eaf2, metalness: 0.82, roughness: 0.24 }),
+    galvForged: new THREE.MeshStandardMaterial({ map: galvTex, color: 0xcbd5e1, metalness: 0.70, roughness: 0.34 }),
+    galvBeam: new THREE.MeshStandardMaterial({ map: galvTex, color: 0xeaf0f6, metalness: 0.58, roughness: 0.32 }),
     alu: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.90, roughness: 0.19 }),
     chromeBolt: new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.94, roughness: 0.15 }),
     ply: new THREE.MeshStandardMaterial({ map: plyTex, roughness: 0.68, metalness: 0.05 }),
@@ -1892,7 +1898,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
       return { root, part: 'Combishore 12 pieds (3×2 travées · 200 kN) + Croisillons & 12 têtes fourches U' };
     }
 
-    // 14. ACROW Shorebrace Table Form / Shore Brace Frame (Default 'frame' matches Real Site Bridge Photo: Tall Red Frames + Blue Diagonal X-Braces + Silver Base Tie Tubes + Blue Primary Girders + Dense Yellow H20 Grid + Bridge Deck)
+    // 14. ACROW Shorebrace Table Form / Shore Brace Frame — Full Hot-Dip Galvanized Finish
     if (catalogId === 14) {
       if (shorebraceMode === 'frame') {
         addConcretePad(root, 5.4, 3.8);
@@ -1908,38 +1914,38 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
         xs.forEach((x) => {
           zs.forEach((z) => {
             const plate = box(0.14, 0.02, 0.14, mats.galv); plate.position.set(x, 0.01, z);
-            const spindle = cyl(0.016, 0.016, 0.24, mats.galv, 10); spindle.position.set(x, 0.12, z);
-            const nut = cyl(0.036, 0.036, 0.022, mats.galv, 10); nut.position.set(x, 0.15, z);
-            const post = cyl(0.024, 0.024, legH, mats.red, 10); post.position.set(x, legBaseY + legH / 2, z);
+            const spindle = cyl(0.016, 0.016, 0.24, mats.chromeBolt, 10); spindle.position.set(x, 0.12, z);
+            const nut = cyl(0.036, 0.036, 0.022, mats.galvForged, 10); nut.position.set(x, 0.15, z);
+            const post = cyl(0.024, 0.024, legH, mats.galv, 10); post.position.set(x, legBaseY + legH / 2, z);
 
-            const uStem = cyl(0.016, 0.016, 0.16, mats.galv, 10); uStem.position.set(x, topY + 0.06, z);
+            const uStem = cyl(0.016, 0.016, 0.16, mats.chromeBolt, 10); uStem.position.set(x, topY + 0.06, z);
             const uBase = box(0.13, 0.02, 0.14, mats.galv); uBase.position.set(x, topY + 0.12, z);
             const uF = box(0.13, 0.08, 0.018, mats.galv); uF.position.set(x, topY + 0.165, z + 0.06);
             const uB = box(0.13, 0.08, 0.018, mats.galv); uB.position.set(x, topY + 0.165, z - 0.06);
             framesGroup.add(plate, spindle, nut, post, uStem, uBase, uF, uB);
           });
 
-          // Red Horizontal Ladder Rungs & Vertical Frame Ties along Z per tower bent
+          // Galvanized Horizontal Ladder Rungs & Vertical Frame Ties along Z per tower bent
           [0.36, 0.90, 1.44, 1.98, 2.52, 3.02].forEach((ry) => {
             framesGroup.add(
-              buildStrutBetween(new THREE.Vector3(x, ry, zs[0]), new THREE.Vector3(x, ry, zs[1]), 0.016, mats.red),
-              buildStrutBetween(new THREE.Vector3(x, ry, zs[1]), new THREE.Vector3(x, ry, zs[2]), 0.016, mats.red)
+              buildStrutBetween(new THREE.Vector3(x, ry, zs[0]), new THREE.Vector3(x, ry, zs[1]), 0.016, mats.galv),
+              buildStrutBetween(new THREE.Vector3(x, ry, zs[1]), new THREE.Vector3(x, ry, zs[2]), 0.016, mats.galv)
             );
           });
         });
 
-        // Longitudinal horizontal red ledgers & galvanized lower base runner tubes
+        // Longitudinal horizontal galvanized ledgers & lower base runner tubes
         zs.forEach((z) => {
           framesGroup.add(
             buildStrutBetween(new THREE.Vector3(xs[0] - 0.18, 0.22, z), new THREE.Vector3(xs[3] + 0.18, 0.22, z), 0.017, mats.galv)
           );
           [0.90, 1.98, 3.02].forEach((ry) => {
             framesGroup.add(
-              buildStrutBetween(new THREE.Vector3(xs[0], ry, z), new THREE.Vector3(xs[3], ry, z), 0.015, mats.red)
+              buildStrutBetween(new THREE.Vector3(xs[0], ry, z), new THREE.Vector3(xs[3], ry, z), 0.015, mats.galv)
             );
           });
         });
-        // Diagonal silver bracing tubes at the base + mid height (exact site runner tubes visible in photo)
+        // Diagonal silver bracing tubes at the base + mid height
         framesGroup.add(
           buildStrutBetween(new THREE.Vector3(xs[0] - 0.15, 0.30, 0.92), new THREE.Vector3(xs[3] + 0.15, 0.30, 0.92), 0.017, mats.galv),
           buildStrutBetween(new THREE.Vector3(xs[0] - 0.20, 1.65, 0.88), new THREE.Vector3(xs[3] + 0.12, 0.92, 0.88), 0.017, mats.galv)
@@ -1947,7 +1953,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
         tagExplode(framesGroup, 0, -0.1, 0);
         root.add(framesGroup);
 
-        // 2. Signature COBALT BLUE Diagonal Cross-Braces (3 tiers tall across both X & Z bays!)
+        // 2. Galvanized Diagonal Cross-Braces (3 tiers tall across both X & Z bays!)
         const bracesGroup = new THREE.Group();
         const lifts = [[0.36, 1.24], [1.24, 2.13], [2.13, 3.02]];
         // Across X bays on front, mid, rear rows
@@ -1955,8 +1961,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
           zs.forEach((z) => {
             lifts.forEach(([y0, y1]) => {
               bracesGroup.add(
-                buildStrutBetween(new THREE.Vector3(xs[i], y0, z), new THREE.Vector3(xs[i + 1], y1, z), 0.014, mats.cobalt),
-                buildStrutBetween(new THREE.Vector3(xs[i + 1], y0, z), new THREE.Vector3(xs[i], y1, z), 0.014, mats.cobalt)
+                buildStrutBetween(new THREE.Vector3(xs[i], y0, z), new THREE.Vector3(xs[i + 1], y1, z), 0.014, mats.galvForged),
+                buildStrutBetween(new THREE.Vector3(xs[i + 1], y0, z), new THREE.Vector3(xs[i], y1, z), 0.014, mats.galvForged)
               );
             });
           });
@@ -1965,21 +1971,21 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
         xs.forEach((x) => {
           lifts.forEach(([y0, y1]) => {
             bracesGroup.add(
-              buildStrutBetween(new THREE.Vector3(x, y0, zs[0]), new THREE.Vector3(x, y1, zs[1]), 0.013, mats.cobalt),
-              buildStrutBetween(new THREE.Vector3(x, y1, zs[0]), new THREE.Vector3(x, y0, zs[1]), 0.013, mats.cobalt),
-              buildStrutBetween(new THREE.Vector3(x, y0, zs[1]), new THREE.Vector3(x, y1, zs[2]), 0.013, mats.cobalt),
-              buildStrutBetween(new THREE.Vector3(x, y1, zs[1]), new THREE.Vector3(x, y0, zs[2]), 0.013, mats.cobalt)
+              buildStrutBetween(new THREE.Vector3(x, y0, zs[0]), new THREE.Vector3(x, y1, zs[1]), 0.013, mats.galvForged),
+              buildStrutBetween(new THREE.Vector3(x, y1, zs[0]), new THREE.Vector3(x, y0, zs[1]), 0.013, mats.galvForged),
+              buildStrutBetween(new THREE.Vector3(x, y0, zs[1]), new THREE.Vector3(x, y1, zs[2]), 0.013, mats.galvForged),
+              buildStrutBetween(new THREE.Vector3(x, y1, zs[1]), new THREE.Vector3(x, y0, zs[2]), 0.013, mats.galvForged)
             );
           });
         });
         tagExplode(bracesGroup, 0, 0, 0.45);
         root.add(bracesGroup);
 
-        // 3. Dark Cobalt/Navy Blue Twin-Channel Primary Girders + Dense Yellow H20 Grid
+        // 3. Galvanized Twin-Channel Primary Girders + Dense Yellow H20 Grid
         const deckForm = new THREE.Group();
         zs.forEach((z) => {
           [-0.032, 0.032].forEach((dz) => {
-            const steelBeam = box(3.45, 0.14, 0.045, mats.cobalt);
+            const steelBeam = box(3.45, 0.14, 0.045, mats.galvBeam);
             steelBeam.position.set(0, topY + 0.21, z + dz);
             deckForm.add(steelBeam);
           });
@@ -2004,17 +2010,13 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
         tagExplode(concreteDeck, 0, 0.85, 0);
         root.add(concreteDeck);
 
-        return { root, part: 'Shore Brace Frame · Cadres rouges 3 niveaux + Croisillons bleus + H20 jaunes + Tablier béton' };
+        return { root, part: 'Shore Brace Frame Galvanisé · Cadres galvanisés 3 niveaux + Croisillons galva + H20 jaunes + Tablier béton' };
       }
 
       addConcretePad(root, 4.0, 3.2);
 
       const towerCenters = [-0.68, 0.68];
-      const frameHalfW = 0.34; // Ladder frame width along Z? Wait: frames run along X or Z! In photo, ladder rungs span across Z (-0.82..+0.82) at X = -1.02, -0.34, +0.34, +1.02, OR rungs span along X (-1.02..-0.34) & (+0.34..+1.02) and X-braces span along Z!
-      // Looking closely at the photo:
-      // - The 2 primary yellow beams run across the FRONT (along X) resting on 4 U-heads each!
-      // - Between leg pairs (-1.02 & -0.34) and (+0.34 & +1.02) are the horizontal ladder rungs + X-braces facing the front!
-      // - Along the depth (Z = -0.82 to +0.82), diagonal X-braces connect front & rear frames!
+      const frameHalfW = 0.34;
       const zs = [-0.82, 0.82];
       const rungYs = [0.28, 0.78, 1.28, 1.78, 2.28, 2.78];
       const legH = 2.68;
@@ -2024,22 +2026,22 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
         const lx = [cx - frameHalfW, cx + frameHalfW];
         const tower = new THREE.Group();
 
-        // 4 Vertical Red Legs per tower with Galvanized Base Screw Jacks & Top U-Heads
+        // 4 Vertical Galvanized Legs per tower with Base Screw Jacks & Top U-Heads
         lx.forEach((x) => {
           zs.forEach((z) => {
             const plate = box(0.15, 0.02, 0.15, mats.galv);
             plate.position.set(x, 0.01, z);
-            const spindle = cyl(0.018, 0.018, 0.22, mats.galv, 10);
+            const spindle = cyl(0.018, 0.018, 0.22, mats.chromeBolt, 10);
             spindle.position.set(x, 0.12, z);
-            const wingNut = cyl(0.042, 0.042, 0.025, mats.galv, 10);
+            const wingNut = cyl(0.042, 0.042, 0.025, mats.galvForged, 10);
             wingNut.position.set(x, 0.14, z);
-            const leg = cyl(0.026, 0.026, legH, mats.red, 12);
+            const leg = cyl(0.026, 0.026, legH, mats.galv, 12);
             leg.position.set(x, 0.18 + legH / 2, z);
 
             // Top galvanized U-Head jack
-            const uStem = cyl(0.018, 0.018, 0.18, mats.galv, 10);
+            const uStem = cyl(0.018, 0.018, 0.18, mats.chromeBolt, 10);
             uStem.position.set(x, 2.94, z);
-            const uNut = cyl(0.038, 0.038, 0.025, mats.galv, 10);
+            const uNut = cyl(0.038, 0.038, 0.025, mats.galvForged, 10);
             uNut.position.set(x, 2.90, z);
             const uBase = box(0.14, 0.022, 0.16, mats.galv);
             uBase.position.set(x, 3.01, z);
@@ -2050,27 +2052,27 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
           });
         });
 
-        // Front & Rear Red Ladder Frames (horizontal rungs + mid horizontal tie bars)
+        // Front & Rear Galvanized Ladder Frames (horizontal rungs + mid horizontal tie bars)
         zs.forEach((z) => {
           rungYs.forEach((ry, idx) => {
             const rung = buildStrutBetween(
               new THREE.Vector3(lx[0], ry, z),
               new THREE.Vector3(lx[1], ry, z),
               0.018,
-              mats.red
+              mats.galv
             );
             tower.add(rung);
-            // Welded red gusset bracket bar on alternating levels (visible in photo)
+            // Welded galvanized gusset bracket bar on alternating levels
             if (idx === 1 || idx === 3) {
-              const gusset = box(0.32, 0.045, 0.035, mats.red);
+              const gusset = box(0.32, 0.045, 0.035, mats.galvForged);
               gusset.position.set(cx, ry + 0.12, z);
               tower.add(gusset);
             }
           });
           // X-Diagonal braces across front & rear of each tower (2 tall lifts)
           [[0.28, 1.53], [1.53, 2.78]].forEach(([y0, y1]) => {
-            const d1 = buildStrutBetween(new THREE.Vector3(lx[0], y0, z), new THREE.Vector3(lx[1], y1, z), 0.014, mats.red);
-            const d2 = buildStrutBetween(new THREE.Vector3(lx[1], y0, z), new THREE.Vector3(lx[0], y1, z), 0.014, mats.red);
+            const d1 = buildStrutBetween(new THREE.Vector3(lx[0], y0, z), new THREE.Vector3(lx[1], y1, z), 0.014, mats.galvForged);
+            const d2 = buildStrutBetween(new THREE.Vector3(lx[1], y0, z), new THREE.Vector3(lx[0], y1, z), 0.014, mats.galvForged);
             tower.add(d1, d2);
           });
         });
@@ -2078,9 +2080,9 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
         // Side Depth X-Bracing along Z (-0.82 to +0.82)
         lx.forEach((x) => {
           [[0.28, 1.53], [1.53, 2.78]].forEach(([y0, y1]) => {
-            const dz1 = buildStrutBetween(new THREE.Vector3(x, y0, zs[0]), new THREE.Vector3(x, y1, zs[1]), 0.014, mats.red);
-            const dz2 = buildStrutBetween(new THREE.Vector3(x, y1, zs[0]), new THREE.Vector3(x, y0, zs[1]), 0.014, mats.red);
-            const hTie = buildStrutBetween(new THREE.Vector3(x, y1, zs[0]), new THREE.Vector3(x, y1, zs[1]), 0.015, mats.red);
+            const dz1 = buildStrutBetween(new THREE.Vector3(x, y0, zs[0]), new THREE.Vector3(x, y1, zs[1]), 0.014, mats.galvForged);
+            const dz2 = buildStrutBetween(new THREE.Vector3(x, y1, zs[0]), new THREE.Vector3(x, y0, zs[1]), 0.014, mats.galvForged);
+            const hTie = buildStrutBetween(new THREE.Vector3(x, y1, zs[0]), new THREE.Vector3(x, y1, zs[1]), 0.015, mats.galv);
             tower.add(dz1, dz2, hTie);
           });
         });
@@ -2109,7 +2111,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
       tagExplode(beamsGroup, 0, 0.72, 0);
       root.add(beamsGroup);
 
-      return { root, part: '2 Tours échelles rouges Shorebrace + 8 vérins/têtes U + Double lit H20 jaunes' };
+      return { root, part: '2 Tours échelles galvanisées Shorebrace + 8 vérins/têtes U + Double lit H20 jaunes' };
     }
 
     // 15. ACROW Bridge Table Form (Measured vs acrow-bridge-table-form-cover.webp & Handbook P12/P58: Concrete Box-Girder Winged Soffit + Yellow H20 Cantilever Cradles + Braced Red Shoring Tower + Angled Wing Brackets + Safety Guardrails)
