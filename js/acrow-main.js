@@ -62,11 +62,11 @@
 
 
 
-            document.addEventListener('touchstart', () => { heroVideo.play(); }, { once: true });
+            document.addEventListener('touchstart', () => { heroVideo.play().catch(() => {}); }, { once: true, passive: true });
 
 
 
-            document.addEventListener('click', () => { heroVideo.play(); }, { once: true });
+            document.addEventListener('click', () => { heroVideo.play().catch(() => {}); }, { once: true });
 
 
 
@@ -91,41 +91,15 @@
 
 
       function syncHeaderHeight() {
-
-
-
         const header = document.getElementById("siteHeader");
-
-
-
-        if (header) {
-
-
-
+        const collapseEl = document.getElementById("mainNavbar");
+        if (header && !(collapseEl && collapseEl.classList.contains("show"))) {
           const actualHeight = header.offsetHeight;
-
-
-
-          if (actualHeight > 0 && actualHeight < 150) {
-
-
-
+          if (actualHeight > 0 && actualHeight < 100) {
             document.documentElement.style.setProperty("--header-height-desktop", actualHeight + "px");
-
-
-
             document.documentElement.style.setProperty("--header-height-mobile", actualHeight + "px");
-
-
-
           }
-
-
-
         }
-
-
-
       }
 
 
@@ -642,7 +616,7 @@
 
 
 
-              { icon: "bi-arrow-up-down", label: "Étaiement", val: "Étais légers & tours lourdes" }
+              { icon: "bi-arrow-down-up", label: "Étaiement", val: "Étais légers & tours lourdes" }
 
 
 
@@ -1282,7 +1256,7 @@
 
 
 
-              { icon: "bi-bridge", label: "Cible", val: "Tabliers de ponts & viaducs" }
+              { icon: "bi-signpost-split", label: "Cible", val: "Tabliers de ponts & viaducs" }
 
 
 
@@ -5310,34 +5284,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
         const header = document.getElementById('siteHeader');
+        const collapseEl = document.getElementById('mainNavbar');
+        const isMobileNav = window.innerWidth < 992;
+        const isDrawerOpen = !!(collapseEl && collapseEl.classList.contains('show'));
 
-
-
-        const headerHeight = header ? header.offsetHeight : 80;
-
-
-
-        const targetPos = targetEl.getBoundingClientRect().top + window.scrollY - (headerHeight + 12);
-
-
-
-
-
-
-
-        window.scrollTo({
-
-
-
-          top: Math.max(0, targetPos),
-
-
-
-          behavior: prefersReducedMotion ? 'auto' : 'smooth'
-
-
-
+        // Always reveal target section & nested cards immediately (prevents blank/opacity:0 sections after nav jump)
+        targetEl.classList.add('is-visible');
+        targetEl.querySelectorAll('.acrow-sec-reveal, .acrow-card-reveal, .acrow-header-reveal').forEach(el => {
+          el.classList.add('is-visible');
         });
+
+        // Close any open Bootstrap dropdown & mobile collapse drawer BEFORE scrolling
+        if (window.bootstrap) {
+          document.querySelectorAll('.modern-navbar .dropdown-toggle.show').forEach(tgl => {
+            try { bootstrap.Dropdown.getOrCreateInstance(tgl).hide(); } catch (_) {}
+          });
+          if (isMobileNav && isDrawerOpen && collapseEl) {
+            try { bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).hide(); } catch (_) {}
+          }
+        }
+
+        // Use collapsed navbar height (never expanded mobile drawer height of ~480px!)
+        const headerHeight = isMobileNav
+          ? 60
+          : Math.min((header && !isDrawerOpen) ? header.offsetHeight : 68, 84);
+
+        const doScroll = () => {
+          const targetPos = targetEl.getBoundingClientRect().top + window.scrollY - (headerHeight + 8);
+          window.scrollTo({
+            top: Math.max(0, targetPos),
+            behavior: prefersReducedMotion ? 'auto' : 'smooth'
+          });
+        };
+
+        if (isMobileNav && isDrawerOpen) {
+          setTimeout(doScroll, 220);
+        } else {
+          doScroll();
+        }
 
 
 
@@ -5495,15 +5479,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 5. Safeguard on fast anchor jumps / programmatic scroll so passed blocks always appear cleanly
+  // 5. Safeguard on fast anchor jumps / programmatic scroll / direct hash load so passed blocks always appear cleanly
   const revealAllVisibleOrPassed = () => {
-    const vh = window.innerHeight * 0.97;
+    const vh = window.innerHeight * 1.15;
     document.querySelectorAll('.acrow-sec-reveal:not(.is-visible), .acrow-card-reveal:not(.is-visible), .acrow-header-reveal:not(.is-visible)').forEach(el => {
       if (el.getBoundingClientRect().top < vh) {
         el.classList.add('is-visible');
       }
     });
   };
+  const forceRevealHashTarget = () => {
+    if (window.location.hash && window.location.hash.length > 1) {
+      try {
+        const tgt = document.querySelector(window.location.hash);
+        if (tgt) {
+          tgt.classList.add('is-visible');
+          tgt.querySelectorAll('.acrow-sec-reveal, .acrow-card-reveal, .acrow-header-reveal').forEach(el => el.classList.add('is-visible'));
+        }
+      } catch (_) {}
+    }
+    revealAllVisibleOrPassed();
+  };
   window.addEventListener('scroll', revealAllVisibleOrPassed, { passive: true });
-  window.addEventListener('hashchange', () => setTimeout(revealAllVisibleOrPassed, 120));
+  window.addEventListener('load', forceRevealHashTarget);
+  window.addEventListener('hashchange', () => setTimeout(forceRevealHashTarget, 80));
+  setTimeout(forceRevealHashTarget, 150);
 });
