@@ -235,6 +235,64 @@
       color: #cc0000;
       transform: translateY(-1px);
     }
+    .nav-lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #003366;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .nav-lang-btn:hover,
+    .nav-lang-btn.show {
+      background: #ffffff;
+      border-color: #003366;
+      color: #cc0000;
+    }
+    .nav-lang-menu {
+      min-width: 158px !important;
+      padding: 6px !important;
+    }
+    .nav-lang-menu .dropdown-item {
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+    .lang-code-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: #e9eff6;
+      color: #003366;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+    .nav-lang-menu .dropdown-item.active .lang-code-pill {
+      background: #cc0000;
+      color: #ffffff;
+    }
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+      text-align: right;
+    }
+    html[dir="rtl"] a[href^="tel:"],
+    html[dir="rtl"] a[href^="mailto:"] {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
     .nav-pill-badge {
       background: linear-gradient(135deg, var(--accent-red), #990000);
       color: #ffffff;
@@ -554,6 +612,17 @@
           <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
         </ul>
         <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+          <div class="dropdown nav-lang-wrap">
+            <button type="button" class="nav-lang-btn dropdown-toggle" id="langSwitchBtn" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" aria-label="Changer de langue">
+              <i class="bi bi-globe2"></i>
+              <span id="langSwitchLabel">FR</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end nav-pill-dropdown nav-lang-menu" aria-labelledby="langSwitchBtn">
+              <li><button type="button" class="dropdown-item" data-set-lang="fr"><span class="lang-code-pill">FR</span> Français</button></li>
+              <li><button type="button" class="dropdown-item" data-set-lang="en"><span class="lang-code-pill">EN</span> English</button></li>
+              <li><button type="button" class="dropdown-item" data-set-lang="ar"><span class="lang-code-pill">AR</span> العربية</button></li>
+            </ul>
+          </div>
           <a href="tel:+21328230945" class="nav-phone-circle d-none d-lg-inline-flex" aria-label="Appeler ACROW DZ (+213 28 23 09 45)" title="Appeler +213 28 23 09 45">
             <i class="bi bi-telephone"></i>
           </a>
@@ -1040,5 +1109,6 @@
       });
     }
   </script>
+  <script src="js/acrow-i18n.js"></script>
 </body>
 </html>

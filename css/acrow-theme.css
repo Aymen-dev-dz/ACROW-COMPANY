@@ -5246,3 +5246,168 @@
     padding-bottom: 48px !important;
   }
 }
+
+/* ==========================================
+   TRILINGUAL SWITCHER (FR / EN / AR) & FULL RTL SUPPORT
+   ========================================== */
+.nav-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #003366;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.nav-lang-btn:hover,
+.nav-lang-btn.show {
+  background: #ffffff;
+  border-color: #003366;
+  color: #cc0000;
+}
+.nav-lang-btn::after {
+  margin-left: 0.15rem;
+  vertical-align: 0.14em;
+}
+.nav-lang-menu {
+  min-width: 158px !important;
+  padding: 6px !important;
+}
+.nav-lang-menu .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+.lang-code-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  padding: 2px 5px;
+  border-radius: 6px;
+  background: #e9eff6;
+  color: #003366;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+.nav-lang-menu .dropdown-item.active .lang-code-pill {
+  background: #cc0000;
+  color: #ffffff;
+}
+@media (max-width: 991.98px) {
+  .nav-lang-wrap {
+    flex: 0 0 auto;
+    position: relative;
+  }
+  .nav-lang-menu {
+    top: auto !important;
+    bottom: calc(100% + 6px) !important;
+    left: 0 !important;
+    right: auto !important;
+    margin-top: 0 !important;
+    z-index: 1080;
+  }
+  html[dir="rtl"] .nav-lang-menu {
+    left: auto !important;
+    right: 0 !important;
+  }
+  .nav-actions-group {
+    width: 100%;
+  }
+  .nav-actions-group .btn-devis-nav {
+    flex: 1 1 auto;
+    margin-top: 0 !important;
+  }
+}
+
+/* Arabic RTL Direction Rules */
+html[dir="rtl"] body {
+  font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+  text-align: right;
+}
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] h5,
+html[dir="rtl"] h6,
+html[dir="rtl"] .nav-link,
+html[dir="rtl"] .btn,
+html[dir="rtl"] .zen-pan-spec-label,
+html[dir="rtl"] .zen-pan-spec-val,
+html[dir="rtl"] .pv-hero h1,
+html[dir="rtl"] .pv-active-title {
+  font-family: 'Cairo', var(--font-heading), sans-serif !important;
+  letter-spacing: 0 !important;
+}
+/* Keep interactive sliders, 3D stage & Swiper LTR internally to prevent offset inversion */
+html[dir="rtl"] .zen-proj-slider-container,
+html[dir="rtl"] .kiosk-stage-container,
+html[dir="rtl"] .acrow-3d-canvas-wrap,
+html[dir="rtl"] .swiper,
+html[dir="rtl"] .lightbox-stage,
+html[dir="rtl"] .pv-video-stage {
+  direction: ltr;
+}
+html[dir="rtl"] .zen-panorama-caption-stack,
+html[dir="rtl"] .zen-panorama-footer,
+html[dir="rtl"] .kiosk-hud-podium,
+html[dir="rtl"] .lightbox-topbar,
+html[dir="rtl"] .lightbox-bottombar {
+  direction: rtl;
+  text-align: right;
+}
+html[dir="rtl"] .zen-panorama-title-overlay,
+html[dir="rtl"] .zen-panorama-sub-overlay,
+html[dir="rtl"] .lightbox-caption {
+  text-align: right;
+}
+/* Protect phone numbers, emails, counters & technical numbers from RTL flipping */
+html[dir="rtl"] a[href^="tel:"],
+html[dir="rtl"] a[href^="mailto:"],
+html[dir="rtl"] .zen-bento-page-counter,
+html[dir="rtl"] .kiosk-hud-index,
+html[dir="rtl"] .kiosk-mob-count,
+html[dir="rtl"] .lightbox-counter-pill,
+html[dir="rtl"] #about .badge {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[dir="rtl"] .floating-action-bar {
+  left: 22px;
+  right: auto;
+}
+@media (max-width: 767.98px) {
+  html[dir="rtl"] .floating-action-bar {
+    left: 10px !important;
+    right: auto !important;
+  }
+  html[dir="rtl"] .zen-bento-pager,
+  html[dir="rtl"] .zen-panorama-pager {
+    padding-right: 0;
+    padding-left: 42px;
+  }
+}
+html[dir="rtl"] .footer-arrow {
+  transform: rotate(180deg);
+}
+html[dir="rtl"] .pv-tech-row strong {
+  text-align: left;
+}
+html[dir="rtl"] .nav-pill-dropdown {
+  text-align: right;
+}
+html[dir="rtl"] .nav-pill-dropdown .dropdown-item {
+  justify-content: flex-start;
+}
