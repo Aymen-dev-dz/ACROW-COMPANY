@@ -980,7 +980,7 @@
 
 
 
-            norm: "Pression 80 kN/m²",
+            norm: "Pression 70 kN/m²",
 
 
 
@@ -988,7 +988,7 @@
 
 
 
-              { icon: "bi-aspect-ratio", label: "Sections", val: "De 20x20 cm à 105x105 cm" },
+              { icon: "bi-aspect-ratio", label: "Sections", val: "10×10 cm à 70×70 cm (extensible)" },
 
 
 
@@ -996,7 +996,7 @@
 
 
 
-              { icon: "bi-shield-shaded", label: "Chanfrein", val: "Profilés goutte d'eau intégrés" },
+              { icon: "bi-shield-shaded", label: "Finitions", val: "ACROW Board haute durabilité" },
 
 
 
@@ -1184,7 +1184,7 @@
 
 
 
-              { icon: "bi-speedometer2", label: "Capacité", val: "Jusqu'à 60 kN par montant" },
+              { icon: "bi-speedometer2", label: "Capacité", val: "28 à 100 kN/montant (St.52)" },
 
 
 
@@ -1236,7 +1236,7 @@
 
 
 
-            norm: "Charge admissible 100 kN/pied",
+            norm: "Charge admissible 260 kN/pied",
 
 
 
@@ -1244,11 +1244,11 @@
 
 
 
-              { icon: "bi-box", label: "Capacité", val: "Jusqu'à 100 kN par poteau" },
+              { icon: "bi-box", label: "Capacité", val: "Jusqu'à 260 kN/pied (HD)" },
 
 
 
-              { icon: "bi-arrows-vertical", label: "Hauteur", val: "Tours de plus de 25 mètres" },
+              { icon: "bi-arrows-vertical", label: "Vérin pivot", val: "Inclinaison réglable 0–15°" },
 
 
 
@@ -1568,7 +1568,7 @@
 
 
 
-              { icon: "bi-slash-circle", label: "Courbures", val: "Rayon minimal de 2.50 m" },
+              { icon: "bi-slash-circle", label: "Courbures", val: "Ø min. 3,00 m (Advance) / 3,50 m" },
 
 
 

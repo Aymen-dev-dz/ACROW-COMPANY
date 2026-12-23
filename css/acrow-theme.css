@@ -1269,7 +1269,7 @@
     .service-acc-title {
       font-family: var(--font-heading);
       font-weight: 800;
-      font-size: 1.30rem;
+      font-size: 1.24rem;
       color: #ffffff;
       margin: 0 !important;
       line-height: 1.28;
@@ -1277,6 +1277,11 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
+      overflow-wrap: break-word;
+      max-width: 100%;
+    }
+    html[lang="en"] .service-acc-title {
+      font-size: 1.12rem;
     }
     .service-acc-title i {
       margin-top: 3px;
