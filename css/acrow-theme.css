@@ -1253,8 +1253,8 @@
     }
     @media (min-width: 768px) {
       .service-acc-expanded {
-        width: 490px;
-        min-width: 490px;
+        width: 100%;
+        max-width: 490px;
       }
       .service-acc-panel:hover .service-acc-expanded,
       .service-acc-panel.active .service-acc-expanded {

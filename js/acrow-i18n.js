@@ -240,6 +240,8 @@
       ar: 'محطة جوليوس نيريري الكهرومائية (2,115 ميغاواط) — تنزانيا'
     },
     'Production 2 115 MW · Régulation des crues': { en: '2,115 MW output · Flood control', ar: 'إنتاج 2,115 ميغاواط · تنظيم الفيضانات' },
+    'Production 2 115 MW': { en: '2,115 MW output', ar: 'إنتاج 2,115 ميغاواط' },
+    'Régulation des crues': { en: 'Flood control', ar: 'تنظيم الفيضانات' },
     'Production électrique de 2 115 MW répondant aux besoins énergétiques de la Tanzanie · Régulation des crues et maîtrise des besoins en eau.': {
       en: 'Generating 2,115 MW of electricity to satisfy energy needs in Tanzania · Controlling floodwaters and ensuring water requirements.',
       ar: 'إنتاج كهرباء بقدرة 2,115 ميغاواط لتلبية احتياجات الطاقة في تنزانيا · التحكم في تدفق المياه أثناء الفيضانات وتأمين الاحتياجات المائية.'
@@ -1221,6 +1223,26 @@
         : `📎 الملف المحدد: ${fname}`;
     }
 
+    // Tech-Form dynamic part badges (js/acrow-3d-viewer.js)
+    m = trimmed.match(/^TFP Panneau Voile\s+(.+?)\s+·\s+Toile blanche ACROW \+ TFC \+ Étais PPS$/);
+    if (m) {
+      return lang === 'en'
+        ? `TFP Wall Panel ${m[1]} · ACROW White Sheet + TFC + PPS Props`
+        : `لوح جدار TFP ${m[1]} · لوح ACROW الأبيض + TFC + دعائم PPS`;
+    }
+    m = trimmed.match(/^TFFP Compensation\s+(.+?)\s+·\s+Toile blanche ACROW \+ TFC \+ Étais PPS$/);
+    if (m) {
+      return lang === 'en'
+        ? `TFFP Filler Panel ${m[1]} · ACROW White Sheet + TFC + PPS Props`
+        : `لوح تعويض TFFP ${m[1]} · لوح ACROW الأبيض + TFC + دعائم PPS`;
+    }
+    m = trimmed.match(/^TFIC Angle Intérieur\s+(.+?)\s+·\s+Voile en L \+ Étais PPS$/);
+    if (m) {
+      return lang === 'en'
+        ? `TFIC Inner Corner ${m[1]} · L-Wall + PPS Props`
+        : `زاوية داخلية TFIC ${m[1]} · جدار L + دعائم PPS`;
+    }
+
     return null;
   }
 
@@ -1293,7 +1315,13 @@
     'Solutions Systèmes & Montage sur Site ACROW DZ': { en: 'ACROW DZ Systems & On-Site Assembly', ar: 'حلول الأنظمة والتركيب في الموقع ACROW DZ' },
     'Services de Vente & Location ACROW DZ': { en: 'ACROW DZ Sales & Rental Services', ar: 'خدمات البيع والتأجير ACROW DZ' },
     'Maintenance & Reconditionnement ACROW DZ': { en: 'ACROW DZ Maintenance & Refurbishment', ar: 'الصيانة وإعادة التأهيل ACROW DZ' },
-    'Navigation Advanced Project': { en: 'Advanced Projects Navigation', ar: 'التنقل في المشاريع الكبرى' }
+    'Navigation Advanced Project': { en: 'Advanced Projects Navigation', ar: 'التنقل في المشاريع الكبرى' },
+    'Taille officielle du panneau Tech-Form': { en: 'Official Tech-Form panel size', ar: 'مقاس لوح Tech-Form الرسمي' },
+    'Choisir une dimension officielle ACROW Tech-Form': { en: 'Select an official ACROW Tech-Form dimension', ar: 'اختر مقاس ACROW Tech-Form الرسمي' },
+    'Panneaux Muraux (TFP) — H × L': { en: 'Wall Panels (TFP) — H × W', ar: 'ألواح الجدران (TFP) — الارتفاع × العرض' },
+    'Panneaux Poteaux (TFCP) — H × L': { en: 'Column Panels (TFCP) — H × W', ar: 'ألواح الأعمدة (TFCP) — الارتفاع × العرض' },
+    'Panneaux Compensation (TFFP)': { en: 'Filler Panels (TFFP)', ar: 'ألواح التعويض (TFFP)' },
+    'Angles Intérieurs (TFIC)': { en: 'Inner Corners (TFIC)', ar: 'الزوايا الداخلية (TFIC)' }
   };
 
   // Page titles
@@ -1437,6 +1465,12 @@
       if (!el.dataset.frAlt) el.dataset.frAlt = el.getAttribute('alt') || '';
       const k = norm(el.dataset.frAlt);
       if (ATTR_MAP[k]) el.setAttribute('alt', lang === 'fr' ? el.dataset.frAlt : ATTR_MAP[k][lang]);
+    });
+
+    document.querySelectorAll('optgroup[label]').forEach(el => {
+      if (!el.dataset.frLabel) el.dataset.frLabel = el.getAttribute('label') || '';
+      const k = norm(el.dataset.frLabel);
+      if (ATTR_MAP[k]) el.setAttribute('label', lang === 'fr' ? el.dataset.frLabel : ATTR_MAP[k][lang]);
     });
 
     document.querySelectorAll('[title], [aria-label]').forEach(el => {
