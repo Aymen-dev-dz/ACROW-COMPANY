@@ -158,9 +158,21 @@
 
 
 
-  <!-- Favicon -->
+  <!-- Favicon & iPhone/PWA App Setup -->
 
   <link rel="icon" type="image/png" href="assets/images/logo.png" />
+
+  <link rel="manifest" href="manifest.json" />
+
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/icons/apple-touch-icon.png" />
+
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <meta name="apple-mobile-web-app-title" content="ACROW DZ" />
+
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
 
 
@@ -3401,6 +3413,13 @@
   </script>
   <script type="module" src="js/acrow-3d-viewer.js"></script>
   <script src="js/acrow-i18n.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 
 </body>
 

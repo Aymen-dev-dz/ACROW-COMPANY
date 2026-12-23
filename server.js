@@ -60,7 +60,9 @@ const server = http.createServer((req, res) => {
     console.log(`[200 OK] ${req.method} ${reqUrl}`);
 
     const ext = path.extname(filePath).toLowerCase();
-    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    const contentType = path.basename(filePath).toLowerCase() === 'manifest.json'
+      ? 'application/manifest+json; charset=utf-8'
+      : (MIME_TYPES[ext] || 'application/octet-stream');
 
     // Support range requests for video streaming (e.g. mp4 background)
     if (ext === '.mp4' && req.headers.range) {
