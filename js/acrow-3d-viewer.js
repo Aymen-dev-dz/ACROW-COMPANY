@@ -26,8 +26,9 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   let renderer, scene, camera, controls, modelRoot;
   let autoRotate = true;
   let wireframeMode = false;
+  let ecoFormMode = 'column'; // 'column' (Handbook P50 Windmill Column + Props + Access Platform) | 'wall' (5-Panel Wall)
   let variFormMode = 'circular'; // 'circular' (Double-Face Tank) | 'detail' (Close-up Panel Module) | 'wall' (L-Corner Site)
-  let techFormCatwalk = false;
+  let techFormCatwalk = true;
   let h20Mode = 'column'; // 'column' (Square H20 + Blue Walers Column) | 'wall' (Straight Soldier Wall)
   let shorebraceMode = 'frame'; // 'frame' (High-Clearance Red Frames + Blue X-Braces under Bridge Soffit) | 'table' (CAD 2-Tower Table)
   let tunnelMode = 'staggered'; // 'staggered' (Multi-Shell CAD Render) | 'closed' (Full Twin-Shell Room Tunnel)
@@ -94,6 +95,29 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
       }
     }
   }, 2, 3);
+
+  // Dark charcoal grey phenolic ACROW Board texture (matches ECO-Form Handbook P50)
+  const darkAcrowTex = makeCanvasTex(256, (ctx, s) => {
+    ctx.fillStyle = '#4b4e54';
+    ctx.fillRect(0, 0, s, s);
+    ctx.strokeStyle = 'rgba(30, 32, 36, 0.65)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(1, 1, s - 2, s - 2);
+    for (let row = -1; row < 4; row++) {
+      for (let col = -1; col < 3; col++) {
+        ctx.save();
+        ctx.translate(col * 136 + (row % 2) * 64, row * 88 + 44);
+        ctx.rotate(-0.46);
+        ctx.fillStyle = 'rgba(226, 232, 240, 0.30)';
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillText('ACROW', -32, 0);
+        ctx.fillStyle = 'rgba(203, 213, 225, 0.16)';
+        ctx.font = 'bold 6.5px sans-serif';
+        ctx.fillText('FORMWORK TECHNOLOGY', -32, 9);
+        ctx.restore();
+      }
+    }
+  }, 1, 2);
 
   const timberTex = makeCanvasTex(256, (ctx, s) => {
     ctx.fillStyle = '#eab308';
@@ -181,6 +205,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     red: new THREE.MeshStandardMaterial({ color: 0xc8102e, metalness: 0.36, roughness: 0.30 }),
     cobalt: new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.40, roughness: 0.30 }),
     navy: new THREE.MeshStandardMaterial({ color: 0x1b154a, metalness: 0.46, roughness: 0.30 }),
+    royalBlue: new THREE.MeshStandardMaterial({ color: 0x1e40af, metalness: 0.42, roughness: 0.34 }),
     yellowAlu: new THREE.MeshStandardMaterial({ color: 0xf5c400, metalness: 0.34, roughness: 0.28 }),
     galv: new THREE.MeshStandardMaterial({ map: galvTex, color: 0xe2eaf2, metalness: 0.82, roughness: 0.24 }),
     galvForged: new THREE.MeshStandardMaterial({ map: galvTex, color: 0xcbd5e1, metalness: 0.70, roughness: 0.34 }),
@@ -189,6 +214,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     chromeBolt: new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.94, roughness: 0.15 }),
     ply: new THREE.MeshStandardMaterial({ map: plyTex, roughness: 0.68, metalness: 0.05 }),
     whiteAcrow: new THREE.MeshStandardMaterial({ map: whiteAcrowTex, color: 0xffffff, roughness: 0.48, metalness: 0.04 }),
+    darkAcrow: new THREE.MeshStandardMaterial({ map: darkAcrowTex, color: 0xd4d7dc, roughness: 0.42, metalness: 0.14 }),
     innerGray: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.55, metalness: 0.12 }),
     timber: new THREE.MeshStandardMaterial({ map: timberTex, roughness: 0.55, metalness: 0.04 }),
     rebar: new THREE.MeshStandardMaterial({ color: 0x4b5563, metalness: 0.72, roughness: 0.52 }),
@@ -433,9 +459,9 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     1:  { labels: ['Tête Tombante AluDeck', 'Clame TFC', 'Tige DW16 + Écrous', 'Trépied EN 1065'], items: ['drophead', 'clamp_tfc', 'tie_dw16', 'tripod'] },
     2:  { labels: ['Tête Tombante Jaune', 'Connecteur Poutre Alu', 'Trépied Pliant', 'Vérin & G-Pin'], items: ['drophead', 'h20_clamp', 'tripod', 'base_jack'] },
     3:  { labels: ['Tête Fourche P20', 'Bride Poutrelle H20', 'Trépied Stabilisation', 'Vérin EN 1065'], items: ['forkhead', 'h20_clamp', 'tripod', 'base_jack'] },
-    4:  { labels: ['Clame Rapide EFC', 'Tige DW16 + Écrous', 'Anneau de Grutage', 'Étai Tirant-Poussant'], items: ['clamp_tfc', 'tie_dw16', 'lift_hook', 'pps_prop'] },
+    4:  { labels: ['Eco Coupler & Conti-Lock', 'Tige DW16 + Plaques', 'Étai Tirant-Poussant', "Console d'Accès + Plateforme", 'Panneau ACROW Board'], items: ['clamp_tfc', 'tie_dw16', 'pps_prop', 'lift_hook'] },
     5:  { labels: ['Clame Soldier U', 'Verrou de Jonction', 'Anneau Grutage 5T', 'Étai Lourd Raker'], items: ['h20_clamp', 'clamp_tfc', 'lift_hook', 'pps_prop'] },
-    6:  { labels: ['Clame TFC Alignement', 'Tige DW16 + Écrous Ronds', 'Anneau de Levage', 'Étai Double PPS'], items: ['clamp_tfc', 'tie_dw16', 'lift_hook', 'pps_prop'] },
+    6:  { labels: ['TECH-Form Couplers', 'Conti-Lock', 'Étai Tirant-Poussant', 'Tige DW16 + Plaques', 'Double Base Plate', "Console d'Accès + Plateforme"], items: ['clamp_tfc', 'tie_dw16', 'pps_prop', 'lift_hook'] },
     7:  { labels: ['Clame H20-Soldier', 'Tige + Cône Béton', 'Anneau de Levage', 'Étai Poussant-Tirant'], items: ['h20_clamp', 'tie_dw16', 'lift_hook', 'pps_prop'] },
     8:  { labels: ['Éclisse 4 Boulons ABF', 'Tirant Ancrage Dalle', 'Tige Haute Charge', 'Vérin Arrière ABF'], items: ['h20_clamp', 'abf_anchor', 'tie_dw16', 'base_jack'] },
     9:  { labels: ['Clavette Rouge V.M.C', 'Tige Traversante DW16', 'Anneau Grutage', 'Étai Double Poteau'], items: ['clamp_tfc', 'tie_dw16', 'lift_hook', 'pps_prop'] },
@@ -443,7 +469,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     11: { labels: ['Nœud Coupelle Sup/Inf', 'Collier Orientable', 'Vérin Tête en U', 'Vérin de Pied'], items: ['rosette_node', 'swivel_coupler', 'u_head', 'base_jack'] },
     12: { labels: ['Rosace 8 Directions', 'Collier & Clavette', 'Vérin Tête en U', 'Vérin Réglable Pied'], items: ['rosette_node', 'swivel_coupler', 'u_head', 'base_jack'] },
     13: { labels: ['Tête Fourche U Lourde', 'Collier Haute Charge', 'Vérin Pied 200 kN', 'Bride de Liaison'], items: ['u_head', 'swivel_coupler', 'base_jack', 'h20_clamp'] },
-    14: { labels: ['Vérin Tête en U', 'Collier Croisillon', 'Vérin Vis Base', 'Galet de Translation'], items: ['u_head', 'swivel_coupler', 'base_jack', 'wheel_bogie'] },
+    14: { labels: ['U-head jack', 'Shorebrace Telescopic Frame', 'Shorebrace Coupler', 'Cross Brace', 'Shorebrace Frame Connector', 'Post Head Jack'], items: ['u_head', 'swivel_coupler', 'base_jack', 'h20_clamp'] },
     15: { labels: ['Bride Console Pont', 'Tête U Lourde', 'Étai Aile Rive', 'Chariot à Galets'], items: ['h20_clamp', 'u_head', 'pps_prop', 'wheel_bogie'] },
     16: { labels: ['Tête Fourche Bleue', 'Anneau Élingage', 'Trépied Pliant', 'Vérin & Goupille'], items: ['forkhead', 'lift_hook', 'tripod', 'base_jack'] },
     17: { labels: ['Tête en U Supérieure', 'Manchon Coupleur', 'Vérin de Pied', 'Crochet Garde-Corps'], items: ['u_head', 'swivel_coupler', 'base_jack', 'lift_hook'] },
@@ -723,9 +749,238 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
       return { root, part: 'Flex Slab · 6 Étais galva + Têtes fourches rouges + 9 Poutrelles P20 serrées' };
     }
 
-    // 4. ACROW ECO-Form Panel (Exact Match to Site Photo: 5 Modular Red Panels + Silver Seam Clamps + Top Timber Catwalk + 5 Concrete Counterweight Blocks + Double Props with Silver Threaded Sleeves!)
+    // 4. ACROW ECO-Form (Column Handbook P50 + 5-Panel Wall Variant)
     if (catalogId === 4) {
-      addConcretePad(root, 4.8, 3.8);
+      addConcretePad(root, 4.8, 4.2);
+
+      if (ecoFormMode === 'column') {
+        const colH = 3.05;
+        const innerSize = 0.62;
+        const pThick = 0.076;
+        const pWidth = innerSize + pThick;
+        const colGroup = new THREE.Group();
+
+        const core = box(innerSize - 0.02, colH - 0.14, innerSize - 0.02, mats.dark);
+        core.position.set(0, (colH - 0.14) / 2, 0);
+        colGroup.add(core);
+
+        function buildEcoColPanel() {
+          const pg = new THREE.Group();
+          const board = box(pWidth - 0.02, colH - 0.02, 0.022, mats.darkAcrow);
+          board.position.z = -pThick / 2 + 0.011;
+          pg.add(board);
+
+          const stileL = box(0.048, colH, pThick, mats.red);
+          stileL.position.set(-pWidth / 2 + 0.024, 0, 0);
+          const stileR = box(0.048, colH, pThick, mats.red);
+          stileR.position.set(pWidth / 2 - 0.024, 0, 0);
+          const railT = box(pWidth, 0.052, pThick, mats.red);
+          railT.position.set(0, colH / 2 - 0.026, 0);
+          const railB = box(pWidth, 0.052, pThick, mats.red);
+          railB.position.set(0, -colH / 2 + 0.026, 0);
+          pg.add(stileL, stileR, railT, railB);
+
+          const vMid = box(0.022, colH - 0.08, pThick - 0.014, mats.red);
+          vMid.position.set(0, 0, 0.005);
+          pg.add(vMid);
+
+          const ribCount = 9;
+          for (let r = 1; r <= ribCount; r++) {
+            const ry = -colH / 2 + (colH / (ribCount + 1)) * r;
+            const rib = box(pWidth - 0.06, 0.032, pThick - 0.008, mats.red);
+            rib.position.set(0, ry, 0.004);
+            pg.add(rib);
+          }
+
+          [0.48, 0.98, 1.48, 1.98, 2.48].forEach((hy) => {
+            const ly = hy - colH / 2;
+            [-pWidth / 2 + 0.024, pWidth / 2 - 0.024].forEach((hx) => {
+              const hole = cyl(0.014, 0.014, pThick + 0.006, mats.dark, 10);
+              hole.rotation.x = Math.PI / 2;
+              hole.position.set(hx, ly, 0);
+              pg.add(hole);
+            });
+          });
+
+          return pg;
+        }
+
+        const offset = innerSize / 2 + pThick / 2;
+        const shift = pThick / 2;
+        [
+          { pos: [shift, colH / 2, offset], rotY: 0 },
+          { pos: [offset, colH / 2, -shift], rotY: Math.PI / 2 },
+          { pos: [-shift, colH / 2, -offset], rotY: Math.PI },
+          { pos: [-offset, colH / 2, shift], rotY: -Math.PI / 2 }
+        ].forEach((f) => {
+          const p = buildEcoColPanel();
+          p.position.set(f.pos[0], f.pos[1], f.pos[2]);
+          p.rotation.y = f.rotY;
+          colGroup.add(p);
+        });
+
+        const clampLevels = [0.28, 0.82, 1.38, 1.94, 2.50, 2.90];
+        const tieLevels = [0.50, 1.00, 1.50, 2.00, 2.50, 2.90];
+        const cornerHalf = innerSize / 2 + pThick;
+        [
+          [cornerHalf, cornerHalf, 0],
+          [cornerHalf, -cornerHalf, Math.PI / 2],
+          [-cornerHalf, -cornerHalf, Math.PI],
+          [-cornerHalf, cornerHalf, -Math.PI / 2]
+        ].forEach(([cx, cz, rot]) => {
+          clampLevels.forEach((cy) => {
+            const cl = new THREE.Group();
+            const body = box(0.11, 0.044, 0.048, mats.galv);
+            const jaw = box(0.046, 0.056, 0.064, mats.galv);
+            jaw.position.set(0.025, 0, 0.012);
+            const wedge = box(0.018, 0.095, 0.022, mats.chromeBolt);
+            wedge.position.set(0.028, 0.008, 0.024);
+            wedge.rotation.z = -0.14;
+            cl.add(body, jaw, wedge);
+            cl.position.set(cx * 0.94, cy, cz * 0.94);
+            cl.rotation.y = rot;
+            colGroup.add(cl);
+          });
+          tieLevels.forEach((ty) => {
+            const plate = cyl(0.042, 0.042, 0.016, mats.chromeBolt, 14);
+            plate.rotation.x = Math.PI / 2;
+            const nut = cyl(0.020, 0.020, 0.036, mats.galv, 6);
+            nut.rotation.x = Math.PI / 2;
+            nut.position.z = 0.016;
+            const tg = new THREE.Group();
+            tg.add(plate, nut);
+            tg.position.set(cx * 0.88, ty, cz * 1.02);
+            tg.rotation.y = rot;
+            colGroup.add(tg);
+          });
+        });
+
+        tagExplode(colGroup, 0, 0.25, 0);
+        root.add(colGroup);
+
+        function buildEcoPropPair(topAnchor, lowAnchor, floorPos, dirYaw) {
+          const g = new THREE.Group();
+          const shoe = new THREE.Group();
+          const plate = box(0.14, 0.022, 0.26, mats.galv);
+          plate.position.y = 0.011;
+          const earL = box(0.016, 0.085, 0.14, mats.galv);
+          earL.position.set(-0.042, 0.052, 0);
+          const earR = box(0.016, 0.085, 0.14, mats.galv);
+          earR.position.set(0.042, 0.052, 0);
+          const bolt = cyl(0.014, 0.014, 0.115, mats.chromeBolt, 8);
+          bolt.rotation.z = Math.PI / 2;
+          bolt.position.set(0, 0.068, 0);
+          shoe.add(plate, earL, earR, bolt);
+          shoe.position.copy(floorPos);
+          shoe.rotation.y = dirYaw;
+          g.add(shoe);
+
+          const pivot = new THREE.Vector3(floorPos.x, 0.068, floorPos.z);
+          const uTopScrew = new THREE.Vector3().lerpVectors(topAnchor, pivot, 0.11);
+          const uBotRed = new THREE.Vector3().lerpVectors(topAnchor, pivot, 0.83);
+          const uCollar = new THREE.Vector3().lerpVectors(topAnchor, pivot, 0.56);
+          g.add(
+            buildStrutBetween(topAnchor, uTopScrew, 0.017, mats.galv),
+            buildStrutBetween(uTopScrew, uBotRed, 0.024, mats.red),
+            buildStrutBetween(uBotRed, pivot, 0.017, mats.galv)
+          );
+          const collarRing = cyl(0.032, 0.032, 0.065, mats.galv, 10);
+          collarRing.position.copy(uCollar);
+          collarRing.quaternion.setFromUnitVectors(
+            new THREE.Vector3(0, 1, 0),
+            new THREE.Vector3().subVectors(pivot, topAnchor).normalize()
+          );
+          g.add(collarRing);
+
+          const kTopScrew = new THREE.Vector3().lerpVectors(lowAnchor, pivot, 0.18);
+          const kBotRed = new THREE.Vector3().lerpVectors(lowAnchor, pivot, 0.78);
+          g.add(
+            buildStrutBetween(lowAnchor, kTopScrew, 0.015, mats.galv),
+            buildStrutBetween(kTopScrew, kBotRed, 0.021, mats.red),
+            buildStrutBetween(kBotRed, pivot, 0.015, mats.galv)
+          );
+
+          const topClevis = box(0.072, 0.075, 0.068, mats.galv);
+          topClevis.position.copy(topAnchor);
+          const lowClevis = box(0.072, 0.068, 0.064, mats.galv);
+          lowClevis.position.copy(lowAnchor);
+          g.add(topClevis, lowClevis);
+          return g;
+        }
+
+        const propsGroup = new THREE.Group();
+        const faceZ = innerSize / 2 + pThick;
+        const propFL = buildEcoPropPair(
+          new THREE.Vector3(-0.24, 2.48, faceZ + 0.045),
+          new THREE.Vector3(-0.24, 0.34, faceZ + 0.045),
+          new THREE.Vector3(-0.24, 0, 1.56),
+          0
+        );
+        const propFR = buildEcoPropPair(
+          new THREE.Vector3(0.24, 2.48, faceZ + 0.045),
+          new THREE.Vector3(0.24, 0.34, faceZ + 0.045),
+          new THREE.Vector3(0.24, 0, 1.56),
+          0
+        );
+        const propR = buildEcoPropPair(
+          new THREE.Vector3(faceZ + 0.045, 2.48, 0.04),
+          new THREE.Vector3(faceZ + 0.045, 0.34, 0.04),
+          new THREE.Vector3(1.56, 0, 0.04),
+          Math.PI / 2
+        );
+        tagExplode(propFL, -0.15, 0, 0.55);
+        tagExplode(propFR, 0.15, 0, 0.55);
+        tagExplode(propR, 0.55, 0, 0);
+        propsGroup.add(propFL, propFR, propR);
+        root.add(propsGroup);
+
+        const accessGroup = new THREE.Group();
+        const deckY = 2.04;
+        const wallX = -(innerSize / 2 + pThick);
+        const platW = 0.88;
+        const platLen = 0.96;
+
+        [-0.32, 0.32].forEach((bz) => {
+          const arm = box(platW + 0.06, 0.046, 0.042, mats.red);
+          arm.position.set(wallX - platW / 2, deckY - 0.028, bz);
+          const spine = box(0.042, 0.64, 0.046, mats.red);
+          spine.position.set(wallX - 0.022, deckY - 0.30, bz);
+          const knee = buildStrutBetween(
+            new THREE.Vector3(wallX - 0.03, deckY - 0.60, bz),
+            new THREE.Vector3(wallX - platW + 0.08, deckY - 0.04, bz),
+            0.019,
+            mats.red
+          );
+          const post = box(0.036, 1.54, 0.036, mats.red);
+          post.position.set(wallX - platW, deckY + 0.75, bz);
+          accessGroup.add(arm, spine, knee, post);
+        });
+
+        const plankCount = 4;
+        for (let k = 0; k < plankCount; k++) {
+          const pwK = (platW - 0.06) / plankCount - 0.008;
+          const plank = box(pwK, 0.042, platLen, mats.timber);
+          plank.position.set(wallX - 0.05 - pwK / 2 - k * (pwK + 0.008), deckY + 0.018, 0);
+          accessGroup.add(plank);
+        }
+
+        [deckY + 0.94, deckY + 1.38].forEach((ry) => {
+          const rail = box(0.034, 0.125, platLen + 0.08, mats.timber);
+          rail.position.set(wallX - platW - 0.026, ry, 0);
+          accessGroup.add(rail);
+          [-0.32, 0.32].forEach((bz) => {
+            const b = cyl(0.012, 0.012, 0.045, mats.chromeBolt, 8);
+            b.rotation.z = Math.PI / 2;
+            b.position.set(wallX - platW - 0.032, ry, bz);
+            accessGroup.add(b);
+          });
+        });
+
+        tagExplode(accessGroup, -0.68, 0.35, 0);
+        root.add(accessGroup);
+
+        return { root, part: "Poteau ECO-Form 3.00 m · 4 Panneaux ACROW Board + Conti-Lock + Étais Doubles + Plateforme d'Accès" };
+      }
 
       const h = 2.35;
       const pw = 0.78;
@@ -737,7 +992,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
       const wallGroup = new THREE.Group();
       for (let i = 0; i < panelCount; i++) {
         const px = -totalW / 2 + pw / 2 + i * pw;
-        const p = buildPanel(pw - 0.012, h, mats.red, mats.ply, 7);
+        const p = buildPanel(pw - 0.012, h, mats.red, mats.darkAcrow, 7);
         p.rotation.y = Math.PI;
         p.position.set(px, h / 2, wallZ);
         // Vertical center sub-rib inside frame
@@ -930,7 +1185,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
       return { root, part: 'Big Steel Panel · Coquille évasée 9 colliers + Soldiers + Passerelle + 4 Étais' };
     }
 
-    // 6. ACROW Tech-Form System (Catalog-Faithful Render + Dynamic All Official Sizes TFP / TFCP / TFFP / TFIC)
+    // 6. ACROW TECH-Form System (Handbook P64: Dark ACROW Board + Twin Red Panels + Conti-Lock & Couplers + Double Base Plate Props + Red Access Bracket & Yellow Platform)
     if (catalogId === 6) {
       const rawSpec = (sizeSelect && sizeSelect.value) || 'TFP|3.30|1.20|213.5';
       const [kind, hStr, wStr, kgStr] = rawSpec.split('|');
@@ -940,15 +1195,15 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
       const buildTechPanel = (w, height, frameMat = mats.red) => {
         const ribs = Math.max(2, Math.round(height / 0.34));
-        const p = buildPanel(w, height, frameMat, mats.whiteAcrow, ribs);
-        // Smooth inner concrete-contact steel face inside pouring cavity
-        const innerSkin = box(w - 0.02, height - 0.02, 0.008, mats.innerGray);
+        const p = buildPanel(w, height, frameMat, mats.darkAcrow, ribs);
+        // Dark concrete-contact backing inside pouring cavity
+        const innerSkin = box(w - 0.02, height - 0.02, 0.010, mats.dark);
         innerSkin.position.z = 0.052;
         p.add(innerSkin);
         // Vertical internal ribs based on panel width
         const vCols = w >= 2.0 ? [-w * 0.25, 0, w * 0.25] : (w >= 0.78 ? [0] : []);
         vCols.forEach((vx) => {
-          const vRib = box(0.032, height - 0.08, 0.085, frameMat);
+          const vRib = box(0.032, height - 0.08, 0.086, frameMat);
           vRib.position.x = vx;
           p.add(vRib);
         });
@@ -957,48 +1212,71 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
       const addPushPullProps = (xs, wallH, wallZ) => {
         const propsGroup = new THREE.Group();
-        const topAnchorY = Math.min(wallH - 0.22, wallH * 0.80);
-        const lowAnchorY = Math.max(0.20, Math.min(0.42, wallH * 0.22));
-        const shoeZ = wallZ + Math.max(0.85, wallH * 0.54);
+        const topAnchorY = Math.min(wallH - 0.26, wallH * 0.80);
+        const lowAnchorY = Math.max(0.22, Math.min(0.42, wallH * 0.16));
+        const shoeZ = wallZ + Math.max(0.95, wallH * 0.50);
         xs.forEach((px) => {
-          const pFloor = new THREE.Vector3(px, 0.02, shoeZ);
-          const pTopWall = new THREE.Vector3(px, topAnchorY, wallZ);
-          const pLowWall = new THREE.Vector3(px, lowAnchorY, wallZ);
+          const pFloor = new THREE.Vector3(px, 0.068, shoeZ);
+          const pTopWall = new THREE.Vector3(px, topAnchorY, wallZ + 0.045);
+          const pLowWall = new THREE.Vector3(px, lowAnchorY, wallZ + 0.045);
 
-          const pTopSplit = new THREE.Vector3().lerpVectors(pTopWall, pFloor, 0.22);
-          const pBotSplit = new THREE.Vector3().lerpVectors(pTopWall, pFloor, 0.78);
+          // Upper long red telescopic push-pull strut + silver screw ends & adjustment collar
+          const pTopSplit = new THREE.Vector3().lerpVectors(pTopWall, pFloor, 0.12);
+          const pBotSplit = new THREE.Vector3().lerpVectors(pTopWall, pFloor, 0.82);
+          const pCollar = new THREE.Vector3().lerpVectors(pTopWall, pFloor, 0.56);
           propsGroup.add(
             buildStrutBetween(pTopWall, pTopSplit, 0.017, mats.galv),
-            buildStrutBetween(pTopSplit, pBotSplit, 0.024, mats.red),
+            buildStrutBetween(pTopSplit, pBotSplit, 0.025, mats.red),
             buildStrutBetween(pBotSplit, pFloor, 0.017, mats.galv)
           );
+          const collarRing = cyl(0.033, 0.033, 0.068, mats.galv, 10);
+          collarRing.position.copy(pCollar);
+          collarRing.quaternion.setFromUnitVectors(
+            new THREE.Vector3(0, 1, 0),
+            new THREE.Vector3().subVectors(pFloor, pTopWall).normalize()
+          );
+          propsGroup.add(collarRing);
 
-          const kSplitA = new THREE.Vector3().lerpVectors(pLowWall, pFloor, 0.18);
+          // Lower red kicker stabilizer strut sharing same double base plate pivot
+          const kSplitA = new THREE.Vector3().lerpVectors(pLowWall, pFloor, 0.16);
           const kSplitB = new THREE.Vector3().lerpVectors(pLowWall, pFloor, 0.80);
           propsGroup.add(
             buildStrutBetween(pLowWall, kSplitA, 0.015, mats.galv),
-            buildStrutBetween(kSplitA, kSplitB, 0.021, mats.red),
+            buildStrutBetween(kSplitA, kSplitB, 0.022, mats.red),
             buildStrutBetween(kSplitB, pFloor, 0.015, mats.galv)
           );
 
-          const topClevis = box(0.075, 0.075, 0.065, mats.galv);
+          // Galvanized clevis brackets bolted to panel ribs
+          const topClevis = box(0.078, 0.078, 0.070, mats.galv);
           topClevis.position.copy(pTopWall);
-          const lowClevis = box(0.075, 0.075, 0.065, mats.galv);
+          const lowClevis = box(0.078, 0.072, 0.066, mats.galv);
           lowClevis.position.copy(pLowWall);
-          const shoe = box(0.14, 0.026, 0.22, mats.galv);
-          shoe.position.set(px, 0.013, shoeZ);
+
+          // Heavy Galvanized Double Base Plate (floor shoe + dual side ears + pivot bolt)
+          const shoe = new THREE.Group();
+          const plate = box(0.15, 0.022, 0.28, mats.galv);
+          plate.position.y = 0.011;
+          const earL = box(0.016, 0.088, 0.15, mats.galv);
+          earL.position.set(-0.044, 0.054, 0);
+          const earR = box(0.016, 0.088, 0.15, mats.galv);
+          earR.position.set(0.044, 0.054, 0);
+          const bolt = cyl(0.014, 0.014, 0.12, mats.chromeBolt, 8);
+          bolt.rotation.z = Math.PI / 2;
+          bolt.position.set(0, 0.068, 0);
+          shoe.add(plate, earL, earR, bolt);
+          shoe.position.set(px, 0, shoeZ);
+
           propsGroup.add(topClevis, lowClevis, shoe);
         });
         tagExplode(propsGroup, 0, 0, 0.65);
         root.add(propsGroup);
       };
 
-      const padW = Math.max(3.6, pw * 2.4 + 1.4);
-      const padD = Math.max(3.4, h * 1.15 + 1.1);
+      const padW = Math.max(3.8, pw * 2.4 + 1.5);
+      const padD = Math.max(3.6, h * 1.15 + 1.2);
       addConcretePad(root, padW, padD);
 
       if (kind === 'TFCP') {
-        // 4-sided Enclosed Column Panel Shutter Assembly (TFCP)
         const half = pw / 2 + 0.055;
         const faces = [
           { x: 0, z: half, ry: Math.PI },
@@ -1013,11 +1291,10 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
           tagExplode(p, f.x * 0.45, 0, f.z * 0.45);
           root.add(p);
         });
-        // Corner tie bolts & nuts along column corners
         const boltLevels = h >= 2.0 ? [0.35, h * 0.5, h - 0.35] : [h * 0.28, h * 0.72];
         boltLevels.forEach((by) => {
           [[-half - 0.05, -half - 0.05], [half + 0.05, -half - 0.05], [-half - 0.05, half + 0.05], [half + 0.05, half + 0.05]].forEach(([cx, cz]) => {
-            const nut = cyl(0.036, 0.036, 0.035, mats.galv, 10);
+            const nut = cyl(0.036, 0.036, 0.035, mats.chromeBolt, 10);
             nut.position.set(cx, by, cz);
             root.add(nut);
           });
@@ -1027,7 +1304,6 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
       }
 
       if (kind === 'TFIC') {
-        // Internal Corner Panel Assembly (TFIC 0.30×0.30 + flanking TFP panels)
         const wingW = 0.90;
         const cArm = buildTechPanel(0.30, h, mats.red);
         cArm.rotation.y = Math.PI;
@@ -1046,7 +1322,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
         return { root, part: `TFIC Angle Intérieur ${h.toFixed(2)}×0.30×0.30 m (${kg.toFixed(1)} kg) · Voile en L + Étais PPS` };
       }
 
-      // Standard Wall (TFP) or Filler Wall (TFFP)
+      // Standard Double-Sided Wall (TFP) or Filler Wall (TFFP)
       const isFiller = kind === 'TFFP';
       const singleWide = !isFiller && pw >= 2.0;
       const totalW = isFiller ? (0.90 * 2 + pw + 0.02) : (singleWide ? pw : pw * 2 + 0.01);
@@ -1097,16 +1373,21 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
         rearGroup.add(bL, bR);
       }
 
-      // Silver TFC alignment wedge clamps along joints
-      const clampYs = h >= 2.0 ? [h * 0.14, h * 0.40, h * 0.66, h * 0.90] : [h * 0.26, h * 0.74];
+      // Detailed Galvanized TECH-Form Couplers & Conti-Lock wedge clamps along seams
+      const clampYs = h >= 2.0 ? [h * 0.14, h * 0.40, h * 0.66, h * 0.88] : [h * 0.26, h * 0.74];
       const seamXs = isFiller ? [-pw / 2 - 0.005, pw / 2 + 0.005] : (singleWide ? [-pw * 0.47, pw * 0.47] : [0]);
       clampYs.forEach((cy) => {
         seamXs.forEach((sx) => {
-          const clamp = box(0.15, 0.065, 0.075, mats.galv);
-          clamp.position.set(sx, cy, 0.22);
-          const wedge = box(0.028, 0.105, 0.04, mats.galv);
-          wedge.position.set(sx, cy, 0.24);
-          frontGroup.add(clamp, wedge);
+          const cl = new THREE.Group();
+          const body = box(0.16, 0.068, 0.065, mats.galv);
+          const jaw = box(0.06, 0.082, 0.085, mats.galv);
+          jaw.position.set(0, 0, 0.02);
+          const wedge = box(0.024, 0.125, 0.032, mats.chromeBolt);
+          wedge.position.set(0.015, 0.006, 0.035);
+          wedge.rotation.z = -0.12;
+          cl.add(body, jaw, wedge);
+          cl.position.set(sx, cy, 0.22);
+          frontGroup.add(cl);
         });
       });
 
@@ -1114,57 +1395,85 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
       tagExplode(rearGroup, 0, 0, -0.45);
       root.add(frontGroup, rearGroup);
 
-      // Tie rods DW 16 + round wing-nut anchor plates passing through both panels
-      const tieXs = singleWide ? [-0.85, 0, 0.85] : (totalW >= 1.1 ? [-totalW * 0.26, totalW * 0.26] : [0]);
-      const tieYs = h >= 2.0 ? [h * 0.18, h * 0.50, h * 0.82] : (h >= 0.85 ? [h * 0.28, h * 0.72] : [h * 0.50]);
+      // Gleaming Chrome DW16 Tie Rods + Round Dished Anchor Plates + Hex Nuts passing through both walls
+      const tieXs = singleWide ? [-0.85, 0, 0.85] : (totalW >= 1.1 ? [-totalW * 0.46, 0, totalW * 0.46] : [0]);
+      const tieYs = h >= 2.0 ? [h * 0.18, h * 0.50, h * 0.80] : (h >= 0.85 ? [h * 0.28, h * 0.72] : [h * 0.50]);
       tieXs.forEach((tx) => {
         tieYs.forEach((ty) => {
-          const rod = cyl(0.011, 0.011, 0.52, mats.galv, 10);
+          const rod = cyl(0.012, 0.012, 0.54, mats.chromeBolt, 10);
           rod.rotation.x = Math.PI / 2;
           rod.position.set(tx, ty, 0);
-          const nutF = cyl(0.044, 0.044, 0.025, mats.galv, 12);
+          const plateF = cyl(0.048, 0.048, 0.018, mats.chromeBolt, 14);
+          plateF.rotation.x = Math.PI / 2;
+          plateF.position.set(tx, ty, 0.225);
+          const nutF = cyl(0.022, 0.022, 0.036, mats.galv, 6);
           nutF.rotation.x = Math.PI / 2;
-          nutF.position.set(tx, ty, 0.23);
-          const nutB = cyl(0.044, 0.044, 0.025, mats.galv, 12);
+          nutF.position.set(tx, ty, 0.242);
+          const plateB = cyl(0.048, 0.048, 0.018, mats.chromeBolt, 14);
+          plateB.rotation.x = Math.PI / 2;
+          plateB.position.set(tx, ty, -0.225);
+          const nutB = cyl(0.022, 0.022, 0.036, mats.galv, 6);
           nutB.rotation.x = Math.PI / 2;
-          nutB.position.set(tx, ty, -0.23);
-          root.add(rod, nutF, nutB);
+          nutB.position.set(tx, ty, -0.242);
+          root.add(rod, plateF, nutF, plateB, nutB);
         });
       });
 
-      // Optional Timber Pouring Walkway when toggled via Variant button
+      // Red Cantilever Access Brackets + Warm Yellow Timber Platform (4 planks) + 3 Tall Red Posts + Double Yellow Guardrails
       if (techFormCatwalk && h >= 1.5) {
         const catwalk = new THREE.Group();
-        const deckY = h - 0.36;
-        const cw = Math.max(1.2, totalW);
+        const deckY = h - 0.50;
+        const cw = Math.max(1.8, totalW + 0.10);
+        const platD = 0.84;
+
         [-cw * 0.36, 0, cw * 0.36].forEach((bx) => {
-          const arm = box(0.045, 0.05, 0.78, mats.red);
-          arm.position.set(bx, deckY - 0.03, 0.58);
-          const knee = buildStrutBetween(new THREE.Vector3(bx, deckY - 0.44, 0.21), new THREE.Vector3(bx, deckY - 0.03, 0.82), 0.020, mats.red);
-          const post = box(0.040, 1.02, 0.040, mats.red);
-          post.position.set(bx, deckY + 0.48, 0.94);
-          catwalk.add(arm, knee, post);
+          const arm = box(0.044, 0.048, platD, mats.red);
+          arm.position.set(bx, deckY - 0.030, 0.21 + platD / 2);
+          const spine = box(0.042, 0.62, 0.046, mats.red);
+          spine.position.set(bx, deckY - 0.30, 0.22);
+          const knee = buildStrutBetween(
+            new THREE.Vector3(bx, deckY - 0.58, 0.21),
+            new THREE.Vector3(bx, deckY - 0.03, 0.21 + platD - 0.10),
+            0.020,
+            mats.red
+          );
+          const post = box(0.038, 1.38, 0.038, mats.red);
+          post.position.set(bx, deckY + 0.67, 0.21 + platD);
+          catwalk.add(arm, spine, knee, post);
         });
-        const walkPlank = box(cw + 0.12, 0.042, 0.62, mats.timber);
-        walkPlank.position.set(0, deckY + 0.018, 0.62);
-        [deckY + 0.52, deckY + 0.92].forEach((by) => {
-          const board = box(cw + 0.12, 0.16, 0.032, mats.timber);
-          board.position.set(0, by, 0.97);
+
+        const plankCount = 4;
+        for (let k = 0; k < plankCount; k++) {
+          const pdK = (platD - 0.08) / plankCount - 0.008;
+          const plank = box(cw + 0.12, 0.042, pdK, mats.timber);
+          plank.position.set(0, deckY + 0.018, 0.26 + pdK / 2 + k * (pdK + 0.008));
+          catwalk.add(plank);
+        }
+
+        [deckY + 0.82, deckY + 1.24].forEach((by) => {
+          const board = box(cw + 0.16, 0.135, 0.032, mats.timber);
+          board.position.set(0, by, 0.21 + platD + 0.028);
           catwalk.add(board);
+          [-cw * 0.36, 0, cw * 0.36].forEach((bx) => {
+            const b = cyl(0.012, 0.012, 0.048, mats.chromeBolt, 8);
+            b.rotation.x = Math.PI / 2;
+            b.position.set(bx, by, 0.21 + platD + 0.032);
+            catwalk.add(b);
+          });
         });
-        catwalk.add(walkPlank);
+
         tagExplode(catwalk, 0, 0.55, 0.45);
         root.add(catwalk);
       }
 
-      // 2 Double-Strut Push-Pull Props (PPS)
-      const propSpan = Math.max(0.22, totalW * 0.28);
+      // 2 Double-Strut Adjustable Push-Pull Props (PPS) + Galvanized Double Base Plates
+      const propSpan = Math.max(0.32, totalW * 0.36);
       addPushPullProps([-propSpan, propSpan], h, 0.21);
 
       const labelType = isFiller ? 'TFFP Compensation' : 'TFP Panneau Voile';
       return {
         root,
-        part: `${labelType} ${h.toFixed(2)}×${pw.toFixed(2)} m (${kg.toFixed(1)} kg) · Toile blanche ACROW + TFC + Étais PPS`
+        part: `${labelType} ${h.toFixed(2)}×${pw.toFixed(2)} m (${kg.toFixed(1)} kg) · ACROW Board + Conti-Lock + Étais PPS`
       };
     }
 
@@ -1901,116 +2210,157 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     // 14. ACROW Shorebrace Table Form / Shore Brace Frame — Full Hot-Dip Galvanized Finish
     if (catalogId === 14) {
       if (shorebraceMode === 'frame') {
-        addConcretePad(root, 5.4, 3.8);
+        addConcretePad(root, 3.4, 3.4);
 
-        const xs = [-1.44, -0.48, 0.48, 1.44];
-        const zs = [-0.84, 0, 0.84];
-        const legBaseY = 0.22;
-        const legH = 2.86;
-        const topY = legBaseY + legH; // 3.08
+        const halfX = 0.66;
+        const halfZ = 0.66;
+        const xs = [-halfX, halfX];
+        const zs = [-halfZ, halfZ];
+        const tier1Y0 = 0.28, tier1Y1 = 1.66; // Lower Shorebrace Frame
+        const tier2Y0 = 1.66, tier2Y1 = 3.04; // Mid Shorebrace Frame
+        const tier3Y0 = 3.04, tier3Y1 = 4.22; // Top Shorebrace Telescopic Frame
 
-        // 1. Galvanized Base Screw Jacks + Silver Horizontal Base Runner Tubes + Top U-Heads
+        const jacksGroup = new THREE.Group();
         const framesGroup = new THREE.Group();
+        const connectorsGroup = new THREE.Group();
+        const bracesGroup = new THREE.Group();
+
+        // 1. 4 × Post Head Jacks (Base Screw Jacks) + 4 × Top U-Head Jacks
         xs.forEach((x) => {
           zs.forEach((z) => {
-            const plate = box(0.14, 0.02, 0.14, mats.galv); plate.position.set(x, 0.01, z);
-            const spindle = cyl(0.016, 0.016, 0.24, mats.chromeBolt, 10); spindle.position.set(x, 0.12, z);
-            const nut = cyl(0.036, 0.036, 0.022, mats.galvForged, 10); nut.position.set(x, 0.15, z);
-            const post = cyl(0.024, 0.024, legH, mats.galv, 10); post.position.set(x, legBaseY + legH / 2, z);
+            const bPlate = box(0.18, 0.018, 0.18, mats.galv);
+            bPlate.position.set(x, 0.009, z);
+            const bStem = cyl(0.017, 0.017, 0.30, mats.chromeBolt, 10);
+            bStem.position.set(x, 0.15, z);
+            const bNut = cyl(0.036, 0.036, 0.022, mats.galv, 10);
+            bNut.position.set(x, 0.16, z);
+            const bHandle = box(0.14, 0.014, 0.014, mats.chromeBolt);
+            bHandle.position.set(x, 0.16, z);
+            bHandle.rotation.y = Math.PI / 4;
+            jacksGroup.add(bPlate, bStem, bNut, bHandle);
 
-            const uStem = cyl(0.016, 0.016, 0.16, mats.chromeBolt, 10); uStem.position.set(x, topY + 0.06, z);
-            const uBase = box(0.13, 0.02, 0.14, mats.galv); uBase.position.set(x, topY + 0.12, z);
-            const uF = box(0.13, 0.08, 0.018, mats.galv); uF.position.set(x, topY + 0.165, z + 0.06);
-            const uB = box(0.13, 0.08, 0.018, mats.galv); uB.position.set(x, topY + 0.165, z - 0.06);
-            framesGroup.add(plate, spindle, nut, post, uStem, uBase, uF, uB);
-          });
-
-          // Galvanized Horizontal Ladder Rungs & Vertical Frame Ties along Z per tower bent
-          [0.36, 0.90, 1.44, 1.98, 2.52, 3.02].forEach((ry) => {
-            framesGroup.add(
-              buildStrutBetween(new THREE.Vector3(x, ry, zs[0]), new THREE.Vector3(x, ry, zs[1]), 0.016, mats.galv),
-              buildStrutBetween(new THREE.Vector3(x, ry, zs[1]), new THREE.Vector3(x, ry, zs[2]), 0.016, mats.galv)
-            );
-          });
-        });
-
-        // Longitudinal horizontal galvanized ledgers & lower base runner tubes
-        zs.forEach((z) => {
-          framesGroup.add(
-            buildStrutBetween(new THREE.Vector3(xs[0] - 0.18, 0.22, z), new THREE.Vector3(xs[3] + 0.18, 0.22, z), 0.017, mats.galv)
-          );
-          [0.90, 1.98, 3.02].forEach((ry) => {
-            framesGroup.add(
-              buildStrutBetween(new THREE.Vector3(xs[0], ry, z), new THREE.Vector3(xs[3], ry, z), 0.015, mats.galv)
-            );
+            const uStem = cyl(0.017, 0.017, 0.28, mats.chromeBolt, 10);
+            uStem.position.set(x, tier3Y1 + 0.12, z);
+            const uNut = cyl(0.036, 0.036, 0.022, mats.galv, 10);
+            uNut.position.set(x, tier3Y1 + 0.11, z);
+            const uHandle = box(0.13, 0.014, 0.014, mats.chromeBolt);
+            uHandle.position.set(x, tier3Y1 + 0.11, z);
+            const uBase = box(0.16, 0.020, 0.16, mats.galv);
+            uBase.position.set(x, tier3Y1 + 0.26, z);
+            const uEarL = box(0.018, 0.10, 0.16, mats.galv);
+            uEarL.position.set(x - 0.071, tier3Y1 + 0.32, z);
+            const uEarR = box(0.018, 0.10, 0.16, mats.galv);
+            uEarR.position.set(x + 0.071, tier3Y1 + 0.32, z);
+            jacksGroup.add(uStem, uNut, uHandle, uBase, uEarL, uEarR);
           });
         });
-        // Diagonal silver bracing tubes at the base + mid height
-        framesGroup.add(
-          buildStrutBetween(new THREE.Vector3(xs[0] - 0.15, 0.30, 0.92), new THREE.Vector3(xs[3] + 0.15, 0.30, 0.92), 0.017, mats.galv),
-          buildStrutBetween(new THREE.Vector3(xs[0] - 0.20, 1.65, 0.88), new THREE.Vector3(xs[3] + 0.12, 0.92, 0.88), 0.017, mats.galv)
-        );
-        tagExplode(framesGroup, 0, -0.1, 0);
-        root.add(framesGroup);
+        tagExplode(jacksGroup, 0, 0.35, 0);
+        root.add(jacksGroup);
 
-        // 2. Galvanized Diagonal Cross-Braces (3 tiers tall across both X & Z bays!)
-        const bracesGroup = new THREE.Group();
-        const lifts = [[0.36, 1.24], [1.24, 2.13], [2.13, 3.02]];
-        // Across X bays on front, mid, rear rows
-        for (let i = 0; i < xs.length - 1; i++) {
-          zs.forEach((z) => {
-            lifts.forEach(([y0, y1]) => {
-              bracesGroup.add(
-                buildStrutBetween(new THREE.Vector3(xs[i], y0, z), new THREE.Vector3(xs[i + 1], y1, z), 0.014, mats.galvForged),
-                buildStrutBetween(new THREE.Vector3(xs[i + 1], y0, z), new THREE.Vector3(xs[i], y1, z), 0.014, mats.galvForged)
-              );
+        // 2. Standard Red Shorebrace Frame (Lower/Middle Tiers) — exact photo geometry
+        function addStandardFrame(z, y0, y1) {
+          const yLow = y0 + 0.22;
+          const yMid = y0 + (y1 - y0) * 0.62;
+          xs.forEach((x) => {
+            framesGroup.add(
+              buildStrutBetween(new THREE.Vector3(x, y0, z), new THREE.Vector3(x, y1, z), 0.025, mats.red)
+            );
+            [yLow + 0.04, y1 - 0.18].forEach((py) => {
+              const pin = box(0.055, 0.016, 0.016, mats.red);
+              pin.position.set(x + (x < 0 ? -0.025 : 0.025), py, z);
+              framesGroup.add(pin);
             });
           });
-        }
-        // Across Z bays on outer frames
-        xs.forEach((x) => {
-          lifts.forEach(([y0, y1]) => {
-            bracesGroup.add(
-              buildStrutBetween(new THREE.Vector3(x, y0, zs[0]), new THREE.Vector3(x, y1, zs[1]), 0.013, mats.galvForged),
-              buildStrutBetween(new THREE.Vector3(x, y1, zs[0]), new THREE.Vector3(x, y0, zs[1]), 0.013, mats.galvForged),
-              buildStrutBetween(new THREE.Vector3(x, y0, zs[1]), new THREE.Vector3(x, y1, zs[2]), 0.013, mats.galvForged),
-              buildStrutBetween(new THREE.Vector3(x, y1, zs[1]), new THREE.Vector3(x, y0, zs[2]), 0.013, mats.galvForged)
+          [yLow, yMid, y1 - 0.04].forEach((ry) => {
+            framesGroup.add(
+              buildStrutBetween(new THREE.Vector3(xs[0], ry, z), new THREE.Vector3(xs[1], ry, z), 0.019, mats.red)
             );
           });
-        });
-        tagExplode(bracesGroup, 0, 0, 0.45);
-        root.add(bracesGroup);
+          framesGroup.add(
+            buildStrutBetween(new THREE.Vector3(xs[0], yLow, z), new THREE.Vector3(xs[1], yMid, z), 0.014, mats.red),
+            buildStrutBetween(new THREE.Vector3(xs[1], yLow, z), new THREE.Vector3(xs[0], yMid, z), 0.014, mats.red)
+          );
+        }
 
-        // 3. Galvanized Twin-Channel Primary Girders + Dense Yellow H20 Grid
-        const deckForm = new THREE.Group();
+        // 3. Top Red Shorebrace Telescopic Frame with W-Truss Top Beam — exact photo geometry
+        function addTelescopicFrame(z, y0, y1) {
+          const yChord = y1 - 0.20;
+          const yTop = y1 - 0.03;
+          xs.forEach((x) => {
+            framesGroup.add(
+              buildStrutBetween(new THREE.Vector3(x, y0, z), new THREE.Vector3(x, y1, z), 0.025, mats.red)
+            );
+            const pin = box(0.06, 0.016, 0.016, mats.red);
+            pin.position.set(x + (x < 0 ? -0.028 : 0.028), yChord, z);
+            framesGroup.add(pin);
+          });
+          framesGroup.add(
+            buildStrutBetween(new THREE.Vector3(xs[0], yTop, z), new THREE.Vector3(xs[1], yTop, z), 0.019, mats.red),
+            buildStrutBetween(new THREE.Vector3(xs[0], yChord, z), new THREE.Vector3(xs[1], yChord, z), 0.017, mats.red)
+          );
+          const m1 = -halfX * 0.5, m2 = 0, m3 = halfX * 0.5;
+          framesGroup.add(
+            buildStrutBetween(new THREE.Vector3(xs[0], yTop, z), new THREE.Vector3(m1, yChord, z), 0.013, mats.red),
+            buildStrutBetween(new THREE.Vector3(m1, yChord, z), new THREE.Vector3(m2, yTop, z), 0.013, mats.red),
+            buildStrutBetween(new THREE.Vector3(m2, yTop, z), new THREE.Vector3(m3, yChord, z), 0.013, mats.red),
+            buildStrutBetween(new THREE.Vector3(m3, yChord, z), new THREE.Vector3(xs[1], yTop, z), 0.013, mats.red)
+          );
+        }
+
         zs.forEach((z) => {
-          [-0.032, 0.032].forEach((dz) => {
-            const steelBeam = box(3.45, 0.14, 0.045, mats.galvBeam);
-            steelBeam.position.set(0, topY + 0.21, z + dz);
-            deckForm.add(steelBeam);
+          addStandardFrame(z, tier1Y0, tier1Y1);
+          addStandardFrame(z, tier2Y0, tier2Y1);
+          addTelescopicFrame(z, tier3Y0, tier3Y1);
+        });
+        tagExplode(framesGroup, 0, 0, 0);
+        root.add(framesGroup);
+
+        // 4. Shorebrace Frame Connectors (Spigot sleeves) & Shorebrace Couplers
+        xs.forEach((x) => {
+          zs.forEach((z) => {
+            [tier1Y1, tier2Y1].forEach((cy) => {
+              const sleeve = cyl(0.032, 0.032, 0.18, mats.galv, 12);
+              sleeve.position.set(x, cy, z);
+              const holeT = cyl(0.010, 0.010, 0.068, mats.dark, 8);
+              holeT.rotation.x = Math.PI / 2;
+              holeT.position.set(x, cy + 0.048, z);
+              const holeB = cyl(0.010, 0.010, 0.068, mats.dark, 8);
+              holeB.rotation.x = Math.PI / 2;
+              holeB.position.set(x, cy - 0.048, z);
+              connectorsGroup.add(sleeve, holeT, holeB);
+            });
+            const coupler = new THREE.Group();
+            const cBody = box(0.088, 0.064, 0.082, mats.galv);
+            const cBolt = cyl(0.012, 0.012, 0.125, mats.chromeBolt, 8);
+            cBolt.rotation.z = Math.PI / 2;
+            cBolt.position.set(0.025, 0, 0.02);
+            coupler.add(cBody, cBolt);
+            coupler.position.set(x, tier3Y0 + 0.18, z);
+            connectorsGroup.add(coupler);
           });
         });
-        for (let i = 0; i < 14; i++) {
-          const bx = -1.62 + (i * 3.24) / 13;
-          const h20 = buildH20(2.22);
-          h20.rotation.y = Math.PI / 2;
-          h20.position.set(bx, topY + 0.38, 0);
-          deckForm.add(h20);
-        }
-        tagExplode(deckForm, 0, 0.45, 0);
-        root.add(deckForm);
+        tagExplode(connectorsGroup, 0.25, 0, 0);
+        root.add(connectorsGroup);
 
-        // 4. Cantilever Concrete Bridge Soffit Slab & Left Abutment Wall Context
-        const concreteDeck = new THREE.Group();
-        const soffit = box(3.65, 0.18, 2.35, mats.concrete);
-        soffit.position.set(-0.08, topY + 0.58, 0);
-        const abutment = box(0.28, topY + 0.65, 2.85, mats.concrete);
-        abutment.position.set(-2.22, (topY + 0.65) / 2, 0);
-        concreteDeck.add(soffit, abutment);
-        tagExplode(concreteDeck, 0, 0.85, 0);
-        root.add(concreteDeck);
+        // 5. Deep Royal Blue Cross Braces connecting front (+Z) & rear (-Z) on left & right sides (all 3 tiers)
+        const tiers = [[tier1Y0 + 0.22, tier1Y1 - 0.18], [tier2Y0 + 0.22, tier2Y1 - 0.18], [tier3Y0 + 0.18, tier3Y1 - 0.18]];
+        xs.forEach((x) => {
+          tiers.forEach(([yA, yB]) => {
+            const sx = x + (x < 0 ? -0.028 : 0.028);
+            bracesGroup.add(
+              buildStrutBetween(new THREE.Vector3(sx, yA, zs[0]), new THREE.Vector3(sx, yB, zs[1]), 0.014, mats.royalBlue),
+              buildStrutBetween(new THREE.Vector3(sx, yA, zs[1]), new THREE.Vector3(sx, yB, zs[0]), 0.014, mats.royalBlue)
+            );
+            const pin = cyl(0.011, 0.011, 0.048, mats.chromeBolt, 8);
+            pin.rotation.z = Math.PI / 2;
+            pin.position.set(sx, (yA + yB) / 2, 0);
+            bracesGroup.add(pin);
+          });
+        });
+        tagExplode(bracesGroup, 0.45, 0, 0);
+        root.add(bracesGroup);
 
-        return { root, part: 'Shore Brace Frame Galvanisé · Cadres galvanisés 3 niveaux + Croisillons galva + H20 jaunes + Tablier béton' };
+        return { root, part: 'Shorebrace Frame · 2 Cadres Rouges + Cadre Télescopique + Croisillons Bleus + Vérins U & Base' };
       }
 
       addConcretePad(root, 4.0, 3.2);
@@ -3355,6 +3705,11 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
         } else {
           btnVariant.innerHTML = '<i class="bi bi-circle"></i> <span>Réservoir</span>';
         }
+      } else if (id === 4) {
+        btnVariant.hidden = false;
+        btnVariant.innerHTML = ecoFormMode === 'column'
+          ? '<i class="bi bi-layout-three-columns"></i> <span>Mur ECO-Form</span>'
+          : '<i class="bi bi-box"></i> <span>Poteau ECO-Form</span>';
       } else if (id === 6) {
         btnVariant.hidden = false;
         btnVariant.innerHTML = techFormCatwalk
@@ -3406,17 +3761,20 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
       if (id === 18 && variFormMode === 'circular') {
         camera.position.set(3.95, 2.05, 4.15);
         controls.target.set(0, 0.85, 0);
+      } else if (id === 4 && ecoFormMode === 'column') {
+        camera.position.set(3.85, 3.35, 4.95);
+        controls.target.set(-0.12, 1.72, 0.25);
       } else if (id === 6) {
         const hSel = sizeSelect ? (parseFloat(sizeSelect.value.split('|')[1]) || 3.3) : 3.3;
-        const dist = hSel >= 3.0 ? 5.2 : (hSel >= 2.0 ? 4.4 : 3.1);
-        camera.position.set(dist * 0.72, hSel * 0.62 + 0.45, dist * 0.92);
-        controls.target.set(0, hSel * 0.48, 0.25);
+        const dist = hSel >= 3.0 ? 6.75 : (hSel >= 2.0 ? 5.5 : 3.6);
+        camera.position.set(dist * 0.68, hSel * 0.66 + 0.65, dist * 0.96);
+        controls.target.set(0, hSel * 0.55, 0.25);
       } else if (id === 7 && h20Mode === 'column') {
         camera.position.set(4.15, 3.45, 5.45);
         controls.target.set(0, 1.86, 0);
       } else if (id === 14 && shorebraceMode === 'frame') {
-        camera.position.set(4.85, 3.25, 5.95);
-        controls.target.set(-0.15, 1.82, 0);
+        camera.position.set(4.35, 3.85, 5.45);
+        controls.target.set(0, 2.28, 0);
       } else if (id === 21) {
         camera.position.set(4.95, 2.75, 5.65);
         controls.target.set(0, 1.25, 0);
@@ -3552,7 +3910,9 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
   if (btnVariant) {
     btnVariant.addEventListener('click', () => {
-      if (currentCatalogId === 6) {
+      if (currentCatalogId === 4) {
+        ecoFormMode = ecoFormMode === 'column' ? 'wall' : 'column';
+      } else if (currentCatalogId === 6) {
         techFormCatwalk = !techFormCatwalk;
       } else if (currentCatalogId === 7) {
         h20Mode = h20Mode === 'column' ? 'wall' : 'column';

@@ -1034,12 +1034,35 @@
     'Trépied Stabilisation': { en: 'Stabilizing Tripod', ar: 'حامل تثبيت ثلاثي' },
     'Vérin EN 1065': { en: 'EN 1065 Jack', ar: 'رافع EN 1065' },
     'Clame Rapide EFC': { en: 'Quick EFC Clamp', ar: 'مشبك سريع EFC' },
+    'Eco Coupler & Conti-Lock': { en: 'Eco Coupler & Conti-Lock', ar: 'مشبك Eco و Conti-Lock' },
+    'Tige DW16 + Plaques': { en: 'DW16 Tie Rod + Plates', ar: 'قضيب ربط DW16 + صفائح' },
+    "Console d'Accès + Plateforme": { en: 'Access Bracket + Platform', ar: 'حامل الوصول + المنصة' },
+    'Panneau ACROW Board': { en: 'ACROW Board Panel', ar: 'لوح ACROW Board' },
+    'Mur ECO-Form': { en: 'ECO-Form Wall', ar: 'جدار ECO-Form' },
+    'Poteau ECO-Form': { en: 'ECO-Form Column', ar: 'عمود ECO-Form' },
+    "Poteau ECO-Form 3.00 m · 4 Panneaux ACROW Board + Conti-Lock + Étais Doubles + Plateforme d'Accès": {
+      en: 'ECO-Form Column 3.00 m · 4 ACROW Board Panels + Conti-Lock + Double Props + Access Platform',
+      ar: 'عمود ECO-Form بارتفاع 3.00 م · 4 ألواح ACROW Board + Conti-Lock + دعائم مزدوجة + منصة وصول'
+    },
     'Anneau de Grutage': { en: 'Crane Lifting Hook', ar: 'حلقة رفع بالرافعة' },
     'Étai Tirant-Poussant': { en: 'Push-Pull Prop', ar: 'دعامة سحب ودفع' },
     'Clame Soldier U': { en: 'Soldier U-Clamp', ar: 'مشبك Soldier U' },
     'Verrou de Jonction': { en: 'Junction Lock', ar: 'قفل توصيل' },
     'Anneau Grutage 5T': { en: '5T Lifting Ring', ar: 'حلقة رفع 5 طن' },
     'Étai Lourd Raker': { en: 'Heavy Raker Prop', ar: 'دعامة مائلة ثقيلة' },
+    'TECH-Form Couplers': { en: 'TECH-Form Couplers', ar: 'مشابك TECH-Form' },
+    'Conti-Lock': { en: 'Conti-Lock', ar: 'Conti-Lock' },
+    'Double Base Plate': { en: 'Double Base Plate', ar: 'صفيحة قاعدة مزدوجة' },
+    'U-head jack': { en: 'U-head jack', ar: 'رافع رأس U' },
+    'Shorebrace Telescopic Frame': { en: 'Shorebrace Telescopic Frame', ar: 'إطار Shorebrace تلسكوبي' },
+    'Shorebrace Coupler': { en: 'Shorebrace Coupler', ar: 'مشبك Shorebrace' },
+    'Cross Brace': { en: 'Cross Brace', ar: 'دعامة متقاطعة' },
+    'Shorebrace Frame Connector': { en: 'Shorebrace Frame Connector', ar: 'موصل إطار Shorebrace' },
+    'Post Head Jack': { en: 'Post Head Jack', ar: 'رافع قاعدة' },
+    'Shorebrace Frame · 2 Cadres Rouges + Cadre Télescopique + Croisillons Bleus + Vérins U & Base': {
+      en: 'Shorebrace Frame · 2 Red Frames + Telescopic Frame + Blue Cross Braces + U-Head & Base Jacks',
+      ar: 'Shorebrace Frame · إطاران أحمران + إطار تلسكوبي + دعامات زرقاء + روافع U وقاعدة'
+    },
     'Clame TFC Alignement': { en: 'TFC Alignment Clamp', ar: 'مشبك محاذاة TFC' },
     'Tige DW16 + Écrous Ronds': { en: 'DW16 Tie Rod + Wing Nuts', ar: 'قضيب ربط DW16 + صواميل دائرية' },
     'Anneau de Levage': { en: 'Lifting Ring', ar: 'حلقة رفع' },
@@ -1238,17 +1261,17 @@
     }
 
     // Tech-Form dynamic part badges (js/acrow-3d-viewer.js)
-    m = trimmed.match(/^TFP Panneau Voile\s+(.+?)\s+·\s+Toile blanche ACROW \+ TFC \+ Étais PPS$/);
+    m = trimmed.match(/^TFP Panneau Voile\s+(.+?)\s+·\s+(?:Toile blanche ACROW \+ TFC|ACROW Board \+ Conti-Lock) \+ Étais PPS$/);
     if (m) {
       return lang === 'en'
-        ? `TFP Wall Panel ${m[1]} · ACROW White Sheet + TFC + PPS Props`
-        : `لوح جدار TFP ${m[1]} · لوح ACROW الأبيض + TFC + دعائم PPS`;
+        ? `TFP Wall Panel ${m[1]} · ACROW Board + Conti-Lock + PPS Props`
+        : `لوح جدار TFP ${m[1]} · ACROW Board + Conti-Lock + دعائم PPS`;
     }
-    m = trimmed.match(/^TFFP Compensation\s+(.+?)\s+·\s+Toile blanche ACROW \+ TFC \+ Étais PPS$/);
+    m = trimmed.match(/^TFFP Compensation\s+(.+?)\s+·\s+(?:Toile blanche ACROW \+ TFC|ACROW Board \+ Conti-Lock) \+ Étais PPS$/);
     if (m) {
       return lang === 'en'
-        ? `TFFP Filler Panel ${m[1]} · ACROW White Sheet + TFC + PPS Props`
-        : `لوح تعويض TFFP ${m[1]} · لوح ACROW الأبيض + TFC + دعائم PPS`;
+        ? `TFFP Filler Panel ${m[1]} · ACROW Board + Conti-Lock + PPS Props`
+        : `لوح تعويض TFFP ${m[1]} · ACROW Board + Conti-Lock + دعائم PPS`;
     }
     m = trimmed.match(/^TFIC Angle Intérieur\s+(.+?)\s+·\s+Voile en L \+ Étais PPS$/);
     if (m) {
