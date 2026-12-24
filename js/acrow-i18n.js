@@ -28,8 +28,8 @@
       ar: 'من النمذجة ثلاثية الأبعاد إلى إعادة التأهيل: <strong>5 أقسام خبرة متكاملة</strong> لتأمين مشاريعكم وتحسين أدائها وتسريع إنجازها.'
     },
     'products.sub': {
-      en: 'Explore our <strong>22 official engineering catalogs</strong>. Use the arrows or click any catalog to open it.',
-      ar: 'استكشفوا <strong>22 كتالوجاً هندسياً رسمياً</strong>. استخدموا الأسهم أو انقروا على أي كتالوج لفتحه.'
+      en: 'Explore our <strong>12 official engineering catalogs</strong>. Use the arrows or click any catalog to open it.',
+      ar: 'استكشفوا <strong>12 كتالوجاً هندسياً رسمياً</strong>. استخدموا الأسهم أو انقروا على أي كتالوج لفتحه.'
     },
     'contact.devisHint': {
       en: 'For a fast quote with calculation notes or layout drawings, you can also use our dedicated <a href="devis.html" class="text-danger fw-bold text-decoration-none">Online Quote Request <i class="bi bi-arrow-right"></i></a> page.',
@@ -89,7 +89,7 @@
     },
     'Demander un devis gratuit': { en: 'Request a Free Quote', ar: 'اطلب عرض سعر مجاني' },
     'Découvrir nos services': { en: 'Explore Our Services', ar: 'اكتشف خدماتنا' },
-    '22 Catalogues Produits': { en: '22 Product Catalogs', ar: '22 كتالوج للمنتجات' },
+    '12 Catalogues Produits': { en: '12 Product Catalogs', ar: '12 كتالوج للمنتجات' },
     'Modèles 3D': { en: '3D Models', ar: 'نماذج ثلاثية الأبعاد' },
     'Vidéos Projets en Cours': { en: 'Live Project Videos', ar: 'فيديوهات المشاريع الجارية' },
     'Découvrir': { en: 'Explore', ar: 'اكتشف' },
@@ -368,14 +368,12 @@
     },
 
     // --- Products / 3D Kiosk UI ---
-    'Bibliothèque Technique • 22 Catalogues': { en: 'Technical Library • 22 Catalogs', ar: 'المكتبة التقنية • 22 كتالوجاً' },
+    'Bibliothèque Technique • 12 Catalogues': { en: 'Technical Library • 12 Catalogs', ar: 'المكتبة التقنية • 12 كتالوجاً' },
     'Nos Produits': { en: 'Our Products', ar: 'منتجاتنا' },
-    'Tous (22)': { en: 'All (22)', ar: 'الكل (22)' },
+    'Tous (12)': { en: 'All (12)', ar: 'الكل (12)' },
     'Voiles & Murs (7)': { en: 'Walls & Shear Walls (7)', ar: 'الجدران (7)' },
-    'Dalles & Poutres (6)': { en: 'Slabs & Beams (6)', ar: 'الأسقف والكمرات (6)' },
-    'Poteaux (2)': { en: 'Columns (2)', ar: 'الأعمدة (2)' },
-    'Échafaudages (4)': { en: 'Scaffolding (4)', ar: 'السقالات (4)' },
-    'Étais (3)': { en: 'Props & Shores (3)', ar: 'الدعائم (3)' },
+    'Dalles & Poutres (2)': { en: 'Slabs & Beams (2)', ar: 'الأسقف والكمرات (2)' },
+    'Échafaudages (3)': { en: 'Scaffolding (3)', ar: 'السقالات (3)' },
     'Tout voir': { en: 'View all', ar: 'عرض الكل' },
     'Masquer la grille': { en: 'Hide grid', ar: 'إخفاء الشبكة' },
     'Feuilleter le catalogue 3D': { en: 'Browse 3D Catalog', ar: 'تصفح الكتالوج ثلاثي الأبعاد' },
@@ -832,7 +830,7 @@
       en: 'ACROW DZ — Sales, rental, and engineering studies for formwork and scaffolding equipment in Algeria. Reliable, safe solutions for construction and industry.',
       ar: 'ACROW DZ — بيع وتأجير ودراسات تقنية لمعدات القوالب والسقالات في الجزائر. حلول موثوقة وآمنة للبناء والصناعة.'
     },
-    'Produits (22)': { en: 'Products (22)', ar: 'المنتجات (22)' },
+    'Produits (12)': { en: 'Products (12)', ar: 'المنتجات (12)' },
     'Coordonnées': { en: 'Contact Info', ar: 'معلومات الاتصال' },
     '© 2012 – 2026 ACROW DZ — Tous droits réservés.': {
       en: '© 2012 – 2026 ACROW DZ — All rights reserved.',
@@ -980,10 +978,24 @@
     'Email commercial :': { en: 'Sales email:', ar: 'البريد التجاري:' },
     'Échanger sur WhatsApp': { en: 'Chat on WhatsApp', ar: 'تواصل عبر واتساب' },
     'Catalogues Techniques': { en: 'Technical Catalogs', ar: 'الكتالوجات التقنية' },
-    'Consultez nos 22 manuels officiels en version numérique E-Book haute définition avec plans de montage.': {
-      en: 'Browse our 22 official manuals as HD digital E-Books with assembly drawings.',
-      ar: 'تصفحوا 22 دليلاً رسمياً بصيغة كتاب رقمي عالي الدقة مع مخططات التركيب.'
+    'Consultez nos 12 manuels officiels en version numérique E-Book haute définition avec plans de montage.': {
+      en: 'Browse our 12 official manuals as HD digital E-Books with assembly drawings.',
+      ar: 'تصفحوا 12 دليلاً رسمياً بصيغة كتاب رقمي عالي الدقة مع مخططات التركيب.'
     },
+    'ACROW Shorebrace Table Form': { en: 'ACROW Shorebrace Table Form', ar: 'ACROW Shorebrace — طاولات القوالب' },
+    'ACROW Tube & Collier': { en: 'ACROW Tube & Coupler', ar: 'ACROW — نظام الأنابيب والمشابك' },
+    'Système traditionnel tube acier Ø 48.3 mm et colliers forgés pour géométries complexes': {
+      en: 'Traditional Ø 48.3 mm steel tube and drop-forged coupler system for complex geometries',
+      ar: 'نظام تقليدي من الأنابيب الفولاذية Ø 48.3 مم والمشابك المطروقة للأشكال المعقدة'
+    },
+    'Tube & Collier': { en: 'Tube & Coupler', ar: 'أنابيب ومشابك' },
+    'EN 74 · EN 12811': { en: 'EN 74 · EN 12811', ar: 'EN 74 · EN 12811' },
+    'Tube': { en: 'Tube', ar: 'الأنبوب' },
+    'Acier galvanisé Ø 48.3 mm': { en: 'Ø 48.3 mm galvanized steel', ar: 'فولاذ مجلفن Ø 48.3 مم' },
+    'Colliers': { en: 'Couplers', ar: 'المشابك' },
+    'Orthogonaux & orientables EN 74': { en: 'EN 74 right-angle & swivel', ar: 'مشابك متعامدة ودوارة EN 74' },
+    'Adaptation totale aux ouvrages complexes': { en: 'Full adaptation to complex structures', ar: 'تكيف تام مع المنشآت المعقدة' },
+    'Chantiers industriels & maintenance': { en: 'Industrial sites & maintenance', ar: 'المواقع الصناعية والصيانة' },
     'Ouvrir la bibliothèque E-Books': { en: 'Open E-Book Library', ar: 'فتح مكتبة الكتب الرقمية' },
     'Poteau V.M.C': { en: 'V.M.C Column', ar: 'عمود V.M.C' },
     'Étai Alu-Prop': { en: 'Alu-Prop Shore', ar: 'دعامة ألومنيوم' },
@@ -994,6 +1006,8 @@
     'NUROL Construction': { en: 'NUROL Construction', ar: 'NUROL للإنشاءات' },
     'SEROR / SNTF': { en: 'SEROR / SNTF', ar: 'SEROR / SNTF' },
     'Combishore 200 kN': { en: 'Combishore 200 kN', ar: 'Combishore 200 kN' },
+    'Big Steel Panel': { en: 'Big Steel Panel', ar: 'Big Steel Panel' },
+    'One-Side': { en: 'One-Side', ar: 'One-Side' },
 
     // --- Inline 3D Viewer (acrow-3d-viewer.js) ---
     'Accessoires :': { en: 'Accessories:', ar: 'الملحقات:' },

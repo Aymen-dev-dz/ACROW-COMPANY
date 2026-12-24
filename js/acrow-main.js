@@ -433,1370 +433,391 @@
 
 
         const ACROW_CATALOGS = [
-
-
-
           {
-
-
-
-            id: 1,
-
-
-
-            title: "ACROW General Product Range",
-
-
-
-            sub: "Catalogue d'ensemble des solutions de coffrage et d'échafaudage ACROW",
-
-
-
-            category: "general",
-
-
-
-            categoryName: "Catalogue Général",
-
-
-
-            pdf: "pdf/acrow-product-range.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-product-range-cover.webp",
-
-
-
-            norm: "ISO 9001 · EN 12812",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-layers-fill", label: "Gamme", val: "Coffrage & Échafaudage" },
-
-
-
-              { icon: "bi-shield-check", label: "Norme", val: "Certifié ISO & EN" },
-
-
-
-              { icon: "bi-buildings", label: "Production", val: "Usine 10 000 m²" },
-
-
-
-              { icon: "bi-truck", label: "Livraison", val: "58 Wilayas en direct" }
-
-
-
-            ]
-
-
-
-          },
-
-
-
-          {
-
-
-
-            id: 2,
-
-
-
-            title: "ACROW AluDeck Slab System",
-
-
-
-            sub: "Système de coffrage manuportable en aluminium pour dalles et poutres",
-
-
-
-            category: "slabs",
-
-
-
-            categoryName: "Dalles & Poutres",
-
-
-
-            pdf: "pdf/acrow-aludeck-slab-system.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-aludeck-slab-system-cover.webp",
-
-
-
-            norm: "EN 12812 · Sécurité Sol",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-hammer", label: "Matériau", val: "Aluminium haute rigidité" },
-
-
-
-              { icon: "bi-arrows-expand", label: "Capacité", val: "Dalles jusqu'à 100 cm" },
-
-
-
-              { icon: "bi-lightning-charge-fill", label: "Décoffrage", val: "Tête précoce rapide" },
-
-
-
-              { icon: "bi-shield-check", label: "Sécurité", val: "100% monté depuis le sol" }
-
-
-
-            ]
-
-
-
-          },
-
-
-
-          {
-
-
-
-            id: 3,
-
-
-
-            title: "ACROW Flex Slab System",
-
-
-
-            sub: "Coffrage modulable à poutrelles bois H-20 pour dalles et géométries libres",
-
-
-
-            category: "slabs",
-
-
-
-            categoryName: "Dalles & Poutres",
-
-
-
-            pdf: "pdf/acrow-flex-slab-system.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-flex-slab-system-cover.webp",
-
-
-
-            norm: "EN 13377 · Bois H20",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-bounding-box-circles", label: "Poutrelles", val: "H20 bois certifiées" },
-
-
-
-              { icon: "bi-bezier2", label: "Flexibilité", val: "Formes libres & retombées" },
-
-
-
-              { icon: "bi-gem", label: "Finition", val: "Béton apparent architectural" },
-
-
-
-              { icon: "bi-arrow-down-up", label: "Étaiement", val: "Étais légers & tours lourdes" }
-
-
-
-            ]
-
-
-
-          },
-
-
-
-          {
-
-
-
-            id: 4,
-
-
-
-            title: "ACROW Eco-Form Panels",
-
-
-
-            sub: "Coffrage manuportable cadre acier avec contreplaqué bouleau haute longévité",
-
-
-
-            category: "walls",
-
-
-
-            categoryName: "Voiles & Murs",
-
-
-
-            pdf: "pdf/acrow-eco-form.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-eco-form-cover.jpg",
-
-
-
-            norm: "Pression 50 kN/m²",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-person-arms-up", label: "Manutention", val: "Manuportable sans grue" },
-
-
-
-              { icon: "bi-speedometer2", label: "Pression max", val: "50 kN/m² béton frais" },
-
-
-
-              { icon: "bi-shield-fill", label: "Cadre", val: "Acier galvanisé rigide" },
-
-
-
-              { icon: "bi-layers", label: "Contreplaqué", val: "Bouleau filmé 15 mm" }
-
-
-
-            ]
-
-
-
-          },
-
-
-
-          {
-
-
-
-            id: 5,
-
-
-
-            title: "ACROW Big Steel Panel",
-
-
-
-            sub: "Panneaux de coffrage grande surface tout acier pour infrastructures lourdes",
-
-
-
-            category: "walls",
-
-
-
-            categoryName: "Voiles Lourds",
-
-
-
-            pdf: "pdf/acrow-big-steel-panel.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-big-steel-panel-cover.webp",
-
-
-
-            norm: "Pression 80 kN/m²",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-fullscreen", label: "Grand format", val: "Panneaux jusqu'à 6x2.4 m" },
-
-
-
-              { icon: "bi-speedometer", label: "Pression", val: "80 kN/m² très haute résistance" },
-
-
-
-              { icon: "bi-building-gear", label: "Usage", val: "Grands ouvrages & barrages" },
-
-
-
-              { icon: "bi-award", label: "Durabilité", val: "Acier structuré 300+ réemplois" }
-
-
-
-            ]
-
-
-
-          },
-
-
-
-          {
-
-
-
-            id: 6,
-
-
-
-            title: "ACROW TECH-Form Panels",
-
-
-
-            sub: "Système de coffrage universel léger manuportable pour voiles, colonnes et semelles",
-
-
-
-            category: "walls",
-
-
-
-            categoryName: "Voiles & Murs",
-
-
-
-            pdf: "pdf/acrow-tech-form.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-tech-form-cover.jpg",
-
-
-
-            norm: "Conforme EN 12812",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-wrench", label: "Polyvalence", val: "Voiles, colonnes & semelles" },
-
-
-
-              { icon: "bi-feather", label: "Poids", val: "Facilement manuportable" },
-
-
-
-              { icon: "bi-sliders", label: "Modulation", val: "Multiples largeurs standards" },
-
-
-
-              { icon: "bi-check-all", label: "Accessoires", val: "Verrous & tiges rapides" }
-
-
-
-            ]
-
-
-
-          },
-
-
-
-          {
-
-
-
-            id: 7,
-
-
-
-            title: "ACROW Dynamic H-20",
-
-
-
-            sub: "Coffrage de voiles à poutrelles H20 et filières acier pour hauteurs exceptionnelles",
-
-
-
-            category: "walls",
-
-
-
-            categoryName: "Voiles & Murs",
-
-
-
-            pdf: "pdf/acrow-h20-wall-soldier.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-h20-wall-soldier-cover.jpg",
-
-
-
-            norm: "Pression jusqu'à 90 kN/m²",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-arrow-up-right", label: "Hauteur", val: "Jusqu'à 12 mètres d'un seul jet" },
-
-
-
-              { icon: "bi-speedometer2", label: "Pression", val: "Calibrable 50 à 90 kN/m²" },
-
-
-
-              { icon: "bi-tree", label: "Poutrelles", val: "H20 bois d'ingénierie" },
-
-
-
-              { icon: "bi-shield-check", label: "Filières", val: "Soldier acier haute inertie" }
-
-
-
-            ]
-
-
-
-          },
-
-
-
-          {
-
-
-
-            id: 8,
-
-
-
-            title: "ACROW One-Side Shutter",
-
-
-
-            sub: "Cadres de butonnage unilatéral pour voiles contre terre et parois berlinoises",
-
-
-
-            category: "walls",
-
-
-
-            categoryName: "Coffrage Unilatéral",
-
-
-
-            pdf: "pdf/acrow-one-side-shutter.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-one-side-shutter-cover.webp",
-
-
-
-            norm: "Reprise d'effort sans tirant",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-sign-stop", label: "Type", val: "Coffrage unilatéral sans tirant" },
-
-
-
-              { icon: "bi-arrow-up", label: "Hauteur", val: "Jusqu'à 8.5 m sans grue spéciale" },
-
-
-
-              { icon: "bi-triangle", label: "Cadres", val: "Triangulation lourde rigide" },
-
-
-
-              { icon: "bi-cone-striped", label: "Chantier", val: "Sous-sols & parois moulées" }
-
-
-
-            ]
-
-
-
-          },
-
-
-
-          {
-
-
-
-            id: 9,
-
-
-
-            title: "ACROW V.M.C Column System",
-
-
-
-            sub: "Coffrage de poteaux modulables à section variable par système de moulin à vent",
-
-
-
-            category: "columns",
-
-
-
-            categoryName: "Poteaux & Colonnes",
-
-
-
-            pdf: "pdf/acrow-vmc-column-system.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-vmc-column-system-cover.webp",
-
-
-
-            norm: "Pression 70 kN/m²",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-aspect-ratio", label: "Sections", val: "10×10 cm à 70×70 cm (extensible)" },
-
-
-
-              { icon: "bi-lightning", label: "Réglage", val: "Par pas de 5 cm sans outillage" },
-
-
-
-              { icon: "bi-shield-shaded", label: "Finitions", val: "ACROW Board haute durabilité" },
-
-
-
-              { icon: "bi-safe", label: "Sécurité", val: "Plateforme de bétonnage intégrée" }
-
-
-
-            ]
-
-
-
-          },
-
-
-
-          {
-
-
-
-            id: 10,
-
-
-
-            title: "ACROW Circular Column",
-
-
-
-            sub: "Coffrage métallique cylindrique en deux demi-coquilles pour fûts parfaits",
-
-
-
-            category: "columns",
-
-
-
-            categoryName: "Poteaux Circulaires",
-
-
-
-            pdf: "pdf/acrow-circular-column.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-circular-column-cover.webp",
-
-
-
-            norm: "Pression béton 100 kN/m²",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-circle", label: "Diamètres", val: "Ø 250 mm jusqu'à Ø 1500 mm" },
-
-
-
-              { icon: "bi-stars", label: "Aspect", val: "Béton brut glacé sans défaut" },
-
-
-
-              { icon: "bi-lock", label: "Fermeture", val: "Boulons rapides ou grenouillères" },
-
-
-
-              { icon: "bi-arrow-repeat", label: "Rotation", val: "Décoffrage en 5 minutes" }
-
-
-
-            ]
-
-
-
-          },
-
-
-
-          {
-
-
-
-            id: 11,
-
-
-
-            title: "ACROW Cup-Lock Scaffolding",
-
-
-
-            sub: "Système universel d'échafaudage et d'étaiement à verrouillage par coupelle",
-
-
-
-            category: "scaffolding",
-
-
-
-            categoryName: "Échafaudage & Étaiement",
-
-
-
-            pdf: "pdf/acrow-cup-lock-system.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-cup-lock-system-cover.webp",
-
-
-
-            norm: "EN 12810 · EN 12811",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-diagram-3", label: "Nœud", val: "Jusqu'à 4 pièces par coupelle" },
-
-
-
-              { icon: "bi-clock", label: "Rapidité", val: "Montage 3x plus rapide que tube" },
-
-
-
-              { icon: "bi-hammer", label: "Outil", val: "Simple coup de marteau requis" },
-
-
-
-              { icon: "bi-shield-check", label: "Usage", val: "Façade, tour d'étaiement & accès" }
-
-
-
-            ]
-
-
-
-          },
-
-
-
-          {
-
-
-
-            id: 12,
-
-
-
-            title: "ACROW Ring-Lock Shoring",
-
-
-
-            sub: "Échafaudage multidirectionnel à disque rosace 8 directions pour géométries complexes",
-
-
-
-            category: "scaffolding",
-
-
-
-            categoryName: "Échafaudage Rosace",
-
-
-
-            pdf: "pdf/acrow-ring-lock-system.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-ring-lock-system-cover.webp",
-
-
-
-            norm: "EN 12810 · EN 12811",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-asterisk", label: "Rosace", val: "8 connexions à 360 degrés" },
-
-
-
-              { icon: "bi-speedometer2", label: "Capacité", val: "28 à 100 kN/montant (St.52)" },
-
-
-
-              { icon: "bi-shield-lock", label: "Sécurité", val: "Garde-corps montage définitif" },
-
-
-
-              { icon: "bi-building", label: "Applications", val: "BTP, industrie & monuments" }
-
-
-
-            ]
-
-
-
-          },
-
-
-
-          {
-
-
-
-            id: 13,
-
-
-
-            title: "ACROW Combishore System",
-
-
-
-            sub: "Tours d'étaiement ultra-lourdes en profilés acier tubulaires pour charges exceptionnelles",
-
-
-
-            category: "scaffolding",
-
-
-
-            categoryName: "Étaiement Haute Charge",
-
-
-
-            pdf: "pdf/acrow-combishore-system.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-combishore-system-cover.webp",
-
-
-
-            norm: "Charge admissible 260 kN/pied",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-box", label: "Capacité", val: "Jusqu'à 260 kN/pied (HD)" },
-
-
-
-              { icon: "bi-arrows-vertical", label: "Vérin pivot", val: "Inclinaison réglable 0–15°" },
-
-
-
-              { icon: "bi-link-45deg", label: "Assemblage", val: "Croisillons rigides clavetés" },
-
-
-
-              { icon: "bi-signpost-split", label: "Cible", val: "Tabliers de ponts & viaducs" }
-
-
-
-            ]
-
-
-
-          },
-
-
-
-          {
-
-
-
-            id: 14,
-
-
-
-            title: "ACROW Shorebrace Frame",
-
-
-
-            sub: "Tables coffrantes pré-assemblées pour coulage rapide et répétitif de dalles",
-
-
-
-            category: "slabs",
-
-
-
-            categoryName: "Tables Coffrantes",
-
-
-
-            pdf: "pdf/acrow-shorebrace-table-form.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-shorebrace-table-form-cover.jpg",
-
-
-
-            norm: "EN 12812 · Gain cadence",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-grid-3x3", label: "Surface", val: "Tables jusqu'à 30 m² par module" },
-
-
-
-              { icon: "bi-arrow-left-right", label: "Déplacement", val: "Chariot ou fourche de grue" },
-
-
-
-              { icon: "bi-stopwatch", label: "Productivité", val: "Cycle d'étage réduit à 3 jours" },
-
-
-
-              { icon: "bi-shield-check", label: "Sécurité", val: "Garde-corps périphériques intégrés" }
-
-
-
-            ]
-
-
-
-          },
-
-
-
-          {
-
-
-
-            id: 15,
-
-
-
-            title: "ACROW Bridge Table Form",
-
-
-
-            sub: "Système spécialisé de coffrage de tabliers et encorbellements d'ouvrages d'art",
-
-
-
-            category: "slabs",
-
-
-
-            categoryName: "Ponts & Ouvrages d'Art",
-
-
-
-            pdf: "pdf/acrow-bridge-table-form.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-bridge-table-form-cover.webp",
-
-
-
-            norm: "Conforme Eurocodes Génie Civil",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-water", label: "Génie Civil", val: "Tabliers, corniches & poutres" },
-
-
-
-              { icon: "bi-bezier", label: "Profil", val: "Adaptation aux dévers et courbures" },
-
-
-
-              { icon: "bi-truck-flatbed", label: "Transmutation", val: "Avancement sur rails ou roues" },
-
-
-
-              { icon: "bi-check2-circle", label: "Rigidité", val: "Flèche calculée au millimètre" }
-
-
-
-            ]
-
-
-
-          },
-
-
-
-          {
-
-
-
-            id: 16,
-
-
-
-            title: "ACROW Prop Table Form",
-
-
-
-            sub: "Tables volantes avec étais télescopiques incorporés pour bâtiments tertiaires et logements",
-
-
-
-            category: "slabs",
-
-
-
-            categoryName: "Tables Coffrantes",
-
-
-
-            pdf: "pdf/acrow-prop-table-form.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-prop-table-form-cover.webp",
-
-
-
-            norm: "EN 1065 / EN 12812",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-arrows-angle-expand", label: "Modularité", val: "Étais repliables au transfert" },
-
-
-
-              { icon: "bi-lightning-charge", label: "Transfert", val: "Translation sans démontage" },
-
-
-
-              { icon: "bi-house-check", label: "Projets", val: "Tours de logements & bureaux" },
-
-
-
-              { icon: "bi-cash-coin", label: "Économie", val: "Moins de main d'œuvre requise" }
-
-
-
-            ]
-
-
-
-          },
-
-
-
-          {
-
-
-
-            id: 17,
-
-
-
-            title: "ACROW Heavy Frame System",
-
-
-
-            sub: "Système d'échafaudage à cadres fermés haute robustesse pour ravalement et maçonnerie",
-
-
-
-            category: "scaffolding",
-
-
-
-            categoryName: "Échafaudage à Cadres",
-
-
-
-            pdf: "pdf/acrow-frame-system.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-frame-system-cover.webp",
-
-
-
-            norm: "EN 12810 Classe 4",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-door-closed", label: "Cadre", val: "Portique en acier galvanisé" },
-
-
-
-              { icon: "bi-people", label: "Confort", val: "Planchers antidérapants 0.73 m" },
-
-
-
-              { icon: "bi-speedometer", label: "Vitesse", val: "Enclenchement immédiat" },
-
-
-
-              { icon: "bi-shield", label: "Garde-corps", val: "Montage sécurité totale" }
-
-
-
-            ]
-
-
-
-          },
-
-
-
-          {
-
-
-
-            id: 18,
-
-
-
-            title: "ACROW Vari-Form Advance",
-
-
-
-            sub: "Coffrage flexible à poutrelles et tendeurs pour voiles à courbure et géométries polygonales",
-
-
-
-            category: "walls",
-
-
-
-            categoryName: "Voiles & Poteaux",
-
-
-
-            pdf: "pdf/acrow-vari-form-system.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-vari-form-system-cover.jpg",
-
-
-
-            norm: "Pression 60 kN/m²",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-sliders2", label: "Ajustable", val: "Tendeurs mécaniques gradués" },
-
-
-
-              { icon: "bi-slash-circle", label: "Courbures", val: "Ø min. 3,00 m (Advance) / 3,50 m" },
-
-
-
-              { icon: "bi-tools", label: "Simplicité", val: "Pas besoin de coffrage bois perdu" },
-
-
-
-              { icon: "bi-building-check", label: "Béton", val: "Finition architecturale lisse" }
-
-
-
-            ]
-
-
-
-          },
-
-
-
-          {
-
-
-
-            id: 19,
-
-
-
-            title: "ACROW Aluminum Prop",
-
-
-
-            sub: "Étais télescopiques en aluminium haute résistance et légèreté exemplaire",
-
-
-
-            category: "props",
-
-
-
-            categoryName: "Étais Aluminium",
-
-
-
-            pdf: "pdf/acrow-alu-prop.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-alu-prop-cover.webp",
-
-
-
-            norm: "Capacité jusqu'à 90 kN",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-feather", label: "Poids", val: "50% plus léger que l'acier" },
-
-
-
-              { icon: "bi-speedometer2", label: "Charge", val: "Jusqu'à 90 kN admissible" },
-
-
-
-              { icon: "bi-sliders", label: "Extension", val: "Réglage fin filetage protégé" },
-
-
-
-              { icon: "bi-person-check", label: "Manutention", val: "Portage aisé par 1 seul homme" }
-
-
-
-            ]
-
-
-
-          },
-
-
-
-          {
-
-
-
-            id: 20,
-
-
-
-            title: "ACROW European Steel Prop",
-
-
-
-            sub: "Étais métalliques télescopiques certifiés norme européenne EN 1065",
-
-
-
-            category: "props",
-
-
-
-            categoryName: "Étais Métalliques",
-
-
-
-            pdf: "pdf/acrow-european-prop.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-european-prop-cover.webp",
-
-
-
-            norm: "Conforme Norme EN 1065",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-patch-check", label: "Norme", val: "EN 1065 Classes B, D & E" },
-
-
-
-              { icon: "bi-shield-lock", label: "Sécurité", val: "Anti-déboîtement & anti-pincement" },
-
-
-
-              { icon: "bi-paint-bucket", label: "Finition", val: "Galvanisation ou laquage rouge" },
-
-
-
-              { icon: "bi-box-seam", label: "Parc", val: "Grand stock disponible à Alger" }
-
-
-
-            ]
-
-
-
-          },
-
-
-
-          {
-
-
-
-            id: 21,
-
-
-
-            title: "ACROW Tunnel Form",
-
-
-
-            sub: "Coffrage tunnel acier pour coulage simultané des voiles et dalles à cadence industrielle",
-
-
-
-            category: "slabs",
-
-
-
-            categoryName: "Coffrage Tunnel",
-
-
-
-            pdf: "pdf/acrow-product-range.pdf",
-
-
-
-            cover: "assets/images/ebook-covers/acrow-tunnel-form-cover.jpg",
-
-
-
-            norm: "Cycle 24h · Acier Haute Cadence",
-
-
-
-            specs: [
-
-
-
-              { icon: "bi-layers-half", label: "Monolithique", val: "Voiles + dalles coulés en 1 passe" },
-
-
-
-              { icon: "bi-lightning-charge", label: "Cadence", val: "Cycle journalier (24h par cellule)" },
-
-
-
-              { icon: "bi-arrows-expand", label: "Réglage", val: "Étais tirant-poussant intégrés" },
-
-
-
-              { icon: "bi-buildings", label: "Usage", val: "Logements, hôtels & génie civil" }
-
-
-
-            ]
-
-
-
+                    "id": 4,
+                    "title": "ACROW Eco-Form Panels",
+                    "sub": "Coffrage manuportable cadre acier avec contreplaqué bouleau haute longévité",
+                    "category": "walls",
+                    "categoryName": "Voiles & Murs",
+                    "pdf": "pdf/acrow-eco-form.pdf",
+                    "cover": "assets/images/ebook-covers/acrow-eco-form-cover.webp",
+                    "norm": "Pression 50 kN/m²",
+                    "specs": [
+                              {
+                                        "icon": "bi-person-arms-up",
+                                        "label": "Manutention",
+                                        "val": "Manuportable sans grue"
+                              },
+                              {
+                                        "icon": "bi-speedometer2",
+                                        "label": "Pression max",
+                                        "val": "50 kN/m² béton frais"
+                              },
+                              {
+                                        "icon": "bi-grid-3x3-gap",
+                                        "label": "Cadre",
+                                        "val": "Acier galvanisé rigide"
+                              },
+                              {
+                                        "icon": "bi-layers",
+                                        "label": "Contreplaqué",
+                                        "val": "Bouleau filmé 15 mm"
+                              }
+                    ]
           },
           {
-            id: 22,
-            title: "ACROW Crane Climbing System",
-            sub: "Consoles grimpantes de coffrage pour noyaux, silos, piles de ponts et tours de grande hauteur",
-            category: "walls",
-            categoryName: "Coffrage Grimpant",
-            pdf: "pdf/acrow-crane-climbing-system.pdf",
-            cover: "assets/images/ebook-covers/acrow-crane-climbing-system-cover.jpg",
-            norm: "EN 12812 · Sécurité 3 Niveaux",
-            specs: [
-              { icon: "bi-building-up", label: "Ouvrages", val: "Noyaux, piles & tours IGH" },
-              { icon: "bi-layers-half", label: "Plateformes", val: "3 niveaux + échelles d'accès" },
-              { icon: "bi-diagram-3", label: "Ancrage", val: "Consoles triangulées CB" },
-              { icon: "bi-shield-check", label: "Sécurité", val: "Garde-corps & trappes intégrées" }
-            ]
+                    "id": 5,
+                    "title": "ACROW Big Steel Panel",
+                    "sub": "Panneaux de coffrage grande surface tout acier pour infrastructures lourdes",
+                    "category": "walls",
+                    "categoryName": "Voiles Lourds",
+                    "pdf": "pdf/acrow-big-steel-panel.pdf",
+                    "cover": "assets/images/ebook-covers/acrow-big-steel-panel-cover.webp",
+                    "norm": "Pression 80 kN/m²",
+                    "specs": [
+                              {
+                                        "icon": "bi-aspect-ratio",
+                                        "label": "Grand format",
+                                        "val": "Panneaux jusqu'à 6x2.4 m"
+                              },
+                              {
+                                        "icon": "bi-speedometer2",
+                                        "label": "Pression",
+                                        "val": "80 kN/m² très haute résistance"
+                              },
+                              {
+                                        "icon": "bi-water",
+                                        "label": "Usage",
+                                        "val": "Grands ouvrages & barrages"
+                              },
+                              {
+                                        "icon": "bi-recycle",
+                                        "label": "Durabilité",
+                                        "val": "Acier structuré 300+ réemplois"
+                              }
+                    ]
+          },
+          {
+                    "id": 6,
+                    "title": "ACROW TECH-Form Panels",
+                    "sub": "Système de coffrage universel léger manuportable pour voiles, colonnes et semelles",
+                    "category": "walls",
+                    "categoryName": "Voiles & Murs",
+                    "pdf": "pdf/acrow-tech-form.pdf",
+                    "cover": "assets/images/ebook-covers/acrow-tech-form-cover.webp",
+                    "norm": "Conforme EN 12812",
+                    "specs": [
+                              {
+                                        "icon": "bi-boxes",
+                                        "label": "Polyvalence",
+                                        "val": "Voiles, colonnes & semelles"
+                              },
+                              {
+                                        "icon": "bi-feather",
+                                        "label": "Poids",
+                                        "val": "Facilement manuportable"
+                              },
+                              {
+                                        "icon": "bi-grid-1x2",
+                                        "label": "Modulation",
+                                        "val": "Multiples largeurs standards"
+                              },
+                              {
+                                        "icon": "bi-check-all",
+                                        "label": "Accessoires",
+                                        "val": "Verrous & tiges rapides"
+                              }
+                    ]
+          },
+          {
+                    "id": 7,
+                    "title": "ACROW Dynamic H-20",
+                    "sub": "Coffrage de voiles à poutrelles H20 et filières acier pour hauteurs exceptionnelles",
+                    "category": "walls",
+                    "categoryName": "Voiles & Murs",
+                    "pdf": "pdf/acrow-h20-wall-soldier.pdf",
+                    "cover": "assets/images/ebook-covers/acrow-h20-wall-soldier-cover.webp",
+                    "norm": "Pression jusqu'à 90 kN/m²",
+                    "specs": [
+                              {
+                                        "icon": "bi-arrows-vertical",
+                                        "label": "Hauteur",
+                                        "val": "Jusqu'à 12 mètres d'un seul jet"
+                              },
+                              {
+                                        "icon": "bi-speedometer2",
+                                        "label": "Pression",
+                                        "val": "Calibrable 50 à 90 kN/m²"
+                              },
+                              {
+                                        "icon": "bi-bounding-box",
+                                        "label": "Poutrelles",
+                                        "val": "H20 bois d'ingénierie"
+                              },
+                              {
+                                        "icon": "bi-diagram-3",
+                                        "label": "Filières",
+                                        "val": "Soldier acier haute inertie"
+                              }
+                    ]
+          },
+          {
+                    "id": 8,
+                    "title": "ACROW One-Side Shutter",
+                    "sub": "Cadres de butonnage unilatéral pour voiles contre terre et parois berlinoises",
+                    "category": "walls",
+                    "categoryName": "Coffrage Unilatéral",
+                    "pdf": "pdf/acrow-one-side-shutter.pdf",
+                    "cover": "assets/images/ebook-covers/acrow-one-side-shutter-cover.webp",
+                    "norm": "Reprise d'effort sans tirant",
+                    "specs": [
+                              {
+                                        "icon": "bi-caret-right-square",
+                                        "label": "Type",
+                                        "val": "Coffrage unilatéral sans tirant"
+                              },
+                              {
+                                        "icon": "bi-arrows-vertical",
+                                        "label": "Hauteur",
+                                        "val": "Jusqu'à 8.5 m sans grue spéciale"
+                              },
+                              {
+                                        "icon": "bi-triangle-half",
+                                        "label": "Cadres",
+                                        "val": "Triangulation lourde rigide"
+                              },
+                              {
+                                        "icon": "bi-bricks",
+                                        "label": "Chantier",
+                                        "val": "Sous-sols & parois moulées"
+                              }
+                    ]
+          },
+          {
+                    "id": 18,
+                    "title": "ACROW Vari-Form Advance",
+                    "sub": "Coffrage flexible à poutrelles et tendeurs pour voiles à courbure et géométries polygonales",
+                    "category": "walls",
+                    "categoryName": "Voiles & Poteaux",
+                    "pdf": "pdf/acrow-vari-form-system.pdf",
+                    "cover": "assets/images/ebook-covers/acrow-vari-form-system-cover.webp",
+                    "norm": "Pression 60 kN/m²",
+                    "specs": [
+                              {
+                                        "icon": "bi-gear",
+                                        "label": "Ajustable",
+                                        "val": "Tendeurs mécaniques gradués"
+                              },
+                              {
+                                        "icon": "bi-slash-circle",
+                                        "label": "Courbures",
+                                        "val": "Ø min. 3,00 m (Advance) / 3,50 m"
+                              },
+                              {
+                                        "icon": "bi-check-lg",
+                                        "label": "Simplicité",
+                                        "val": "Pas besoin de coffrage bois perdu"
+                              },
+                              {
+                                        "icon": "bi-water",
+                                        "label": "Béton",
+                                        "val": "Finition architecturale lisse"
+                              }
+                    ]
+          },
+          {
+                    "id": 22,
+                    "title": "ACROW Crane Climbing System",
+                    "sub": "Consoles grimpantes de coffrage pour noyaux, silos, piles de ponts et tours de grande hauteur",
+                    "category": "walls",
+                    "categoryName": "Coffrage Grimpant",
+                    "pdf": "pdf/acrow-crane-climbing-system.pdf",
+                    "cover": "assets/images/ebook-covers/acrow-crane-climbing-system-cover.jpg",
+                    "norm": "EN 12812 · Sécurité 3 Niveaux",
+                    "specs": [
+                              {
+                                        "icon": "bi-building-up",
+                                        "label": "Ouvrages",
+                                        "val": "Noyaux, piles & tours IGH"
+                              },
+                              {
+                                        "icon": "bi-layers-half",
+                                        "label": "Plateformes",
+                                        "val": "3 niveaux + échelles d'accès"
+                              },
+                              {
+                                        "icon": "bi-diagram-3",
+                                        "label": "Ancrage",
+                                        "val": "Consoles triangulées CB"
+                              },
+                              {
+                                        "icon": "bi-shield-check",
+                                        "label": "Sécurité",
+                                        "val": "Garde-corps & trappes intégrées"
+                              }
+                    ]
+          },
+          {
+                    "id": 14,
+                    "title": "ACROW Shorebrace Frame",
+                    "sub": "Tables coffrantes pré-assemblées pour coulage rapide et répétitif de dalles",
+                    "category": "slabs",
+                    "categoryName": "Tables Coffrantes",
+                    "pdf": "pdf/acrow-shorebrace-frame.pdf",
+                    "cover": "assets/images/ebook-covers/acrow-shorebrace-frame-cover.jpg",
+                    "norm": "EN 12812 · Gain cadence",
+                    "specs": [
+                              {
+                                        "icon": "bi-arrows-fullscreen",
+                                        "label": "Surface",
+                                        "val": "Tables jusqu'à 30 m² par module"
+                              },
+                              {
+                                        "icon": "bi-truck-flatbed",
+                                        "label": "Déplacement",
+                                        "val": "Chariot ou fourche de grue"
+                              },
+                              {
+                                        "icon": "bi-clock-history",
+                                        "label": "Productivité",
+                                        "val": "Cycle d'étage réduit à 3 jours"
+                              },
+                              {
+                                        "icon": "bi-shield-check",
+                                        "label": "Sécurité",
+                                        "val": "Garde-corps périphériques intégrés"
+                              }
+                    ]
+          },
+          {
+                    "id": 23,
+                    "title": "ACROW Shorebrace Table Form",
+                    "sub": "Tables coffrantes pré-assemblées pour coulage rapide et répétitif de dalles",
+                    "category": "slabs",
+                    "categoryName": "Tables Coffrantes",
+                    "pdf": "pdf/acrow-shorebrace-table-form.pdf",
+                    "cover": "assets/images/ebook-covers/acrow-shorebrace-table-form-cover.webp",
+                    "norm": "EN 12812 · Gain cadence",
+                    "specs": [
+                              {
+                                        "icon": "bi-arrows-fullscreen",
+                                        "label": "Surface",
+                                        "val": "Tables jusqu'à 30 m² par module"
+                              },
+                              {
+                                        "icon": "bi-truck-flatbed",
+                                        "label": "Déplacement",
+                                        "val": "Chariot ou fourche de grue"
+                              },
+                              {
+                                        "icon": "bi-clock-history",
+                                        "label": "Productivité",
+                                        "val": "Cycle d'étage réduit à 3 jours"
+                              },
+                              {
+                                        "icon": "bi-shield-check",
+                                        "label": "Sécurité",
+                                        "val": "Garde-corps périphériques intégrés"
+                              }
+                    ]
+          },
+          {
+                    "id": 11,
+                    "title": "ACROW Cup-Lock Scaffolding",
+                    "sub": "Système universel d'échafaudage et d'étaiement à verrouillage par coupelle",
+                    "category": "scaffolding",
+                    "categoryName": "Échafaudage & Étaiement",
+                    "pdf": "pdf/acrow-cup-lock-system.pdf",
+                    "cover": "assets/images/ebook-covers/acrow-cup-lock-system-cover.webp",
+                    "norm": "EN 12810 · EN 12811",
+                    "specs": [
+                              {
+                                        "icon": "bi-node-plus",
+                                        "label": "Nœud",
+                                        "val": "Jusqu'à 4 pièces par coupelle"
+                              },
+                              {
+                                        "icon": "bi-lightning",
+                                        "label": "Rapidité",
+                                        "val": "Montage 3x plus rapide que tube"
+                              },
+                              {
+                                        "icon": "bi-hammer",
+                                        "label": "Outil",
+                                        "val": "Simple coup de marteau requis"
+                              },
+                              {
+                                        "icon": "bi-buildings",
+                                        "label": "Usage",
+                                        "val": "Façade, tour d'étaiement & accès"
+                              }
+                    ]
+          },
+          {
+                    "id": 12,
+                    "title": "ACROW Ring-Lock Shoring",
+                    "sub": "Échafaudage multidirectionnel à disque rosace 8 directions pour géométries complexes",
+                    "category": "scaffolding",
+                    "categoryName": "Échafaudage Rosace",
+                    "pdf": "pdf/acrow-ring-lock-system.pdf",
+                    "cover": "assets/images/ebook-covers/acrow-ring-lock-system-cover.webp",
+                    "norm": "EN 12810 · EN 12811",
+                    "specs": [
+                              {
+                                        "icon": "bi-sun",
+                                        "label": "Rosace",
+                                        "val": "8 connexions à 360 degrés"
+                              },
+                              {
+                                        "icon": "bi-speedometer2",
+                                        "label": "Capacité",
+                                        "val": "28 à 100 kN/montant (St.52)"
+                              },
+                              {
+                                        "icon": "bi-shield-check",
+                                        "label": "Sécurité",
+                                        "val": "Garde-corps montage définitif"
+                              },
+                              {
+                                        "icon": "bi-bricks",
+                                        "label": "Applications",
+                                        "val": "BTP, industrie & monuments"
+                              }
+                    ]
+          },
+          {
+                    "id": 24,
+                    "title": "ACROW Tube & Collier",
+                    "sub": "Système traditionnel tube acier Ø 48.3 mm et colliers forgés pour géométries complexes",
+                    "category": "scaffolding",
+                    "categoryName": "Tube & Collier",
+                    "pdf": "pdf/acrow-tube-collier.pdf",
+                    "cover": "assets/images/ebook-covers/acrow-tube-collier-cover.jpg",
+                    "norm": "EN 74 · EN 12811",
+                    "specs": [
+                              {
+                                        "icon": "bi-circle",
+                                        "label": "Tube",
+                                        "val": "Acier galvanisé Ø 48.3 mm"
+                              },
+                              {
+                                        "icon": "bi-wrench",
+                                        "label": "Colliers",
+                                        "val": "Orthogonaux & orientables EN 74"
+                              },
+                              {
+                                        "icon": "bi-bezier2",
+                                        "label": "Flexibilité",
+                                        "val": "Adaptation totale aux ouvrages complexes"
+                              },
+                              {
+                                        "icon": "bi-buildings",
+                                        "label": "Usage",
+                                        "val": "Chantiers industriels & maintenance"
+                              }
+                    ]
           }
-
-
-
-        ];
+];
 
 
 

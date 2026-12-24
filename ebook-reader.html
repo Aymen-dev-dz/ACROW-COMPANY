@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <title>ACROW DZ — Catalogue 3D Flipbook Interactif</title>
   <meta name="description" content="Consultez les catalogues et manuels techniques ACROW DZ en liseuse 3D interactive : coffrages modulaires, étaiements et échafaudages.">
   <meta name="robots" content="index, follow">
@@ -330,8 +330,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.25s ease-out;
+      transition: transform 0.2s ease-out;
       transform-origin: center center;
+      will-change: transform;
     }
 
     .book-physical-shadow {
@@ -632,13 +633,19 @@
         font-size: 0.82rem;
       }
       /* Cacher les boutons secondaires du haut sur mobile pour aérer la barre */
+      #layoutToggleBtn,
       #themeToggleBtn,
       #soundToggleBtn,
       #zoomOutBtn,
+      #zoomResetBtn,
       #zoomInBtn,
       #toggleThumbnailsBtn,
       #fullscreenToggleBtn,
       .btn-devis-cta {
+        display: none !important;
+      }
+      #openNativePdfBtn span,
+      #downloadPdfBtn span {
         display: none !important;
       }
       .tool-icon-btn {
@@ -665,7 +672,10 @@
       .btn-close-app { padding: 6px 10px; }
     }
 
-    /* Floating Mobile Navigation Dock */
+    /* Hide badge pill on standard laptops/desktops so full book title stays readable */
+    @media (max-width: 1680px) {
+      .badge-3d { display: none !important; }
+    }
     .mobile-reader-bar {
       position: fixed;
       bottom: 0;
@@ -794,13 +804,26 @@
         <i class="bi bi-volume-up-fill" id="soundIcon"></i>
       </button>
 
+      <!-- Single / Double Page Mode (Desktop) -->
+      <button class="tool-icon-btn" id="layoutToggleBtn" title="Basculer 1 Page HD / 2 Pages">
+        <i class="bi bi-file-earmark-text"></i> <span id="layoutToggleLabel">1 Page</span>
+      </button>
+
       <!-- Zoom Controls -->
       <button class="tool-icon-btn" id="zoomOutBtn" title="Zoom Arrière (-)">
         <i class="bi bi-zoom-out"></i>
       </button>
+      <button class="tool-icon-btn" id="zoomResetBtn" title="Réinitialiser le zoom (100%)" style="min-width:52px; justify-content:center; padding:7px 8px;">
+        <span id="zoomPercentLabel">100%</span>
+      </button>
       <button class="tool-icon-btn" id="zoomInBtn" title="Zoom Avant (+)">
         <i class="bi bi-zoom-in"></i>
       </button>
+
+      <!-- Open Raw Vector PDF -->
+      <a href="#" id="openNativePdfBtn" class="tool-icon-btn" target="_blank" rel="noopener" title="Ouvrir le PDF original (Lecture vectorielle)">
+        <i class="bi bi-box-arrow-up-right"></i> <span>Ouvrir PDF</span>
+      </a>
 
       <!-- Thumbnails Drawer -->
       <button class="tool-icon-btn" id="toggleThumbnailsBtn" title="Miniatures">
@@ -914,9 +937,15 @@
 
     // URL Parameters
     const urlParams = new URLSearchParams(window.location.search);
-    const pdfUrl = urlParams.get('pdf') || urlParams.get('file') || 'pdf/acrow-product-range.pdf';
+    const pdfUrl = urlParams.get('pdf') || urlParams.get('file') || 'pdf/acrow-eco-form.pdf';
     const pdfTitle = urlParams.get('title') || 'ACROW Formwork & Scaffolding Catalog';
     const isEmbedded = urlParams.get('embed') === '1' || window.self !== window.top;
+    let forceSinglePage = false;
+    let virtualPages = [];
+    let pageAspectRatio = 1.414;
+
+    const nativePdfBtn = document.getElementById('openNativePdfBtn');
+    if (nativePdfBtn) nativePdfBtn.href = pdfUrl;
 
     document.getElementById('bookTitleDisplay').textContent = pdfTitle;
     document.getElementById('loaderBookTitle').textContent = pdfTitle;
@@ -1082,22 +1111,21 @@
       const stageH = stage.clientHeight || (window.innerHeight - 64);
       const isMobile = window.innerWidth <= 768;
 
-      const ratio = 1.414; // A4 standard proportion
-      const isLandscape = stageW >= 900 && (stageW - 100) > (stageH - 40);
+      const ratio = pageAspectRatio || 1.414; // Exact PDF page proportion
+      const isLandscape = !forceSinglePage && stageW >= 900 && (stageW - 100) > (stageH - 40);
 
       let pageH, pageW;
       if (isLandscape) {
-        // Two-page spread
-        const maxH = Math.min(stageH - 50, 860);
-        const maxW = Math.min((stageW - 120) / 2, 600);
+        // Two-page spread filling the viewport generously
+        const maxH = Math.max(stageH - 36, 420);
+        const maxW = Math.max((stageW - 140) / 2, 300);
         
         pageH = Math.min(maxH, Math.round(maxW * ratio));
         pageW = Math.round(pageH / ratio);
       } else {
-        // Single-page mobile / portrait
-        // Take into account 54px mobile bottom dock
-        const availH = isMobile ? Math.min(stageH - 70, window.innerHeight - 120) : (stageH - 40);
-        const availW = isMobile ? Math.min(stageW - 16, 520) : Math.min(stageW - 40, 520);
+        // Single-page HD / portrait / mobile
+        const availH = isMobile ? Math.max(stageH - 72, 320) : Math.max(stageH - 36, 420);
+        const availW = isMobile ? Math.max(stageW - 16, 280) : Math.max(Math.min(stageW - 120, 860), 320);
         
         pageH = Math.min(availH, Math.round(availW * ratio));
         pageW = Math.round(pageH / ratio);
@@ -1150,7 +1178,25 @@
         };
 
         pdfDoc = await loadingTask.promise;
-        totalPages = pdfDoc.numPages;
+
+        // Auto-detect pre-joined double-page landscape spreads (e.g. 1191x822 -> 2x 595x822)
+        // and split them into crisp individual portrait pages so text is NEVER squashed or blurry!
+        virtualPages = [];
+        for (let p = 1; p <= pdfDoc.numPages; p++) {
+          const pg = await pdfDoc.getPage(p);
+          const vp = pg.getViewport({ scale: 1.0 });
+          if (p === 1) {
+            const singleW = vp.width > vp.height * 1.15 ? vp.width / 2 : vp.width;
+            pageAspectRatio = vp.height / singleW;
+          }
+          if (vp.width > vp.height * 1.15) {
+            virtualPages.push({ pdfPage: p, side: 'left' });
+            virtualPages.push({ pdfPage: p, side: 'right' });
+          } else {
+            virtualPages.push({ pdfPage: p, side: 'full' });
+          }
+        }
+        totalPages = virtualPages.length;
 
         document.getElementById('pageCountDisplay').textContent = totalPages;
         document.getElementById('pageNumberInput').max = totalPages;
@@ -1203,19 +1249,15 @@
           pageFlip = new St.PageFlip(bookDiv, {
             width: dims.width,
             height: dims.height,
-            size: 'stretch',
-            minWidth: 260,
-            maxWidth: 800,
-            minHeight: 360,
-            maxHeight: 1150,
-            maxShadowOpacity: 0.5,
+            size: 'fixed',
+            maxShadowOpacity: 0.45,
             showCover: true,
             mobileScrollSupport: false,
             flippingTime: window.innerWidth <= 768 ? 380 : 650,
             usePortrait: dims.usePortrait,
             startPage: 0,
             drawShadow: true,
-            autoSize: true
+            autoSize: false
           });
 
           pageFlip.loadFromHTML(bookDiv.querySelectorAll('.page'));
@@ -1276,32 +1318,50 @@
       }
 
       try {
-        const page = await pdfDoc.getPage(pageNum);
+        const vInfo = virtualPages[pageNum - 1] || { pdfPage: pageNum, side: 'full' };
+        const page = await pdfDoc.getPage(vInfo.pdfPage);
         const baseViewport = page.getViewport({ scale: 1.0 });
 
-        // Calculate crisp scale without allocating enormous buffers on mobile
+        // Ultra-crisp rendering for readable technical tables even at 3x zoom
         const isMob = window.innerWidth <= 768;
-        const dpr = Math.min(window.devicePixelRatio || 1, isMob ? 1.5 : 2.0);
-        const targetH = isMob ? 680 : 920;
-        const scale = Math.min(2.0, (targetH / baseViewport.height) * dpr);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const targetH = isMob ? 1600 : 2200;
+        const scale = Math.min(isMob ? 3.2 : 4.0, (targetH / baseViewport.height) * dpr);
         const viewport = page.getViewport({ scale: scale });
 
-        canvas.width = Math.floor(viewport.width);
-        canvas.height = Math.floor(viewport.height);
-        canvas.style.width = '100%';
-        canvas.style.height = '100%';
-
         const ctx = canvas.getContext('2d', { alpha: false });
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
+        if (vInfo.side === 'left' || vInfo.side === 'right') {
+          const halfW = Math.floor(viewport.width / 2);
+          canvas.width = halfW;
+          canvas.height = Math.floor(viewport.height);
+          canvas.style.width = '100%';
+          canvas.style.height = '100%';
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
 
-        const renderTask = page.render({
-          canvasContext: ctx,
-          viewport: viewport
-        });
+          const renderOpts = { canvasContext: ctx, viewport: viewport };
+          if (vInfo.side === 'right') {
+            renderOpts.transform = [1, 0, 0, 1, -halfW, 0];
+          }
+          const renderTask = page.render(renderOpts);
+          activeRenderTasks.set(pageNum, renderTask);
+          await renderTask.promise;
+        } else {
+          canvas.width = Math.floor(viewport.width);
+          canvas.height = Math.floor(viewport.height);
+          canvas.style.width = '100%';
+          canvas.style.height = '100%';
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
 
-        activeRenderTasks.set(pageNum, renderTask);
-        await renderTask.promise;
+          const renderTask = page.render({ canvasContext: ctx, viewport: viewport });
+          activeRenderTasks.set(pageNum, renderTask);
+          await renderTask.promise;
+        }
         renderedPages.add(pageNum);
       } catch (e) {
         if (e && e.name !== 'RenderingCancelledException') {
@@ -1353,13 +1413,13 @@
     if (mobNextBtn) mobNextBtn.addEventListener('click', flipNext);
     if (mobZoomInBtn) {
       mobZoomInBtn.addEventListener('click', () => {
-        currentScale = Math.min(currentScale + 0.25, 2.0);
+        currentScale = Math.min(currentScale + 0.35, 3.0);
         applyZoomTransform();
       });
     }
     if (mobZoomOutBtn) {
       mobZoomOutBtn.addEventListener('click', () => {
-        currentScale = Math.max(currentScale - 0.25, 0.8);
+        currentScale = Math.max(currentScale - 0.35, 0.8);
         applyZoomTransform();
       });
     }
@@ -1388,17 +1448,55 @@
 
     // Mobile Touch Gesture Support (Swipe left/right to flip pages)
     let touchStartX = 0, touchStartY = 0;
+    let touchPanStartX = 0, touchPanStartY = 0;
+    let pinchStartDist = 0, pinchStartScale = 1.0;
     const bookWrapperElem = document.getElementById('bookWrapper');
     if (bookWrapperElem) {
       bookWrapperElem.addEventListener('touchstart', (e) => {
-        if (currentScale > 1.0) return; // Allow pinch/zoom panning
+        if (e.touches && e.touches.length === 2) {
+          pinchStartDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          pinchStartScale = currentScale;
+          return;
+        }
         if (e.touches && e.touches.length === 1) {
           touchStartX = e.touches[0].clientX;
           touchStartY = e.touches[0].clientY;
+          if (currentScale > 1.0) {
+            isPanning = true;
+            touchPanStartX = e.touches[0].clientX - translateX;
+            touchPanStartY = e.touches[0].clientY - translateY;
+          }
         }
       }, { passive: true });
 
+      bookWrapperElem.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches.length === 2 && pinchStartDist > 0) {
+          e.preventDefault();
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          currentScale = Math.min(Math.max(pinchStartScale * (dist / pinchStartDist), 0.9), 3.0);
+          applyZoomTransform();
+          return;
+        }
+        if (isPanning && currentScale > 1.0 && e.touches && e.touches.length === 1) {
+          e.preventDefault();
+          translateX = e.touches[0].clientX - touchPanStartX;
+          translateY = e.touches[0].clientY - touchPanStartY;
+          applyZoomTransform(true);
+        }
+      }, { passive: false });
+
       bookWrapperElem.addEventListener('touchend', (e) => {
+        if (e.touches.length < 2) pinchStartDist = 0;
+        if (isPanning) {
+          isPanning = false;
+          return;
+        }
         if (currentScale > 1.0) return;
         if (e.changedTouches && e.changedTouches.length === 1) {
           const diffX = e.changedTouches[0].clientX - touchStartX;
@@ -1444,31 +1542,154 @@
 
     // Zoom Controls & Pan
     const bookWrapper = document.getElementById('bookWrapper');
+    const zoomPercentLabel = document.getElementById('zoomPercentLabel');
 
-    function applyZoomTransform() {
+    function applyZoomTransform(instant = false) {
+      if (zoomPercentLabel) zoomPercentLabel.textContent = `${Math.round(currentScale * 100)}%`;
+      bookWrapper.style.transition = instant ? 'none' : 'transform 0.2s ease-out';
       if (currentScale <= 1.0) {
         translateX = 0;
         translateY = 0;
         bookWrapper.style.cursor = 'default';
         bookWrapper.style.transform = `scale(${currentScale})`;
       } else {
-        bookWrapper.style.cursor = 'grab';
+        bookWrapper.style.cursor = isPanning ? 'grabbing' : 'grab';
         bookWrapper.style.transform = `translate(${translateX}px, ${translateY}px) scale(${currentScale})`;
       }
     }
 
     document.getElementById('zoomInBtn').addEventListener('click', () => {
-      currentScale = Math.min(currentScale + 0.2, 1.8);
+      currentScale = Math.min(currentScale + 0.35, 3.0);
       applyZoomTransform();
     });
     document.getElementById('zoomOutBtn').addEventListener('click', () => {
-      currentScale = Math.max(currentScale - 0.2, 0.8);
+      currentScale = Math.max(currentScale - 0.35, 0.8);
       applyZoomTransform();
     });
+    const zoomResetBtn = document.getElementById('zoomResetBtn');
+    if (zoomResetBtn) {
+      zoomResetBtn.addEventListener('click', () => {
+        currentScale = 1.0;
+        translateX = 0;
+        translateY = 0;
+        applyZoomTransform();
+      });
+    }
 
-    // Double-click to toggle zoom
+    // Rebuild flipbook cleanly from cached pdfDoc (0 re-download) for crisp 1 Page / 2 Pages toggle
+    async function rebuildBookView(targetPageNum) {
+      if (!pdfDoc || !virtualPages.length) return;
+      const keepPage = Math.max(1, Math.min(totalPages, targetPageNum || 1));
+      if (pageFlip) {
+        try { pageFlip.destroy(); } catch (_) {}
+        pageFlip = null;
+      }
+      renderedPages.clear();
+      activeRenderTasks.forEach(t => { try { t.cancel(); } catch (_) {} });
+      activeRenderTasks.clear();
+
+      let bookDiv = document.getElementById('flipbook');
+      if (!bookDiv) {
+        bookWrapper.innerHTML = '<div class="book-physical-shadow"><div id="flipbook"></div></div>';
+        bookDiv = document.getElementById('flipbook');
+      }
+      bookDiv.innerHTML = '';
+
+      const dims = calculateBookDimensions();
+      let targetPagesCount = totalPages;
+      if (!dims.usePortrait && (totalPages % 2 !== 0)) {
+        targetPagesCount = totalPages + 1;
+      }
+
+      for (let i = 1; i <= targetPagesCount; i++) {
+        const pageElem = document.createElement('div');
+        pageElem.className = 'page';
+        pageElem.setAttribute('data-density', (i === 1 || i === targetPagesCount) ? 'hard' : 'soft');
+        if (i <= totalPages) {
+          const canvas = document.createElement('canvas');
+          canvas.id = `page-canvas-${i}`;
+          canvas.setAttribute('data-page', i);
+          pageElem.appendChild(canvas);
+
+          if (!dims.usePortrait) {
+            const shadowOverlay = document.createElement('div');
+            shadowOverlay.className = (i % 2 === 0) ? 'page-spine-shadow-left' : 'page-spine-shadow-right';
+            pageElem.appendChild(shadowOverlay);
+          }
+
+          if (i > 1 && i < totalPages) {
+            const footerNum = document.createElement('div');
+            footerNum.className = `page-footer-num ${(i % 2 === 0) ? 'left' : 'right'}`;
+            footerNum.textContent = i;
+            pageElem.appendChild(footerNum);
+          }
+        } else {
+          pageElem.style.background = '#001a33';
+        }
+        bookDiv.appendChild(pageElem);
+      }
+
+      bookDiv.style.width = `${dims.width * (dims.usePortrait ? 1 : 2)}px`;
+      bookDiv.style.height = `${dims.height}px`;
+
+      if (window.St && window.St.PageFlip) {
+        pageFlip = new St.PageFlip(bookDiv, {
+          width: dims.width,
+          height: dims.height,
+          size: 'fixed',
+          maxShadowOpacity: 0.4,
+          showCover: true,
+          mobileScrollSupport: false,
+          flippingTime: window.innerWidth <= 768 ? 380 : 650,
+          usePortrait: dims.usePortrait,
+          startPage: keepPage - 1,
+          drawShadow: true,
+          autoSize: false
+        });
+        pageFlip.loadFromHTML(bookDiv.querySelectorAll('.page'));
+        currentScale = 1.0;
+        applyZoomTransform(true);
+        await renderPage(keepPage);
+        renderNearbyPages(keepPage);
+        document.getElementById('pageNumberInput').value = keepPage;
+
+        pageFlip.on('flip', (e) => {
+          const pNum = e.data + 1;
+          document.getElementById('pageNumberInput').value = pNum;
+          playPageTurnSound();
+          renderNearbyPages(pNum);
+          updateThumbnailActive(pNum);
+          const hint = document.getElementById('turnHintBar');
+          if (hint) hint.style.opacity = '0';
+        });
+      }
+    }
+
+    const layoutToggleBtn = document.getElementById('layoutToggleBtn');
+    const layoutToggleLabel = document.getElementById('layoutToggleLabel');
+    if (layoutToggleBtn) {
+      layoutToggleBtn.addEventListener('click', () => {
+        const curPage = pageFlip ? (pageFlip.getCurrentPageIndex() + 1) : 1;
+        forceSinglePage = !forceSinglePage;
+        layoutToggleBtn.classList.toggle('active', forceSinglePage);
+        if (layoutToggleLabel) layoutToggleLabel.textContent = forceSinglePage ? '2 Pages' : '1 Page';
+        rebuildBookView(curPage);
+      });
+    }
+
+    // Ctrl+Wheel / Wheel zoom when already zoomed
+    document.getElementById('readerStage').addEventListener('wheel', (e) => {
+      if (e.ctrlKey || currentScale > 1.0) {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.22 : -0.22;
+        currentScale = Math.min(Math.max(currentScale + delta, 0.8), 3.0);
+        applyZoomTransform();
+      }
+    }, { passive: false });
+
+    // Double-click to toggle crisp 1.8x zoom
     bookWrapper.addEventListener('dblclick', () => {
-      currentScale = currentScale > 1.0 ? 1.0 : 1.35;
+      currentScale = currentScale > 1.0 ? 1.0 : 1.8;
       applyZoomTransform();
     });
 
@@ -1485,7 +1706,7 @@
       if (isPanning && currentScale > 1.0) {
         translateX = e.clientX - panStartX;
         translateY = e.clientY - panStartY;
-        applyZoomTransform();
+        applyZoomTransform(true);
       }
     });
     window.addEventListener('mouseup', () => {
@@ -1516,7 +1737,7 @@
       thumbnailsInitialized = true;
       const list = document.getElementById('thumbnailsList');
       list.innerHTML = '';
-      const thumbCount = Math.min(totalPages, 50);
+      const thumbCount = totalPages;
 
       // Create placeholders first
       for (let i = 1; i <= thumbCount; i++) {
@@ -1535,23 +1756,34 @@
         list.appendChild(card);
       }
 
-      // Render thumbnails sequentially with a small delay to avoid thread lock
+      // Render thumbnails sequentially respecting split virtualPages (left/right halves)
       for (let i = 1; i <= thumbCount; i++) {
-        if (!drawer.classList.contains('open') && i > 10) break; // Pause if drawer closed
+        if (!drawer.classList.contains('open') && i > 12) break;
         try {
-          const page = await pdfDoc.getPage(i);
+          const vInfo = virtualPages[i - 1] || { pdfPage: i, side: 'full' };
+          const page = await pdfDoc.getPage(vInfo.pdfPage);
           const tCanvas = document.getElementById(`thumb-canvas-${i}`);
           if (tCanvas) {
-            const vp = page.getViewport({ scale: 0.22 });
-            tCanvas.width = vp.width;
-            tCanvas.height = vp.height;
-            await page.render({
-              canvasContext: tCanvas.getContext('2d'),
-              viewport: vp
-            }).promise;
+            const vp = page.getViewport({ scale: 0.24 });
+            const tCtx = tCanvas.getContext('2d', { alpha: false });
+            if (vInfo.side === 'left' || vInfo.side === 'right') {
+              const halfW = Math.floor(vp.width / 2);
+              tCanvas.width = halfW;
+              tCanvas.height = Math.floor(vp.height);
+              tCtx.fillStyle = '#ffffff';
+              tCtx.fillRect(0, 0, tCanvas.width, tCanvas.height);
+              const opts = { canvasContext: tCtx, viewport: vp };
+              if (vInfo.side === 'right') opts.transform = [1, 0, 0, 1, -halfW, 0];
+              await page.render(opts).promise;
+            } else {
+              tCanvas.width = Math.floor(vp.width);
+              tCanvas.height = Math.floor(vp.height);
+              tCtx.fillStyle = '#ffffff';
+              tCtx.fillRect(0, 0, tCanvas.width, tCanvas.height);
+              await page.render({ canvasContext: tCtx, viewport: vp }).promise;
+            }
           }
-          // Tiny pause for 60fps rendering
-          await new Promise(r => setTimeout(r, 25));
+          await new Promise(r => setTimeout(r, 20));
         } catch (e) {}
       }
     }

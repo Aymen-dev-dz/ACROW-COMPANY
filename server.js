@@ -64,8 +64,8 @@ const server = http.createServer((req, res) => {
       ? 'application/manifest+json; charset=utf-8'
       : (MIME_TYPES[ext] || 'application/octet-stream');
 
-    // Support range requests for video streaming (e.g. mp4 background)
-    if (ext === '.mp4' && req.headers.range) {
+    // Support range requests for video streaming and PDF byte-range streaming
+    if ((ext === '.mp4' || ext === '.pdf') && req.headers.range) {
       const range = req.headers.range;
       const total = stats.size;
       const parts = range.replace(/bytes=/, '').split('-');
