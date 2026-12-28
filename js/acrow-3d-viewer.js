@@ -982,114 +982,146 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
         return { root, part: "Poteau ECO-Form 3.00 m · 4 Panneaux ACROW Board + Conti-Lock + Étais Doubles + Plateforme d'Accès" };
       }
 
-      const h = 2.35;
-      const pw = 0.78;
-      const panelCount = 5;
+      // PHOTO-FAITHFUL ECO-FORM WALL (Dense Vertical Red Ribs + Warm-Beige Backing Board + Eco Couplers/Conti-Lock + Vertical Red Walers + Bolted Double Push-Pull Props!)
+      const h = 2.05;
+      const pw = 1.18;
+      const panelCount = 4;
       const totalW = pw * panelCount;
-      const wallZ = -0.45;
+      const wallZ = -0.48;
+      const beigeBoardMat = new THREE.MeshStandardMaterial({ color: 0xafa08c, roughness: 0.80, metalness: 0.04 });
 
-      // 1. Continuous Wall of 5 Modular RED ECO-Form Panels (facing +Z toward camera)
+      // 1. Long Row of 4 Red ECO-Form Horizontal Wall Panels (facing +Z toward camera)
       const wallGroup = new THREE.Group();
       for (let i = 0; i < panelCount; i++) {
         const px = -totalW / 2 + pw / 2 + i * pw;
-        const p = buildPanel(pw - 0.012, h, mats.red, mats.darkAcrow, 7);
-        p.rotation.y = Math.PI;
-        p.position.set(px, h / 2, wallZ);
-        // Vertical center sub-rib inside frame
-        const midRib = box(0.026, h - 0.08, 0.078, mats.red);
-        p.add(midRib);
-        wallGroup.add(p);
+        const panel = new THREE.Group();
+
+        // Warm-beige ACROW board skin (exact match to photo!)
+        const skin = box(pw - 0.014, h - 0.02, 0.022, beigeBoardMat);
+        skin.position.set(0, 0, -0.042);
+        panel.add(skin);
+
+        // Outer red hollow-section perimeter frame
+        const fTop = box(pw - 0.01, 0.075, 0.095, mats.red); fTop.position.set(0,  h / 2 - 0.037, 0);
+        const fBot = box(pw - 0.01, 0.075, 0.095, mats.red); fBot.position.set(0, -h / 2 + 0.037, 0);
+        const fL   = box(0.068, h, 0.095, mats.red);         fL.position.set(-pw / 2 + 0.034, 0, 0);
+        const fR   = box(0.068, h, 0.095, mats.red);         fR.position.set( pw / 2 - 0.034, 0, 0);
+        panel.add(fTop, fBot, fL, fR);
+
+        // 2 continuous horizontal red tie-channel rails w/ dark tie-rod holes
+        const railYs = [-0.42, 0.42];
+        railYs.forEach((ry) => {
+          const rail = box(pw - 0.04, 0.068, 0.088, mats.red);
+          rail.position.set(0, ry, 0.002);
+          panel.add(rail);
+          [-0.36, 0, 0.36].forEach((hx) => {
+            const hole = cyl(0.016, 0.016, 0.105, mats.dark, 8);
+            hole.rotation.x = Math.PI / 2;
+            hole.position.set(hx, ry, 0.002);
+            panel.add(hole);
+          });
+        });
+
+        // Dense VERTICAL red inner stiffening ribs (exact signature look of real ECO-Form photo!)
+        const ribCount = 6;
+        for (let r = 1; r <= ribCount; r++) {
+          const rx = -pw / 2 + (r * pw) / (ribCount + 1);
+          const vRib = box(0.034, h - 0.11, 0.082, mats.red);
+          vRib.position.set(rx, 0, -0.002);
+          panel.add(vRib);
+        }
+
+        panel.position.set(px, h / 2, wallZ);
+        wallGroup.add(panel);
       }
 
-      // Silver ECO-Form wedge clamps along every vertical seam between panels
+      // Galvanized Eco Couplers / Conti-Lock wedge clamps at every panel seam
       for (let i = 1; i < panelCount; i++) {
         const sx = -totalW / 2 + i * pw;
-        [0.34, 0.96, 1.58, 2.12].forEach((cy) => {
-          const clamp = box(0.13, 0.048, 0.068, mats.galv);
-          clamp.position.set(sx, cy, wallZ + 0.06);
-          const pin = box(0.024, 0.11, 0.032, mats.galv);
-          pin.position.set(sx, cy, wallZ + 0.085);
-          wallGroup.add(clamp, pin);
+        [0.26, 0.62, 1.46, 1.78].forEach((cy) => {
+          const jaw = box(0.16, 0.056, 0.086, mats.galv);
+          jaw.position.set(sx, cy, wallZ + 0.062);
+          const wedge = box(0.022, 0.14, 0.042, mats.galv);
+          wedge.position.set(sx, cy + 0.012, wallZ + 0.092);
+          const pin = box(0.036, 0.036, 0.048, mats.dark);
+          pin.position.set(sx, cy, wallZ + 0.082);
+          wallGroup.add(jaw, wedge, pin);
+        });
+
+        // Short vertical twin-channel red compensation/alignment walers clamped across upper seams (exact photo!)
+        [-0.035, 0.035].forEach((dx) => {
+          const waler = box(0.036, 0.56, 0.096, mats.red);
+          waler.position.set(sx + dx, 1.88, wallZ + 0.095);
+          wallGroup.add(waler);
+        });
+        [1.68, 1.98].forEach((wy) => {
+          const clampPlate = box(0.17, 0.048, 0.052, mats.galv);
+          clampPlate.position.set(sx, wy, wallZ + 0.118);
+          wallGroup.add(clampPlate);
         });
       }
+
+      // Short grey galvanized tie-rod / rebar starter posts peeking above the wall top
+      [-1.72, -0.56, 0.56, 1.72].forEach((tx) => {
+        const post = cyl(0.022, 0.022, 0.36, mats.concrete, 8);
+        post.position.set(tx, h + 0.15, wallZ - 0.08);
+        wallGroup.add(post);
+      });
       tagExplode(wallGroup, 0, 0, -0.35);
       root.add(wallGroup);
 
-      // 2. Top Red Cantilever Walkway Brackets + Timber Planks + Guardrail Posts & Timber Rail
-      const catwalk = new THREE.Group();
-      const deckY = 2.08;
-      for (let i = 0; i < panelCount; i++) {
-        const bx = -totalW / 2 + pw / 2 + i * pw;
-        const arm = box(0.038, 0.042, 0.62, mats.red);
-        arm.position.set(bx, deckY - 0.025, wallZ + 0.34);
-        const knee = buildStrutBetween(
-          new THREE.Vector3(bx, deckY - 0.36, wallZ + 0.05),
-          new THREE.Vector3(bx, deckY - 0.025, wallZ + 0.56),
-          0.016,
-          mats.red
-        );
-        const post = box(0.034, 0.92, 0.034, mats.red);
-        post.position.set(bx, deckY + 0.44, wallZ + 0.64);
-        catwalk.add(arm, knee, post);
-      }
-      const walkPlank = box(totalW + 0.12, 0.038, 0.46, mats.timber);
-      walkPlank.position.set(0, deckY + 0.015, wallZ + 0.38);
-      const topRail = box(totalW + 0.12, 0.12, 0.028, mats.timber);
-      topRail.position.set(0, deckY + 0.84, wallZ + 0.67);
-      catwalk.add(walkPlank, topRail);
-      tagExplode(catwalk, 0, 0.55, 0.35);
-      root.add(catwalk);
-
-      // 3. Row of 5 Precast Concrete Anchor Blocks + Long Red Diagonal Props & Kickers with Silver Threaded Collar Sleeves
+      // 2. Red Telescoping Double Push-Pull Props anchored into Bolted Galvanized Double Base Plates
       const propsGroup = new THREE.Group();
-      for (let i = 0; i < panelCount; i++) {
-        const px = -totalW / 2 + pw / 2 + i * pw;
-        const blockZ = 1.34;
+      const propXs = [-1.76, -0.59, 0.59, 1.76];
+      propXs.forEach((px) => {
+        const plateZ = 0.74;
+        // Shared galvanized Double Base Plate bolted directly to slab (matching real photo!)
+        const basePlate = box(0.16, 0.024, 0.28, mats.galv);
+        basePlate.position.set(px, 0.012, plateZ);
+        const lugL = box(0.022, 0.075, 0.085, mats.galv); lugL.position.set(px - 0.042, 0.05, plateZ - 0.03);
+        const lugR = box(0.022, 0.075, 0.085, mats.galv); lugR.position.set(px + 0.042, 0.05, plateZ - 0.03);
+        propsGroup.add(basePlate, lugL, lugR);
 
-        // Precast concrete counterweight block on ground
-        const cBlock = box(0.46, 0.22, 0.42, mats.concrete);
-        cBlock.position.set(px, 0.11, blockZ);
-        const shoe = box(0.11, 0.025, 0.16, mats.galv);
-        shoe.position.set(px, 0.23, blockZ - 0.08);
-        propsGroup.add(cBlock, shoe);
+        const pAnchor = new THREE.Vector3(px, 0.055, plateZ - 0.03);
+        const pWallTop = new THREE.Vector3(px, 1.56, wallZ + 0.068);
+        const pWallLow = new THREE.Vector3(px, 0.34, wallZ + 0.068);
 
-        const pAnchor = new THREE.Vector3(px, 0.24, blockZ - 0.08);
-        const pWallTop = new THREE.Vector3(px, 1.88, wallZ + 0.06);
-        const pWallLow = new THREE.Vector3(px, 0.26, wallZ + 0.06);
+        // Tall upper angled red telescopic prop + silver threaded bottom adjustment spindle
+        const pUpperSplit = new THREE.Vector3().lerpVectors(pWallTop, pAnchor, 0.78);
+        const pMainUpper = buildStrutBetween(pWallTop, pUpperSplit, 0.024, mats.red);
+        const pGalvEnd = buildStrutBetween(pUpperSplit, pAnchor, 0.017, mats.galv);
+        const topClevis = box(0.085, 0.075, 0.075, mats.galv);
+        topClevis.position.copy(pWallTop);
 
-        // Diagonal red telescopic prop + detailed silver threaded collar + twin handles at mid-height
-        const pCollar = new THREE.Vector3().lerpVectors(pWallTop, pAnchor, 0.62);
-        const pCollarTop = new THREE.Vector3().lerpVectors(pWallTop, pAnchor, 0.57);
-        const pCollarBot = new THREE.Vector3().lerpVectors(pWallTop, pAnchor, 0.67);
-        const rUpper = buildStrutBetween(pWallTop, pCollarTop, 0.021, mats.red);
-        const rSleeve = buildStrutBetween(pCollarTop, pCollarBot, 0.032, mats.galv);
-        const rLower = buildStrutBetween(pCollarBot, pAnchor, 0.017, mats.red);
-        // Twin forged handles on the silver threaded collar
-        const handle = box(0.16, 0.016, 0.016, mats.galv);
-        handle.position.copy(pCollar);
-        handle.rotation.y = 0.5;
+        // Short lower red kicker strut + silver threaded adjuster
+        const pLowSplit = new THREE.Vector3().lerpVectors(pWallLow, pAnchor, 0.72);
+        const kRed = buildStrutBetween(pWallLow, pLowSplit, 0.019, mats.red);
+        const kGalv = buildStrutBetween(pLowSplit, pAnchor, 0.015, mats.galv);
+        const lowClevis = box(0.075, 0.065, 0.065, mats.galv);
+        lowClevis.position.copy(pWallLow);
 
-        // Lower horizontal red kicker strut + silver threaded sleeve
-        const kMidA = new THREE.Vector3().lerpVectors(pWallLow, pAnchor, 0.54);
-        const kMidB = new THREE.Vector3().lerpVectors(pWallLow, pAnchor, 0.64);
-        const k1 = buildStrutBetween(pWallLow, kMidA, 0.017, mats.red);
-        const kSleeve = buildStrutBetween(kMidA, kMidB, 0.026, mats.galv);
-        const k2 = buildStrutBetween(kMidB, pAnchor, 0.015, mats.red);
+        // Silver adjustment wing handle near base spindle
+        const handle = box(0.14, 0.015, 0.015, mats.galv);
+        handle.position.copy(pUpperSplit);
+        handle.rotation.y = 0.6;
 
-        const clevis = box(0.07, 0.06, 0.06, mats.galv);
-        clevis.position.copy(pWallTop);
-
-        propsGroup.add(rUpper, rSleeve, rLower, handle, k1, kSleeve, k2, clevis);
-      }
+        propsGroup.add(pMainUpper, pGalvEnd, topClevis, kRed, kGalv, lowClevis, handle);
+      });
       tagExplode(propsGroup, 0, 0, 0.68);
       root.add(propsGroup);
 
-      // Steel rebar grid extending at far left end (matching site photo background)
-      const endRebar = buildRebarCage(0.24, 0.24, 2.25, 6);
-      endRebar.position.set(-totalW / 2 - 0.28, 0, wallZ);
-      root.add(endRebar);
+      // 3. Realistic loose rebar bundle resting on the ground in front (subtle site detail)
+      const rebarSite = new THREE.Group();
+      for (let b = 0; b < 6; b++) {
+        const rod = cyl(0.010, 0.010, 1.45, mats.dark, 6);
+        rod.rotation.z = Math.PI / 2;
+        rod.rotation.y = 0.14 + (b - 2.5) * 0.035;
+        rod.position.set(1.15, 0.012, 1.24 + (b - 2.5) * 0.042);
+        rebarSite.add(rod);
+      }
+      root.add(rebarSite);
 
-      return { root, part: '5 Panneaux rouges ECO-Form + Clames + Blocs béton + Étais à manchons' };
+      return { root, part: 'Mur ECO-Form 4 Panneaux · Nervures verticales + Panneau ACROW beige + Étais doubles + Clames Conti-Lock' };
     }
 
     // 5. ACROW Big Steel Panel (Measured vs acrow-big-steel-panel-cover.webp & Handbook P63: Cobalt-Blue Flared Hammerhead Pier Formwork + 9 Horizontal Stiffening Flanges + Sloped Soldiers + Pouring Platform + Rebar + 4 Red/Galv Raker Props)
@@ -2417,53 +2449,53 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
         tagExplode(jacksGroup, 0, 0.35, 0);
         root.add(jacksGroup);
 
-        // 2. Standard Red Shorebrace Frame (Lower/Middle Tiers) — exact photo geometry
+        // 2. Standard Galvanized Shorebrace Frame (Lower/Middle Tiers) — Hot-Dip Galvanized finish
         function addStandardFrame(z, y0, y1) {
           const yLow = y0 + 0.22;
           const yMid = y0 + (y1 - y0) * 0.62;
           xs.forEach((x) => {
             framesGroup.add(
-              buildStrutBetween(new THREE.Vector3(x, y0, z), new THREE.Vector3(x, y1, z), 0.025, mats.red)
+              buildStrutBetween(new THREE.Vector3(x, y0, z), new THREE.Vector3(x, y1, z), 0.025, mats.galv)
             );
             [yLow + 0.04, y1 - 0.18].forEach((py) => {
-              const pin = box(0.055, 0.016, 0.016, mats.red);
+              const pin = box(0.055, 0.016, 0.016, mats.chromeBolt);
               pin.position.set(x + (x < 0 ? -0.025 : 0.025), py, z);
               framesGroup.add(pin);
             });
           });
           [yLow, yMid, y1 - 0.04].forEach((ry) => {
             framesGroup.add(
-              buildStrutBetween(new THREE.Vector3(xs[0], ry, z), new THREE.Vector3(xs[1], ry, z), 0.019, mats.red)
+              buildStrutBetween(new THREE.Vector3(xs[0], ry, z), new THREE.Vector3(xs[1], ry, z), 0.019, mats.galv)
             );
           });
           framesGroup.add(
-            buildStrutBetween(new THREE.Vector3(xs[0], yLow, z), new THREE.Vector3(xs[1], yMid, z), 0.014, mats.red),
-            buildStrutBetween(new THREE.Vector3(xs[1], yLow, z), new THREE.Vector3(xs[0], yMid, z), 0.014, mats.red)
+            buildStrutBetween(new THREE.Vector3(xs[0], yLow, z), new THREE.Vector3(xs[1], yMid, z), 0.014, mats.galv),
+            buildStrutBetween(new THREE.Vector3(xs[1], yLow, z), new THREE.Vector3(xs[0], yMid, z), 0.014, mats.galv)
           );
         }
 
-        // 3. Top Red Shorebrace Telescopic Frame with W-Truss Top Beam — exact photo geometry
+        // 3. Top Galvanized Shorebrace Telescopic Frame with W-Truss Top Beam — Hot-Dip Galvanized finish
         function addTelescopicFrame(z, y0, y1) {
           const yChord = y1 - 0.20;
           const yTop = y1 - 0.03;
           xs.forEach((x) => {
             framesGroup.add(
-              buildStrutBetween(new THREE.Vector3(x, y0, z), new THREE.Vector3(x, y1, z), 0.025, mats.red)
+              buildStrutBetween(new THREE.Vector3(x, y0, z), new THREE.Vector3(x, y1, z), 0.025, mats.galv)
             );
-            const pin = box(0.06, 0.016, 0.016, mats.red);
+            const pin = box(0.06, 0.016, 0.016, mats.chromeBolt);
             pin.position.set(x + (x < 0 ? -0.028 : 0.028), yChord, z);
             framesGroup.add(pin);
           });
           framesGroup.add(
-            buildStrutBetween(new THREE.Vector3(xs[0], yTop, z), new THREE.Vector3(xs[1], yTop, z), 0.019, mats.red),
-            buildStrutBetween(new THREE.Vector3(xs[0], yChord, z), new THREE.Vector3(xs[1], yChord, z), 0.017, mats.red)
+            buildStrutBetween(new THREE.Vector3(xs[0], yTop, z), new THREE.Vector3(xs[1], yTop, z), 0.019, mats.galv),
+            buildStrutBetween(new THREE.Vector3(xs[0], yChord, z), new THREE.Vector3(xs[1], yChord, z), 0.017, mats.galv)
           );
           const m1 = -halfX * 0.5, m2 = 0, m3 = halfX * 0.5;
           framesGroup.add(
-            buildStrutBetween(new THREE.Vector3(xs[0], yTop, z), new THREE.Vector3(m1, yChord, z), 0.013, mats.red),
-            buildStrutBetween(new THREE.Vector3(m1, yChord, z), new THREE.Vector3(m2, yTop, z), 0.013, mats.red),
-            buildStrutBetween(new THREE.Vector3(m2, yTop, z), new THREE.Vector3(m3, yChord, z), 0.013, mats.red),
-            buildStrutBetween(new THREE.Vector3(m3, yChord, z), new THREE.Vector3(xs[1], yTop, z), 0.013, mats.red)
+            buildStrutBetween(new THREE.Vector3(xs[0], yTop, z), new THREE.Vector3(m1, yChord, z), 0.013, mats.galv),
+            buildStrutBetween(new THREE.Vector3(m1, yChord, z), new THREE.Vector3(m2, yTop, z), 0.013, mats.galv),
+            buildStrutBetween(new THREE.Vector3(m2, yTop, z), new THREE.Vector3(m3, yChord, z), 0.013, mats.galv),
+            buildStrutBetween(new THREE.Vector3(m3, yChord, z), new THREE.Vector3(xs[1], yTop, z), 0.013, mats.galv)
           );
         }
 
@@ -2502,14 +2534,14 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
         tagExplode(connectorsGroup, 0.25, 0, 0);
         root.add(connectorsGroup);
 
-        // 5. Deep Royal Blue Cross Braces connecting front (+Z) & rear (-Z) on left & right sides (all 3 tiers)
+        // 5. Galvanized Cross Braces connecting front (+Z) & rear (-Z) on left & right sides (all 3 tiers)
         const tiers = [[tier1Y0 + 0.22, tier1Y1 - 0.18], [tier2Y0 + 0.22, tier2Y1 - 0.18], [tier3Y0 + 0.18, tier3Y1 - 0.18]];
         xs.forEach((x) => {
           tiers.forEach(([yA, yB]) => {
             const sx = x + (x < 0 ? -0.028 : 0.028);
             bracesGroup.add(
-              buildStrutBetween(new THREE.Vector3(sx, yA, zs[0]), new THREE.Vector3(sx, yB, zs[1]), 0.014, mats.royalBlue),
-              buildStrutBetween(new THREE.Vector3(sx, yA, zs[1]), new THREE.Vector3(sx, yB, zs[0]), 0.014, mats.royalBlue)
+              buildStrutBetween(new THREE.Vector3(sx, yA, zs[0]), new THREE.Vector3(sx, yB, zs[1]), 0.014, mats.galv),
+              buildStrutBetween(new THREE.Vector3(sx, yA, zs[1]), new THREE.Vector3(sx, yB, zs[0]), 0.014, mats.galv)
             );
             const pin = cyl(0.011, 0.011, 0.048, mats.chromeBolt, 8);
             pin.rotation.z = Math.PI / 2;
@@ -2520,7 +2552,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
         tagExplode(bracesGroup, 0.45, 0, 0);
         root.add(bracesGroup);
 
-        return { root, part: 'Shorebrace Frame · 2 Cadres Rouges + Cadre Télescopique + Croisillons Bleus + Vérins U & Base' };
+        return { root, part: 'Shorebrace Frame Galvanisé · 2 Cadres + Cadre Télescopique + Croisillons X + Vérins U & Base' };
       }
 
       addConcretePad(root, 4.0, 3.2);
