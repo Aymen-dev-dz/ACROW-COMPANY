@@ -2006,139 +2006,299 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
       return { root, part: 'Montants Cup-Lock argent + Diagonales & Poutres treillis rouges' };
     }
 
-    // 12. ACROW Ring-Lock Shoring (Exact Match to Official ACROW Ring-Lock CAD Render: 2x1 Bay Galvanized Tower, Continuous Rosettes, Base Screw Jacks, Wedge Heads, X-Diagonals, U-Heads & Red Twin-Channel Steel Beam Grid)
+    // 12. ACROW Ring-Lock Scaffolding (Photo-Faithful 2x2 Perimeter Galvanized Tower: Timber Sole Boards, Base Jacks, 8 Standards w/ Rosettes, Perforated Metal Decks w/ C-Ribs, Diagonal Braces, Rebar Column Core & Scafftag)
     if (catalogId === 12) {
-      addConcretePad(root, 4.0, 2.8);
+      // Concrete foundation & timber sole boards directly on site ground
+      const siteBase = new THREE.Group();
+      const pad = box(3.05, 0.14, 3.05, mats.concrete);
+      pad.position.set(0, 0.07, 0);
+      siteBase.add(pad);
 
-      const xs = [-1.05, 0, 1.05];
-      const zs = [-0.58, 0.58];
-      const tiers = [0.28, 1.14, 2.00, 2.86];
-      const allRosettes = [0.28, 0.71, 1.14, 1.57, 2.00, 2.43, 2.86];
-      const postH = 2.82;
+      // Raised inner concrete footing pedestal: black bitumen-waterproofed sides + grey concrete TOP slab (exact close-up match!)
+      const footingSides = box(1.52, 0.28, 1.52, mats.dark);
+      footingSides.position.set(0, 0.28, 0);
+      const footingTop = box(1.48, 0.032, 1.48, mats.concrete);
+      footingTop.position.set(0, 0.422, 0);
+      siteBase.add(footingSides, footingTop);
 
-      // 1. 6 Vertical Galvanized Standards with Base Screw Jacks, Continuous 50cm Rosettes & Top U-Heads
+      // Reinforced concrete column starter rebar cage rising all the way up under the upper deck
+      const rebarCage = new THREE.Group();
+      const rBars = [
+        [-0.24, -0.24], [-0.08, -0.24], [0.08, -0.24], [0.24, -0.24],
+        [-0.24, -0.08],                                [0.24, -0.08],
+        [-0.24,  0.08],                                [0.24,  0.08],
+        [-0.24,  0.24], [-0.08,  0.24], [0.08,  0.24], [0.24,  0.24]
+      ];
+      const rebarMat = mats.dark;
+      rBars.forEach(([rx, rz], idx) => {
+        const barH = idx % 3 === 0 ? 2.68 : 2.38;
+        const bar = cyl(0.011, 0.011, barH, rebarMat, 6);
+        bar.position.set(rx, 0.42 + barH / 2, rz);
+        rebarCage.add(bar);
+      });
+      // Dense steel stirrup hoops + inner cross-ties along column cage
+      for (let sy = 0.50; sy <= 1.92; sy += 0.10) {
+        const sFront = box(0.50, 0.011, 0.011, rebarMat); sFront.position.set(0, sy,  0.24);
+        const sBack  = box(0.50, 0.011, 0.011, rebarMat); sBack.position.set(0, sy, -0.24);
+        const sLeft  = box(0.011, 0.011, 0.50, rebarMat); sLeft.position.set(-0.24, sy, 0);
+        const sRight = box(0.011, 0.011, 0.50, rebarMat); sRight.position.set( 0.24, sy, 0);
+        rebarCage.add(sFront, sBack, sLeft, sRight);
+        if (Math.round(sy * 100) % 20 === 0) {
+          const tieX = box(0.48, 0.009, 0.009, rebarMat); tieX.position.set(0, sy, 0);
+          const tieZ = box(0.009, 0.009, 0.48, rebarMat); tieZ.position.set(0, sy, 0);
+          rebarCage.add(tieX, tieZ);
+        }
+      }
+      siteBase.add(rebarCage);
+
+      // Small timber sole boards running beneath perimeter standards
+      const xs = [-1.12, 0, 1.12];
+      const zs = [-1.12, 0, 1.12];
+      zs.forEach((z) => {
+        const sole = box(2.68, 0.055, 0.22, mats.wood || mats.h20);
+        sole.position.set(0, 0.165, z);
+        siteBase.add(sole);
+      });
+      root.add(siteBase);
+
+      // Helper: Perforated Hot-Dip Galvanized Steel Plank with underside C-ribs & end hooks
+      const plankMat = mats.galv;
+      function buildGalvDeck(x0, x1, zCenter, yTop, widthZ) {
+        const lenX = Math.abs(x1 - x0) - 0.05;
+        const cx = (x0 + x1) / 2;
+        const deck = new THREE.Group();
+        const top = box(lenX, 0.036, widthZ, plankMat);
+        top.position.set(cx, yTop, zCenter);
+        deck.add(top);
+        // Subtle dark perforation rows along deck surface
+        const numSlots = Math.max(4, Math.round(lenX / 0.18));
+        for (let s = 0; s < numSlots; s++) {
+          const sx = cx - lenX / 2 + 0.11 + (s * (lenX - 0.22)) / Math.max(1, numSlots - 1);
+          const slot = box(0.045, 0.008, widthZ - 0.08, mats.dark);
+          slot.position.set(sx, yTop + 0.016, zCenter);
+          deck.add(slot);
+        }
+        // Side C-channel skirts & underside stiffening ribs
+        [-widthZ / 2 + 0.015, widthZ / 2 - 0.015].forEach((dz) => {
+          const skirt = box(lenX, 0.058, 0.016, plankMat);
+          skirt.position.set(cx, yTop - 0.025, zCenter + dz);
+          deck.add(skirt);
+        });
+        for (let r = -1; r <= 1; r++) {
+          const rib = box(0.025, 0.032, widthZ - 0.04, mats.dark);
+          rib.position.set(cx + r * (lenX * 0.28), yTop - 0.032, zCenter);
+          deck.add(rib);
+        }
+        // End wedge hook locks gripping ledgers
+        [cx - lenX / 2 - 0.015, cx + lenX / 2 + 0.015].forEach((hx) => {
+          const hook = box(0.04, 0.045, widthZ * 0.72, mats.galv);
+          hook.position.set(hx, yTop - 0.006, zCenter);
+          deck.add(hook);
+        });
+        return deck;
+      }
+
+      // Vertical levels matching the multi-tier real site photo
+      const tiers = [0.34, 1.04, 1.74, 2.44, 3.14, 3.84];
+      const allRosettes = [0.34, 0.69, 1.04, 1.39, 1.74, 2.09, 2.44, 2.79, 3.14, 3.49, 3.84];
+      const postH = 3.92;
+
+      // Helper: AUTHENTIC EN 12810 8-Hole Ring-Lock Rosette (ExtrudeGeometry w/ 4 orthogonal + 4 wider diagonal slots!)
+      const rosetteShape = new THREE.Shape();
+      rosetteShape.absarc(0, 0, 0.068, 0, Math.PI * 2, false);
+      // Center bore for Ø48.3mm standard
+      const bore = new THREE.Path();
+      bore.absarc(0, 0, 0.025, 0, Math.PI * 2, true);
+      rosetteShape.holes.push(bore);
+      // 4 small orthogonal holes (0°, 90°, 180°, 270°) for horizontal ledgers
+      for (let a = 0; a < 4; a++) {
+        const ang = (a * Math.PI) / 2;
+        const hx = Math.cos(ang) * 0.047, hy = Math.sin(ang) * 0.047;
+        const hole = new THREE.Path();
+        hole.absarc(hx, hy, 0.0085, 0, Math.PI * 2, true);
+        rosetteShape.holes.push(hole);
+      }
+      // 4 larger angled slots (45°, 135°, 225°, 315°) for diagonal braces
+      for (let a = 0; a < 4; a++) {
+        const ang = (a * Math.PI) / 2 + Math.PI / 4;
+        const hx = Math.cos(ang) * 0.047, hy = Math.sin(ang) * 0.047;
+        const slot = new THREE.Path();
+        slot.absarc(hx, hy, 0.0115, 0, Math.PI * 2, true);
+        rosetteShape.holes.push(slot);
+      }
+      const rosetteGeo = new THREE.ExtrudeGeometry(rosetteShape, { depth: 0.012, bevelEnabled: false, curveSegments: 16 });
+      rosetteGeo.rotateX(Math.PI / 2);
+
+      // 1. 8 Perimeter Galvanized Standards (Ø48.3mm w/ Base Collar, Screw Jack, Real 8-Hole Rosettes & Spigot Joints!)
       const standardsGroup = new THREE.Group();
-      xs.forEach((x) => {
-        zs.forEach((z) => {
+      xs.forEach((x, xi) => {
+        zs.forEach((z, zi) => {
+          if (xi === 1 && zi === 1) return; // Open central shaft around rebar cage
           const leg = new THREE.Group();
-          const base = box(0.15, 0.02, 0.15, mats.galv);
-          base.position.set(x, 0.01, z);
+          // Adjustable Base Jack (base plate + threaded spindle + wing nut)
+          const basePlate = box(0.15, 0.018, 0.15, mats.galv);
+          basePlate.position.set(x, 0.20, z);
           const spindle = cyl(0.019, 0.019, 0.22, mats.galv, 10);
-          spindle.position.set(x, 0.12, z);
-          const wingNut = cyl(0.042, 0.042, 0.028, mats.dark, 12);
-          wingNut.position.set(x, 0.14, z);
-          const post = cyl(0.027, 0.027, postH, mats.galv, 12);
-          post.position.set(x, 0.18 + postH / 2, z);
-          leg.add(base, spindle, wingNut, post);
+          spindle.position.set(x, 0.30, z);
+          const wingNut = cyl(0.040, 0.040, 0.024, mats.galv, 12);
+          wingNut.position.set(x, 0.28, z);
+          const nutHandleL = box(0.095, 0.012, 0.014, mats.galv); nutHandleL.position.set(x, 0.28, z);
+          // Authentic Base Collar (Ø57mm OD sleeve sitting on base jack w/ integrated bottom rosette)
+          const baseCollar = cyl(0.030, 0.030, 0.24, mats.galv, 12);
+          baseCollar.position.set(x, 0.36, z);
+          // Vertical standard tube (Ø48.3mm)
+          const post = cyl(0.0245, 0.0245, postH, mats.galv, 12);
+          post.position.set(x, 0.28 + postH / 2, z);
+          // Spigot joint connector ring at 2.0m height lift
+          const spigotRing = cyl(0.029, 0.029, 0.08, mats.dark, 12);
+          spigotRing.position.set(x, 2.26, z);
+          const spigotPin = cyl(0.008, 0.008, 0.078, mats.galv, 8);
+          spigotPin.rotation.z = Math.PI / 2; spigotPin.position.set(x, 2.26, z);
+          leg.add(basePlate, spindle, wingNut, nutHandleL, baseCollar, post, spigotRing, spigotPin);
 
-          // Continuous Rosette Discs every ~43cm along standard
+          // 11 REAL 8-hole extruded Ring-Lock Rosettes welded every 35cm (visual scale for 50cm spec)
           allRosettes.forEach((ry) => {
-            const disc = cyl(0.066, 0.066, 0.015, mats.galv, 16);
-            disc.position.set(x, ry, z);
-            const hub = cyl(0.035, 0.035, 0.024, mats.dark, 12);
-            hub.position.set(x, ry, z);
-            leg.add(disc, hub);
+            const rMesh = new THREE.Mesh(rosetteGeo, mats.galv);
+            rMesh.position.set(x, ry + 0.006, z);
+            leg.add(rMesh);
           });
 
-          // Top U-Head Jack cradling the primary red steel channels
-          const uStem = cyl(0.019, 0.019, 0.16, mats.galv, 10);
-          uStem.position.set(x, 3.04, z);
-          const uNut = cyl(0.040, 0.040, 0.025, mats.dark, 10);
-          uNut.position.set(x, 3.01, z);
-          const uBase = box(0.14, 0.022, 0.16, mats.galv);
-          uBase.position.set(x, 3.10, z);
-          const uF = box(0.14, 0.09, 0.02, mats.galv); uF.position.set(x, 3.15, z + 0.07);
-          const uB = box(0.14, 0.09, 0.02, mats.galv); uB.position.set(x, 3.15, z - 0.07);
-          leg.add(uStem, uNut, uBase, uF, uB);
+          // Crisp red/white inspection Scafftag on front-left corner standard
+          if (xi === 0 && zi === 2) {
+            const tag = box(0.065, 0.19, 0.014, mats.white || mats.galv);
+            tag.position.set(x - 0.048, 0.88, z + 0.038);
+            const tagTop = box(0.066, 0.052, 0.016, mats.red);
+            tagTop.position.set(x - 0.048, 0.945, z + 0.039);
+            leg.add(tag, tagTop);
+          }
 
-          tagExplode(leg, x * 0.2, 0, z * 0.22);
+          tagExplode(leg, x * 0.22, 0, z * 0.22);
           standardsGroup.add(leg);
         });
       });
       root.add(standardsGroup);
 
-      // 2. Ledgers, Transoms, Wedge Heads & Full 3-Lift Galvanized Node-to-Node Diagonal Braces
+      // 2. Real Forged Ledger Wedge-Heads w/ Captive Tapered Wedge Pins + Forged Diagonal Wedge-Heads
       const bracingGroup = new THREE.Group();
-      function addLedger(p1, p2) {
+      function addForgedWedgeHead(pt, dirVec, isDiag) {
+        const jaw = box(0.046, isDiag ? 0.044 : 0.038, 0.032, mats.galv);
+        jaw.position.copy(pt);
+        jaw.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), dirVec.clone().normalize());
+        // Captive tapered gravity-lock wedge pin hammered vertically through the rosette hole!
+        const wedge = box(0.012, 0.088, 0.018, mats.dark);
+        wedge.position.set(pt.x, pt.y + 0.008, pt.z);
+        wedge.rotation.z = isDiag ? 0.12 : 0.08;
+        const wedgeTop = box(0.022, 0.014, 0.024, mats.galv);
+        wedgeTop.position.set(pt.x, pt.y + 0.052, pt.z);
+        bracingGroup.add(jaw, wedge, wedgeTop);
+      }
+
+      function addRLedger(p1, p2) {
+        const dir = new THREE.Vector3().subVectors(p2, p1).normalize();
         const bar = buildStrutBetween(p1, p2, 0.020, mats.galv);
         bracingGroup.add(bar);
-        [0.05, 0.95].forEach((t) => {
-          const pt = new THREE.Vector3().lerpVectors(p1, p2, t);
-          const head = box(0.045, 0.045, 0.045, mats.dark);
-          head.position.copy(pt);
-          const pin = box(0.014, 0.072, 0.014, mats.galv);
-          pin.position.set(pt.x, pt.y + 0.01, pt.z);
-          bracingGroup.add(head, pin);
-        });
+        addForgedWedgeHead(new THREE.Vector3().lerpVectors(p1, p2, 0.045), dir, false);
+        addForgedWedgeHead(new THREE.Vector3().lerpVectors(p1, p2, 0.955), dir.clone().negate(), false);
       }
 
+      // Perimeter & cross ledgers at every working tier
       tiers.forEach((y) => {
-        for (let i = 0; i < xs.length - 1; i++) {
-          zs.forEach((z) => {
-            addLedger(new THREE.Vector3(xs[i], y, z), new THREE.Vector3(xs[i + 1], y, z));
-          });
+        // Outer X ledgers (front z=+1.12, back z=-1.12)
+        for (let i = 0; i < 2; i++) {
+          addRLedger(new THREE.Vector3(xs[i], y, zs[0]), new THREE.Vector3(xs[i + 1], y, zs[0]));
+          addRLedger(new THREE.Vector3(xs[i], y, zs[2]), new THREE.Vector3(xs[i + 1], y, zs[2]));
         }
-        xs.forEach((x) => {
-          addLedger(new THREE.Vector3(x, y, zs[0]), new THREE.Vector3(x, y, zs[1]));
-        });
+        // Outer Z ledgers (left x=-1.12, right x=+1.12)
+        for (let j = 0; j < 2; j++) {
+          addRLedger(new THREE.Vector3(xs[0], y, zs[j]), new THREE.Vector3(xs[0], y, zs[j + 1]));
+          addRLedger(new THREE.Vector3(xs[2], y, zs[j]), new THREE.Vector3(xs[2], y, zs[j + 1]));
+        }
+        // Middle transom bars supporting the planks around the open shaft (omitting through column center at lower levels)
+        if (y >= 2.40) {
+          addRLedger(new THREE.Vector3(xs[0], y, zs[1]), new THREE.Vector3(xs[2], y, zs[1]));
+          addRLedger(new THREE.Vector3(xs[1], y, zs[0]), new THREE.Vector3(xs[1], y, zs[2]));
+        }
       });
 
-      // Full zigzag/X diagonal bracing across all 3 vertical lifts on front, back, left, center & right faces
-      for (let t = 0; t < tiers.length - 1; t++) {
-        const y0 = tiers[t];
-        const y1 = tiers[t + 1];
-        zs.forEach((z) => {
-          const d1 = buildStrutBetween(new THREE.Vector3(xs[0], y0, z), new THREE.Vector3(xs[1], y1, z), 0.017, mats.galv);
-          const d2 = buildStrutBetween(new THREE.Vector3(xs[1], y1, z), new THREE.Vector3(xs[2], y0, z), 0.017, mats.galv);
-          const d3 = buildStrutBetween(new THREE.Vector3(xs[0], y1, z), new THREE.Vector3(xs[1], y0, z), 0.017, mats.galv);
-          const d4 = buildStrutBetween(new THREE.Vector3(xs[1], y0, z), new THREE.Vector3(xs[2], y1, z), 0.017, mats.galv);
-          bracingGroup.add(d1, d2, d3, d4);
+      // Alternating single-bay diagonal braces matching the real photo's crisp silhouette
+      const diagFaces = [
+        { a: [0, 2], b: [1, 2], tiers: [0, 2, 4] },
+        { a: [1, 2], b: [2, 2], tiers: [1, 3] },
+        { a: [0, 0], b: [1, 0], tiers: [1, 3] },
+        { a: [1, 0], b: [2, 0], tiers: [0, 2, 4] },
+        { a: [0, 0], b: [0, 1], tiers: [0, 2] },
+        { a: [0, 1], b: [0, 2], tiers: [1, 3] },
+        { a: [2, 0], b: [2, 1], tiers: [1, 3] },
+        { a: [2, 1], b: [2, 2], tiers: [0, 2, 4] },
+      ];
+      diagFaces.forEach((f) => {
+        f.tiers.forEach((ti) => {
+          const y0 = tiers[ti], y1 = tiers[ti + 1];
+          const pA = new THREE.Vector3(xs[f.a[0]], y0, zs[f.a[1]]);
+          const pB = new THREE.Vector3(xs[f.b[0]], y1, zs[f.b[1]]);
+          const dVec = new THREE.Vector3().subVectors(pB, pA).normalize();
+          bracingGroup.add(buildStrutBetween(pA, pB, 0.017, mats.galv));
+          // Authentic forged swivel diagonal wedge-heads locking into wide 45° rosette holes!
+          addForgedWedgeHead(new THREE.Vector3().lerpVectors(pA, pB, 0.045), dVec, true);
+          addForgedWedgeHead(new THREE.Vector3().lerpVectors(pA, pB, 0.955), dVec.clone().negate(), true);
         });
-        xs.forEach((x) => {
-          const ds1 = buildStrutBetween(new THREE.Vector3(x, y0, zs[0]), new THREE.Vector3(x, y1, zs[1]), 0.017, mats.galv);
-          const ds2 = buildStrutBetween(new THREE.Vector3(x, y1, zs[0]), new THREE.Vector3(x, y0, zs[1]), 0.017, mats.galv);
-          bracingGroup.add(ds1, ds2);
-        });
-      }
-      tagExplode(bracingGroup, 0, 0.25, 0);
+      });
+      tagExplode(bracingGroup, 0, 0.28, 0);
       root.add(bracingGroup);
 
-      // 3. Primary & Secondary RED Twin-Channel Steel Beams (Exact Match to Official Ring-Lock Render!)
-      const beamsGroup = new THREE.Group();
-      // 2 Primary longitudinal red twin-channel waler beams cradling inside the U-heads
-      zs.forEach((z) => {
-        [-0.032, 0.032].forEach((dz) => {
-          const pri = box(2.56, 0.11, 0.038, mats.red);
-          pri.position.set(0, 3.165, z + dz);
-          beamsGroup.add(pri);
-        });
-        // Spacer bolts along primary channels
-        [-0.95, -0.45, 0, 0.45, 0.95].forEach((bx) => {
-          const spacer = box(0.03, 0.06, 0.09, mats.dark);
-          spacer.position.set(bx, 3.165, z);
-          beamsGroup.add(spacer);
-        });
-      });
+      // 3. Multi-Level Perforated Galvanized Steel Planks (Metal Decks)
+      const decksGroup = new THREE.Group();
+      // Starter deck along front-left bay (resting right above footing edge)
+      decksGroup.add(buildGalvDeck(xs[0], xs[2], 0.88, 0.36, 0.34));
+      decksGroup.add(buildGalvDeck(xs[0], xs[2], 0.50, 0.36, 0.34));
 
-      // 8 Secondary transverse red twin-channel steel beams crossing the top
-      for (let i = 0; i < 8; i++) {
-        const sx = -1.14 + (i * 2.28) / 7;
-        [-0.025, 0.025].forEach((dx) => {
-          const sec = box(0.032, 0.095, 1.56, mats.red);
-          sec.position.set(sx + dx, 3.27, 0);
-          beamsGroup.add(sec);
-        });
-        // End splice plates
-        [-0.72, 0.72].forEach((ez) => {
-          const bolt = box(0.09, 0.05, 0.03, mats.dark);
-          bolt.position.set(sx, 3.27, ez);
-          beamsGroup.add(bolt);
-        });
+      // Mid working deck (y=1.76) with protective phenolic dark shutter plate leaning inside
+      decksGroup.add(buildGalvDeck(xs[0], xs[2], 0.88, 1.76, 0.34));
+      decksGroup.add(buildGalvDeck(xs[0], xs[2], -0.88, 1.76, 0.34));
+      const darkBoard = box(0.46, 0.58, 0.025, mats.darkAcrow || mats.dark);
+      darkBoard.position.set(-0.22, 2.06, 0.34);
+      decksGroup.add(darkBoard);
+
+      // Internal galvanized angled access ladder inside back-right bay (visible in close-up photo)
+      const ladder = new THREE.Group();
+      const lBotL = new THREE.Vector3(0.42, 0.34, -0.92), lTopL = new THREE.Vector3(0.18, 1.82, -0.34);
+      const lBotR = new THREE.Vector3(0.76, 0.34, -0.92), lTopR = new THREE.Vector3(0.52, 1.82, -0.34);
+      ladder.add(buildStrutBetween(lBotL, lTopL, 0.017, mats.galv));
+      ladder.add(buildStrutBetween(lBotR, lTopR, 0.017, mats.galv));
+      for (let k = 1; k <= 6; k++) {
+        const frac = k / 7;
+        const pL = new THREE.Vector3().lerpVectors(lBotL, lTopL, frac);
+        const pR = new THREE.Vector3().lerpVectors(lBotR, lTopR, frac);
+        ladder.add(buildStrutBetween(pL, pR, 0.012, mats.galv));
       }
-      tagExplode(beamsGroup, 0, 0.72, 0);
-      root.add(beamsGroup);
+      root.add(ladder);
 
-      return { root, part: 'Tour Ring-Lock 2 travées : Vérins + Rosaces + Diagonales X + Filières doubles rouges' };
+      // Front-left red/white safety perimeter warning barrier tube (exact close-up detail!)
+      const warnPost = cyl(0.022, 0.022, 0.72, mats.galv, 10);
+      warnPost.position.set(-1.38, 0.42, 1.38);
+      root.add(warnPost);
+      for (let seg = 0; seg < 6; seg++) {
+        const barMat = seg % 2 === 0 ? mats.red : (mats.white || mats.galv);
+        const barSeg = cyl(0.020, 0.020, 0.24, barMat, 10);
+        barSeg.rotation.z = Math.PI / 2;
+        barSeg.position.set(-1.24 + seg * 0.24, 0.74, 1.38);
+        root.add(barSeg);
+      }
+
+      // Upper working deck (y=3.16) framing right & left bays with underside C-ribs
+      decksGroup.add(buildGalvDeck(xs[0], xs[1], 0.86, 3.16, 0.34));
+      decksGroup.add(buildGalvDeck(xs[0], xs[1], 0.48, 3.16, 0.34));
+      decksGroup.add(buildGalvDeck(xs[1], xs[2], 0.86, 3.16, 0.34));
+      decksGroup.add(buildGalvDeck(xs[1], xs[2], -0.86, 3.16, 0.34));
+      decksGroup.add(buildGalvDeck(xs[1], xs[2], -0.48, 3.16, 0.34));
+
+      // Top full perimeter access deck (y=3.86)
+      decksGroup.add(buildGalvDeck(xs[0], xs[2], 0.88, 3.86, 0.34));
+      decksGroup.add(buildGalvDeck(xs[0], xs[2], -0.88, 3.86, 0.34));
+      tagExplode(decksGroup, 0, 0.72, 0);
+      root.add(decksGroup);
+
+      return { root, part: 'Tour Ring-Lock Galvanisée 2×2 : Vérins + Rosaces + Plateaux perforés + Diagonales + Noyau béton/ferraillage' };
     }
 
     // 13. ACROW Combishore System (Measured vs acrow-combishore-system-cover.webp: 4x3 = 12 Galvanized Legs + 3 Tiers + Black Horizontal Collar Bars + Node-to-Node Diagonals + 12 Top 4-Prong Forkheads)
