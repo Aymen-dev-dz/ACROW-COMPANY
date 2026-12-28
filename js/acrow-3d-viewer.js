@@ -477,7 +477,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     19: { labels: ['Bague Verrouillage K', 'Collier Orientable', 'Vérin Fileté Alu-Prop', 'Platine Tête Plate'], items: ['rosette_node', 'swivel_coupler', 'base_jack', 'forkhead'] },
     20: { labels: ['Tête Fourche 4 Doigts', 'Trépied Repliable', 'Manchon Écrou G-Pin', 'Bride Poutrelle P20'], items: ['forkhead', 'tripod', 'base_jack', 'h20_clamp'] },
     21: { labels: ['Bogie à Galets', 'Tige Cône Tunnel', 'Ridoir Dégarnissage', 'Anneau Manutention'], items: ['wheel_bogie', 'tie_dw16', 'turnbuckle', 'lift_hook'] },
-    22: { labels: ['Console Triangulée CB', 'Cône Ancrage M24', 'Échelle Accès Galva', 'Étai Inclinaison Grimpant'], items: ['u_head', 'tie_dw16', 'swivel_coupler', 'pps_prop'] }
+    22: { labels: ['Console Triangulée CB', 'Cône Ancrage M24', 'Échelle Accès Galva', 'Étai Inclinaison Grimpant'], items: ['u_head', 'tie_dw16', 'swivel_coupler', 'pps_prop'] },
+    24: { labels: ['Collier Fixe 90° (EN 74)', 'Collier Tournant (Orientable)', 'Collier Manchon', 'Vérin de Pied 600 mm'], items: ['swivel_coupler', 'h20_clamp', 'u_head', 'base_jack'] }
   };
 
   function buildAccessoryItem(kind) {
@@ -766,7 +767,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
         function buildEcoColPanel() {
           const pg = new THREE.Group();
-          const board = box(pWidth - 0.02, colH - 0.02, 0.022, mats.darkAcrow);
+          const board = box(pWidth - 0.02, colH - 0.02, 0.022, mats.whiteAcrow);
           board.position.z = -pThick / 2 + 0.011;
           pg.add(board);
 
@@ -988,7 +989,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
       const panelCount = 4;
       const totalW = pw * panelCount;
       const wallZ = -0.48;
-      const beigeBoardMat = new THREE.MeshStandardMaterial({ color: 0xafa08c, roughness: 0.80, metalness: 0.04 });
+      const beigeBoardMat = mats.whiteAcrow;
 
       // 1. Long Row of 4 Red ECO-Form Horizontal Wall Panels (facing +Z toward camera)
       const wallGroup = new THREE.Group();
@@ -1227,7 +1228,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
       const buildTechPanel = (w, height, frameMat = mats.red) => {
         const ribs = Math.max(2, Math.round(height / 0.34));
-        const p = buildPanel(w, height, frameMat, mats.darkAcrow, ribs);
+        const p = buildPanel(w, height, frameMat, mats.whiteAcrow, ribs);
         // Dark concrete-contact backing inside pouring cavity
         const innerSkin = box(w - 0.02, height - 0.02, 0.010, mats.dark);
         innerSkin.position.z = 0.052;
@@ -3722,6 +3723,143 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
       root.add(topForm);
 
       return { root, part: 'ACROW Crane Climbing · Consoles CB bleues + 3 Plateformes + Échelles + Banches grimpantes' };
+    }
+
+    // 24. ACROW Tube & Collier (Exact Match to pdf/acrow-tube-collier.pdf: Ø48.3mm EN 39 Tubes, EN 74-1 Forged Fixed & Swivel Couplers, Perforated Steel Planks, EN 1999 Alu Lattice Beam, EN 131 Ladder & Base Jacks)
+    if (catalogId === 24) {
+      addConcretePad(root, 4.6, 3.2);
+
+      const xs = [-1.45, 0, 1.45];
+      const zs = [-0.62, 0.62];
+      const ledgerYs = [0.32, 1.38, 2.44, 3.12, 3.48];
+      const postH = 3.55;
+
+      // 1. Timber Sills + Base Plates / Adjustable 600mm Screw Jacks + 6 Vertical Ø48.3mm Galvanized Posts
+      const postsGroup = new THREE.Group();
+      xs.forEach((x) => {
+        const sill = box(0.24, 0.05, 1.66, mats.timber || mats.h20);
+        sill.position.set(x, 0.025, 0);
+        postsGroup.add(sill);
+
+        zs.forEach((z) => {
+          const basePlate = box(0.15, 0.018, 0.15, mats.galv);
+          basePlate.position.set(x, 0.059, z);
+          const spindle = cyl(0.019, 0.019, 0.24, mats.galv, 10);
+          spindle.position.set(x, 0.18, z);
+          const nut = cyl(0.040, 0.040, 0.026, mats.galv, 10);
+          nut.position.set(x, 0.16, z);
+          const post = cyl(0.0245, 0.0245, postH, mats.galv, 12);
+          post.position.set(x, 0.16 + postH / 2, z);
+          // Collier joint (manchon EN 74) at mid-height
+          const manchon = cyl(0.031, 0.031, 0.11, mats.dark, 12);
+          manchon.position.set(x, 1.92, z);
+          postsGroup.add(basePlate, spindle, nut, post, manchon);
+        });
+      });
+      tagExplode(postsGroup, 0, 0, 0);
+      root.add(postsGroup);
+
+      // 2. Runners (Longitudinal), Bearers (Transverse), Double Guardrails & Forged EN 74-1 Fixed Couplers
+      const frameGroup = new THREE.Group();
+      function addFixedCoupler(pt) {
+        const body = box(0.068, 0.068, 0.068, mats.dark);
+        body.position.copy(pt);
+        const tBolt = cyl(0.010, 0.010, 0.105, mats.chromeBolt, 8);
+        tBolt.rotation.x = Math.PI / 2;
+        tBolt.position.copy(pt);
+        frameGroup.add(body, tBolt);
+      }
+
+      ledgerYs.forEach((y, li) => {
+        zs.forEach((z) => {
+          const run = buildStrutBetween(new THREE.Vector3(xs[0] - 0.16, y, z), new THREE.Vector3(xs[2] + 0.16, y, z), 0.022, mats.galv);
+          frameGroup.add(run);
+          xs.forEach((x) => addFixedCoupler(new THREE.Vector3(x, y, z)));
+        });
+        if (li <= 2) {
+          xs.forEach((x) => {
+            const tr = buildStrutBetween(new THREE.Vector3(x, y + 0.038, zs[0] - 0.14), new THREE.Vector3(x, y + 0.038, zs[1] + 0.14), 0.021, mats.galv);
+            frameGroup.add(tr);
+          });
+        }
+      });
+
+      // Cross Bracing & Diagonal Bracing w/ Swivel Couplers (Collier Tournant EN 74)
+      const diagPairs = [
+        [new THREE.Vector3(xs[0], 0.32, zs[1] + 0.045), new THREE.Vector3(xs[1], 2.44, zs[1] + 0.045)],
+        [new THREE.Vector3(xs[1], 2.44, zs[1] + 0.045), new THREE.Vector3(xs[2], 0.32, zs[1] + 0.045)],
+        [new THREE.Vector3(xs[0], 2.44, zs[0] - 0.045), new THREE.Vector3(xs[1], 0.32, zs[0] - 0.045)],
+        [new THREE.Vector3(xs[1], 0.32, zs[0] - 0.045), new THREE.Vector3(xs[2], 2.44, zs[0] - 0.045)],
+        [new THREE.Vector3(xs[0] - 0.04, 0.32, zs[0]), new THREE.Vector3(xs[0] - 0.04, 2.44, zs[1])],
+        [new THREE.Vector3(xs[0] - 0.04, 2.44, zs[0]), new THREE.Vector3(xs[0] - 0.04, 0.32, zs[1])],
+        [new THREE.Vector3(xs[2] + 0.04, 0.32, zs[0]), new THREE.Vector3(xs[2] + 0.04, 2.44, zs[1])],
+        [new THREE.Vector3(xs[2] + 0.04, 2.44, zs[0]), new THREE.Vector3(xs[2] + 0.04, 0.32, zs[1])]
+      ];
+      diagPairs.forEach(([a, b]) => {
+        frameGroup.add(buildStrutBetween(a, b, 0.019, mats.galv));
+        addFixedCoupler(new THREE.Vector3().lerpVectors(a, b, 0.04));
+        addFixedCoupler(new THREE.Vector3().lerpVectors(a, b, 0.96));
+      });
+      tagExplode(frameGroup, 0, 0.25, 0);
+      root.add(frameGroup);
+
+      // 3. Perforated Galvanized Steel Planks (EN 12810 / 12811-1) on Mid & Top Working Decks
+      const plankGroup = new THREE.Group();
+      function addSteelPlank(x0, x1, zC, yT, wZ) {
+        const len = Math.abs(x1 - x0) - 0.04, cx = (x0 + x1) / 2;
+        const pTop = box(len, 0.036, wZ, mats.galv); pTop.position.set(cx, yT, zC);
+        plankGroup.add(pTop);
+        const nS = Math.max(5, Math.round(len / 0.18));
+        for (let k = 0; k < nS; k++) {
+          const sx = cx - len / 2 + 0.10 + (k * (len - 0.20)) / (nS - 1);
+          const slot = box(0.045, 0.008, wZ - 0.08, mats.dark);
+          slot.position.set(sx, yT + 0.016, zC);
+          plankGroup.add(slot);
+        }
+      }
+      [1.44, 2.50].forEach((py) => {
+        [-0.38, -0.02, 0.34].forEach((pz) => {
+          addSteelPlank(xs[0], xs[1], pz, py, 0.31);
+          addSteelPlank(xs[1], xs[2], pz, py, 0.31);
+        });
+      });
+      const toe = box(2.96, 0.14, 0.024, mats.timber || mats.h20);
+      toe.position.set(0, 2.58, zs[1] - 0.04);
+      plankGroup.add(toe);
+      tagExplode(plankGroup, 0, 0.55, 0);
+      root.add(plankGroup);
+
+      // 4. Aluminium Lattice Bridging Beam (Poutre de franchissement EN 1999-1-1, H=450mm) overhead
+      const trussGroup = new THREE.Group();
+      const tyB = 3.52, tyT = 3.94, tz = zs[1];
+      trussGroup.add(
+        buildStrutBetween(new THREE.Vector3(xs[0] - 0.18, tyB, tz), new THREE.Vector3(xs[2] + 0.18, tyB, tz), 0.022, mats.chromeBolt),
+        buildStrutBetween(new THREE.Vector3(xs[0] - 0.18, tyT, tz), new THREE.Vector3(xs[2] + 0.18, tyT, tz), 0.022, mats.chromeBolt)
+      );
+      const nB = 8;
+      for (let i = 0; i < nB; i++) {
+        const ax = -1.60 + (i * 3.20) / nB;
+        const bx = -1.60 + ((i + 1) * 3.20) / nB;
+        const y0 = i % 2 === 0 ? tyB : tyT;
+        const y1 = i % 2 === 0 ? tyT : tyB;
+        trussGroup.add(buildStrutBetween(new THREE.Vector3(ax, y0, tz), new THREE.Vector3(bx, y1, tz), 0.014, mats.chromeBolt));
+      }
+      tagExplode(trussGroup, 0, 0.85, 0.25);
+      root.add(trussGroup);
+
+      // 5. Aluminium Non-Slip Access Ladder (EN 131-1,2&3) climbing up right bay
+      const ladder = new THREE.Group();
+      const lBL = new THREE.Vector3(0.45, 0.05, 0.96), lTL = new THREE.Vector3(0.45, 2.75, 0.42);
+      const lBR = new THREE.Vector3(0.83, 0.05, 0.96), lTR = new THREE.Vector3(0.83, 2.75, 0.42);
+      ladder.add(buildStrutBetween(lBL, lTL, 0.018, mats.chromeBolt));
+      ladder.add(buildStrutBetween(lBR, lTR, 0.018, mats.chromeBolt));
+      for (let r = 1; r <= 9; r++) {
+        const f = r / 10;
+        ladder.add(buildStrutBetween(new THREE.Vector3().lerpVectors(lBL, lTL, f), new THREE.Vector3().lerpVectors(lBR, lTR, f), 0.013, mats.chromeBolt));
+      }
+      root.add(ladder);
+
+      return { root, part: 'Tube & Collier (EN 39 Ø48.3mm) · Colliers EN 74 + Plateaux perforés + Poutre Alu EN 1999 + Échelle EN 131' };
     }
 
     // 1. General Product Range (High-Detail Multi-System ACROW CAD Showroom: AluDeck + Perforated Beam + Tech-Form White-Logo Wall + TFC Clamps + PPS Props + Rebar)
