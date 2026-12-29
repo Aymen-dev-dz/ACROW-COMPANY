@@ -4275,12 +4275,17 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     });
   });
 
+  let pendingCatalog = null;
   window.addEventListener('acrow:catalog-change', (e) => {
     if (e.detail && e.detail.id) {
-      loadModel(e.detail.id, e.detail.title);
+      pendingCatalog = { id: e.detail.id, title: e.detail.title };
       presets.forEach((btn) => {
         btn.classList.toggle('is-active', parseInt(btn.getAttribute('data-3d-id'), 10) === e.detail.id);
       });
+      // Avoid rebuilding heavy WebGL geometries while the 3D viewer is hidden during mobile swipe
+      if (isVisible) {
+        loadModel(e.detail.id, e.detail.title);
+      }
     }
   });
 
@@ -4295,6 +4300,9 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     void stageBox.offsetWidth;
     stageBox.classList.add('is-revealed');
     isVisible = true;
+    if (pendingCatalog && pendingCatalog.id !== currentCatalogId) {
+      loadModel(pendingCatalog.id, pendingCatalog.title);
+    }
     if (focus3DBtn) {
       focus3DBtn.setAttribute('aria-expanded', 'true');
       focus3DBtn.innerHTML = '<i class="bi bi-eye-slash"></i> <span>Masquer Modèle 3D</span>';

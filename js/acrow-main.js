@@ -875,6 +875,7 @@
         let isGridMode = false;
         let isSectionVisible = true;
         let ignoreMobileScrollSync = false;
+        let scrollSyncUnlockTimer = null;
         let autoSlideTimer = null;
         const AUTOPLAY_DELAY = 4200;
 
@@ -914,12 +915,13 @@
           const targetCard = cards[idx];
           if (!targetCard) return;
           ignoreMobileScrollSync = true;
+          if (scrollSyncUnlockTimer) clearTimeout(scrollSyncUnlockTimer);
           const targetLeft = targetCard.offsetLeft - (stageTrack.clientWidth - targetCard.offsetWidth) / 2;
           stageTrack.scrollTo({
             left: Math.max(0, targetLeft),
             behavior: smooth ? 'smooth' : 'auto'
           });
-          setTimeout(() => { ignoreMobileScrollSync = false; }, smooth ? 420 : 220);
+          scrollSyncUnlockTimer = setTimeout(() => { ignoreMobileScrollSync = false; }, smooth ? 420 : 180);
         }
 
         function renderGridPanel() {
@@ -1152,8 +1154,11 @@
             quoteBtn.href = `devis.html?sujet=${encodeURIComponent('Étude 3D — ' + cat.title)}`;
           }
 
+          const prevActive = window.__ACROW_ACTIVE_CATALOG;
           window.__ACROW_ACTIVE_CATALOG = cat;
-          window.dispatchEvent(new CustomEvent('acrow:catalog-change', { detail: cat }));
+          if (!prevActive || prevActive.id !== cat.id) {
+            window.dispatchEvent(new CustomEvent('acrow:catalog-change', { detail: cat }));
+          }
         }
 
         function goToIndex(idx, userTriggered = true) {
@@ -1275,9 +1280,6 @@
             chip.classList.add('active');
             currentCategory = chip.getAttribute('data-filter') || 'all';
             currentIndex = 0;
-            if (isMobileMode() && typeof chip.scrollIntoView === 'function') {
-              chip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-            }
             renderStage();
           });
         });

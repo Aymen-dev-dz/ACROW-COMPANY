@@ -2042,7 +2042,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       margin: 12px 0 8px;
-      padding-bottom: 16px;
+      padding-bottom: 76px;
     }
     .kiosk-grid-panel[hidden] {
       display: none !important;
@@ -2215,7 +2215,6 @@
         overflow-x: auto;
         overflow-y: hidden;
         scroll-snap-type: x mandatory;
-        scroll-behavior: smooth;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
         transform-style: flat;

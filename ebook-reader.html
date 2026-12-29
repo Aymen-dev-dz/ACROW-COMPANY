@@ -41,7 +41,7 @@
       --theater-glow: radial-gradient(ellipse at center, rgba(0, 82, 163, 0.28) 0%, rgba(204, 0, 0, 0.12) 40%, transparent 70%);
       --text-main: #ffffff;
       --text-muted: #94a3b8;
-      --page-shadow: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.85)) drop-shadow(0 6px 16px rgba(0, 0, 0, 0.6));
+      --page-shadow: 0 28px 60px rgba(0, 0, 0, 0.72), 0 8px 20px rgba(0, 0, 0, 0.48);
     }
 
     body.light-theme {
@@ -49,7 +49,7 @@
       --theater-glow: radial-gradient(ellipse at center, rgba(0, 51, 102, 0.08) 0%, rgba(204, 0, 0, 0.04) 50%, transparent 75%);
       --text-main: #0f172a;
       --text-muted: #475569;
-      --page-shadow: drop-shadow(0 20px 40px rgba(0, 26, 51, 0.22)) drop-shadow(0 4px 12px rgba(0, 26, 51, 0.12));
+      --page-shadow: 0 22px 44px rgba(0, 26, 51, 0.22), 0 6px 14px rgba(0, 26, 51, 0.12);
     }
 
     * {
@@ -310,7 +310,7 @@
       position: relative;
       overflow: hidden;
       perspective: 2500px;
-      padding: 15px 30px;
+      padding: 8px 22px 10px;
     }
 
     .book-ambient-glow {
@@ -332,13 +332,13 @@
       justify-content: center;
       transition: transform 0.2s ease-out;
       transform-origin: center center;
-      will-change: transform;
     }
 
     .book-physical-shadow {
       position: relative;
-      filter: var(--page-shadow);
-      transition: filter 0.3s ease;
+      border-radius: 6px;
+      box-shadow: var(--page-shadow);
+      transition: box-shadow 0.3s ease;
     }
 
     /* FLIPBOOK CONTAINER (STPAGEFLIP HOST) */
@@ -362,6 +362,31 @@
       display: block;
       object-fit: contain;
       image-rendering: auto;
+      filter: contrast(1.12) brightness(0.99);
+    }
+
+    /* Interactive HD Magnifier Loupe */
+    .reader-loupe {
+      position: fixed;
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 0 0 1.5px rgba(0, 51, 102, 0.35), inset 0 0 16px rgba(0, 0, 0, 0.08);
+      pointer-events: none;
+      z-index: 950;
+      display: none;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .reader-loupe canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      filter: contrast(1.14);
+    }
+    body.loupe-active #bookWrapper {
+      cursor: zoom-in !important;
     }
 
     /* HARDCOVER STYLING (FRONT & BACK COVERS) */
@@ -598,6 +623,17 @@
     }
 
     /* RESPONSIVE DESIGN & MOBILE OPTIMIZATIONS */
+    @media (max-width: 1400px) {
+      .reader-toolbar { padding: 0 12px; gap: 8px; }
+      .logo-navbar { height: 26px; max-height: 26px; }
+      .toolbar-center { padding: 3px 9px; gap: 5px; }
+      .toolbar-right { gap: 4px; }
+      .tool-icon-btn { padding: 6px 8px; font-size: 0.78rem; }
+      #openNativePdfBtn span,
+      #toggleThumbnailsBtn span { display: none; }
+      .btn-devis-cta { padding: 6px 12px; font-size: 0.78rem; }
+      .btn-close-app { padding: 6px 11px; font-size: 0.80rem; }
+    }
     @media (max-width: 1100px) {
       .book-title-text { max-width: 180px; }
       .badge-3d { display: none; }
@@ -639,6 +675,7 @@
       #zoomOutBtn,
       #zoomResetBtn,
       #zoomInBtn,
+      #loupeToggleBtn,
       #toggleThumbnailsBtn,
       #fullscreenToggleBtn,
       .btn-devis-cta {
@@ -666,10 +703,28 @@
       }
     }
     @media (max-width: 480px) {
-      .reader-toolbar { padding: 0 6px; }
-      .logo-navbar { height: 21px; max-height: 22px; }
+      .reader-toolbar {
+        padding: 0 6px;
+        gap: 4px;
+      }
+      .toolbar-left { gap: 4px; flex-shrink: 1; }
+      .logo-navbar { height: 18px; max-height: 18px; max-width: 72px; }
+      .toolbar-center {
+        padding: 2px 5px;
+        gap: 3px;
+        flex-shrink: 0;
+      }
+      .nav-arrow-btn {
+        width: 26px;
+        height: 26px;
+        font-size: 0.78rem;
+      }
+      .page-counter-box { font-size: 0.74rem; gap: 3px; }
+      .page-input-num { width: 28px; font-size: 0.76rem; }
+      .toolbar-right { gap: 4px; }
+      .tool-icon-btn { padding: 5px 7px; }
       .btn-close-app span { display: none; }
-      .btn-close-app { padding: 6px 10px; }
+      .btn-close-app { padding: 6px 9px; }
     }
 
     /* Hide badge pill on standard laptops/desktops so full book title stays readable */
@@ -690,7 +745,8 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 12px;
-      z-index: 100;
+      z-index: 120;
+      pointer-events: auto;
       box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
       padding-bottom: max(6px, env(safe-area-inset-bottom));
     }
@@ -818,6 +874,9 @@
       </button>
       <button class="tool-icon-btn" id="zoomInBtn" title="Zoom Avant (+)">
         <i class="bi bi-zoom-in"></i>
+      </button>
+      <button class="tool-icon-btn" id="loupeToggleBtn" title="Loupe HD de précision (2.5x)" aria-pressed="false">
+        <i class="bi bi-search"></i>
       </button>
 
       <!-- Open Raw Vector PDF -->
@@ -1322,11 +1381,16 @@
         const page = await pdfDoc.getPage(vInfo.pdfPage);
         const baseViewport = page.getViewport({ scale: 1.0 });
 
-        // Ultra-crisp rendering for readable technical tables even at 3x zoom
+        // Optimal DPR-matched resolution (~1.5x-2.0x displayed CSS size) prevents thin PDF fonts
+        // from dropping out during 4.6x browser downsampling, and dynamically scales up on zoom.
         const isMob = window.innerWidth <= 768;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-        const targetH = isMob ? 1600 : 2200;
-        const scale = Math.min(isMob ? 3.2 : 4.0, (targetH / baseViewport.height) * dpr);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+        const cssRect = canvas.getBoundingClientRect();
+        const displayH = (cssRect && cssRect.height > 200) ? cssRect.height : (isMob ? 620 : 720);
+        const zoomFactor = currentScale > 1.05 ? Math.min(currentScale, 2.6) : 1.0;
+        const idealH = displayH * Math.max(dpr, 1.5) * zoomFactor * 1.35;
+        const targetH = Math.min(isMob ? 2400 : 3200, Math.max(isMob ? 1280 : 1480, idealH));
+        const scale = Math.min(isMob ? 3.5 : 4.2, targetH / baseViewport.height);
         const viewport = page.getViewport({ scale: scale });
 
         const ctx = canvas.getContext('2d', { alpha: false });
@@ -1544,6 +1608,22 @@
     const bookWrapper = document.getElementById('bookWrapper');
     const zoomPercentLabel = document.getElementById('zoomPercentLabel');
 
+    let crispZoomTimer = null;
+    function scheduleCrispZoomRerender() {
+      if (crispZoomTimer) clearTimeout(crispZoomTimer);
+      if (!pdfDoc || !pageFlip || currentScale <= 1.2) return;
+      crispZoomTimer = setTimeout(() => {
+        const cur = pageFlip.getCurrentPageIndex() + 1;
+        const vis = cur === 1 ? [1] : [cur, cur + 1, cur - 1];
+        vis.forEach((p) => {
+          if (p >= 1 && p <= totalPages) {
+            renderedPages.delete(p);
+            renderPage(p);
+          }
+        });
+      }, 240);
+    }
+
     function applyZoomTransform(instant = false) {
       if (zoomPercentLabel) zoomPercentLabel.textContent = `${Math.round(currentScale * 100)}%`;
       bookWrapper.style.transition = instant ? 'none' : 'transform 0.2s ease-out';
@@ -1555,6 +1635,7 @@
       } else {
         bookWrapper.style.cursor = isPanning ? 'grabbing' : 'grab';
         bookWrapper.style.transform = `translate(${translateX}px, ${translateY}px) scale(${currentScale})`;
+        scheduleCrispZoomRerender();
       }
     }
 
@@ -1565,6 +1646,68 @@
     document.getElementById('zoomOutBtn').addEventListener('click', () => {
       currentScale = Math.max(currentScale - 0.35, 0.8);
       applyZoomTransform();
+    });
+
+    // Interactive HD Magnifier Loupe (2.5x live canvas sampling)
+    const loupeBtn = document.getElementById('loupeToggleBtn');
+    const loupeEl = document.createElement('div');
+    loupeEl.className = 'reader-loupe';
+    const loupeCanvas = document.createElement('canvas');
+    loupeCanvas.width = 392;
+    loupeCanvas.height = 392;
+    loupeEl.appendChild(loupeCanvas);
+    document.body.appendChild(loupeEl);
+    const loupeCtx = loupeCanvas.getContext('2d', { alpha: false });
+    let isLoupeActive = false;
+    const LOUPE_ZOOM = 2.45;
+    const LOUPE_SIZE = 196;
+
+    function updateLoupeAt(clientX, clientY) {
+      if (!isLoupeActive) return;
+      const target = document.elementFromPoint(clientX, clientY);
+      const srcCanvas = target && target.tagName === 'CANVAS' && target.closest('.page')
+        ? target
+        : null;
+      if (!srcCanvas) {
+        loupeEl.style.display = 'none';
+        return;
+      }
+      const rect = srcCanvas.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      const relX = (clientX - rect.left) / rect.width;
+      const relY = (clientY - rect.top) / rect.height;
+      const sampleW = (LOUPE_SIZE / LOUPE_ZOOM) * (srcCanvas.width / rect.width);
+      const sampleH = (LOUPE_SIZE / LOUPE_ZOOM) * (srcCanvas.height / rect.height);
+      const sx = relX * srcCanvas.width - sampleW / 2;
+      const sy = relY * srcCanvas.height - sampleH / 2;
+
+      loupeCtx.fillStyle = '#ffffff';
+      loupeCtx.fillRect(0, 0, loupeCanvas.width, loupeCanvas.height);
+      loupeCtx.imageSmoothingEnabled = true;
+      loupeCtx.imageSmoothingQuality = 'high';
+      try {
+        loupeCtx.drawImage(srcCanvas, sx, sy, sampleW, sampleH, 0, 0, loupeCanvas.width, loupeCanvas.height);
+      } catch (_) {}
+
+      loupeEl.style.left = `${clientX - LOUPE_SIZE / 2}px`;
+      loupeEl.style.top = `${clientY - LOUPE_SIZE / 2}px`;
+      loupeEl.style.display = 'block';
+    }
+
+    if (loupeBtn) {
+      loupeBtn.addEventListener('click', () => {
+        isLoupeActive = !isLoupeActive;
+        loupeBtn.classList.toggle('active', isLoupeActive);
+        loupeBtn.setAttribute('aria-pressed', isLoupeActive ? 'true' : 'false');
+        document.body.classList.toggle('loupe-active', isLoupeActive);
+        if (!isLoupeActive) loupeEl.style.display = 'none';
+      });
+    }
+    window.addEventListener('mousemove', (e) => {
+      if (isLoupeActive) updateLoupeAt(e.clientX, e.clientY);
+    }, { passive: true });
+    window.addEventListener('mouseleave', () => {
+      loupeEl.style.display = 'none';
     });
     const zoomResetBtn = document.getElementById('zoomResetBtn');
     if (zoomResetBtn) {
