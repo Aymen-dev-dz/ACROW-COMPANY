@@ -3074,15 +3074,22 @@
               </a>
             </div>
 
-            <!-- Interactive Map Embed (OpenStreetMap + Direct Google Maps Sarl ACROW DZ Pin) -->
+            <!-- Interactive Map Embed (Google Maps Native + Direct Pin Link Bar) -->
             <div class="contact-map-frame">
               <iframe
-                src="https://www.openstreetmap.org/export/embed.html?bbox=3.2130%2C36.7050%2C3.2375%2C36.7220&amp;layer=mapnik&amp;marker=36.7136764%2C3.2251616"
-                loading="eager"
-                title="Carte ACROW DZ Dar El Beïda, Alger">
+                src="https://maps.google.com/maps?q=36.7136764,3.2251616+(Sarl+ACROW+DZ)&amp;z=16&amp;output=embed&amp;hl=fr"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+                title="Carte Sarl ACROW DZ — Dar El Beïda, Alger">
               </iframe>
-              <a href="https://www.google.com/maps/place/Sarl+ACROW+DZ/@36.7136764,3.2251616,17z/data=!3m1!4b1!4m6!3m5!1s0x128e5048c1555555:0xe54fa48203f0ef5b!8m2!3d36.7136764!4d3.2251616!16s%2Fg%2F11fy4l8wwv" target="_blank" rel="noopener" class="contact-map-overlay-btn">
-                <i class="bi bi-map-fill text-danger"></i> Ouvrir dans Google Maps
+            </div>
+            <div class="contact-map-bar">
+              <span class="contact-map-coords">
+                <i class="bi bi-geo-alt-fill text-danger"></i> 36.7137° N, 3.2252° E — Dar El Beïda, Alger
+              </span>
+              <a href="https://www.google.com/maps/place/Sarl+ACROW+DZ/@36.7136764,3.2251616,17z/data=!3m1!4b1!4m6!3m5!1s0x128e5048c1555555:0xe54fa48203f0ef5b!8m2!3d36.7136764!4d3.2251616!16s%2Fg%2F11fy4l8wwv" target="_blank" rel="noopener" class="contact-map-action-btn">
+                <i class="bi bi-sign-turn-right-fill"></i> Itinéraire Google Maps
               </a>
             </div>
 
@@ -3447,6 +3454,74 @@
   </script>
   <script type="module" src="js/acrow-3d-viewer.js"></script>
   <script src="js/acrow-i18n.js"></script>
+  <!-- Live Chantier Floating Pill & Modal (controlled from /admin) -->
+  <div id="acrowLiveHost" hidden>
+    <button type="button" id="acrowLiveFab" style="position:fixed;left:18px;bottom:20px;z-index:1040;display:inline-flex;align-items:center;gap:8px;background:#b91c1c;color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 16px;font-family:'Montserrat',sans-serif;font-size:0.8rem;font-weight:800;box-shadow:0 10px 26px rgba(185,28,28,0.45);cursor:pointer;">
+      <span style="width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,0.35);"></span>
+      <span>EN DIRECT</span>
+      <span id="acrowLiveFabLabel" style="font-weight:600;opacity:0.92;"></span>
+    </button>
+    <div id="acrowLiveModal" style="display:none;position:fixed;inset:0;z-index:2000;background:rgba(11,31,58,0.78);align-items:center;justify-content:center;padding:18px;">
+      <div style="width:min(860px,100%);background:#0b1f3a;color:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.55);border:1px solid rgba(255,255,255,0.14);">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#071529;">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <span style="background:#dc2626;color:#fff;font-size:0.7rem;font-weight:800;padding:3px 8px;border-radius:6px;white-space:nowrap;">● EN DIRECT</span>
+            <strong id="acrowLiveModalTitle" style="font-size:0.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Live Chantier</strong>
+          </div>
+          <button type="button" id="acrowLiveCloseBtn" style="background:rgba(255,255,255,0.12);border:0;color:#fff;width:32px;height:32px;border-radius:8px;font-size:1.1rem;cursor:pointer;" aria-label="Fermer">&times;</button>
+        </div>
+        <div id="acrowLivePlayerWrap" style="aspect-ratio:16/9;background:#000;width:100%;"></div>
+        <div id="acrowLiveMeta" style="padding:12px 16px;font-size:0.82rem;color:#cbd5e1;"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const host = document.getElementById('acrowLiveHost');
+      const fab = document.getElementById('acrowLiveFab');
+      const fabLabel = document.getElementById('acrowLiveFabLabel');
+      const modal = document.getElementById('acrowLiveModal');
+      const closeBtn = document.getElementById('acrowLiveCloseBtn');
+      const titleEl = document.getElementById('acrowLiveModalTitle');
+      const wrap = document.getElementById('acrowLivePlayerWrap');
+      const meta = document.getElementById('acrowLiveMeta');
+      if (!host || !fab || !modal) return;
+      let currentLive = null;
+
+      fetch('/api/public/live', { cache: 'no-store' })
+        .then((r) => r.ok ? r.json() : null)
+        .then((live) => {
+          if (!live || !live.active || !live.embedUrl) return;
+          currentLive = live;
+          fabLabel.textContent = live.location ? '— ' + live.location : '';
+          host.hidden = false;
+        })
+        .catch(() => {});
+
+      fab.addEventListener('click', () => {
+        if (!currentLive) return;
+        titleEl.textContent = currentLive.title || 'Live Chantier — ACROW DZ';
+        meta.textContent = [currentLive.location, currentLive.description].filter(Boolean).join(' • ');
+        wrap.innerHTML = '';
+        const iframe = document.createElement('iframe');
+        iframe.src = currentLive.embedUrl;
+        iframe.style.width = '100%';
+        iframe.style.height = '100%';
+        iframe.style.border = '0';
+        iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+        iframe.allowFullscreen = true;
+        wrap.appendChild(iframe);
+        modal.style.display = 'flex';
+      });
+      function closeLive() {
+        modal.style.display = 'none';
+        wrap.innerHTML = '';
+      }
+      closeBtn.addEventListener('click', closeLive);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeLive(); });
+    })();
+  </script>
+
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

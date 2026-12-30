@@ -1,15 +1,17 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const PORT = 3000;
 const ROOT = __dirname;
+const DATA_DIR = path.join(ROOT, 'data');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
-  '.json': 'application/json',
+  '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -24,21 +26,570 @@ const MIME_TYPES = {
   '.ttf': 'font/ttf'
 };
 
-const server = http.createServer((req, res) => {
-  if (req.method === 'POST') {
-    req.resume();
-    req.on('end', () => {
-      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end('{"ok":true}');
+// ==========================================
+// DATA STORE & SEEDING (Zero external deps)
+// ==========================================
+const FILES = {
+  auth: path.join(DATA_DIR, 'admin-auth.json'),
+  leads: path.join(DATA_DIR, 'leads.json'),
+  catalogs: path.join(DATA_DIR, 'catalogs.json'),
+  projects: path.join(DATA_DIR, 'projects.json'),
+  settings: path.join(DATA_DIR, 'settings.json'),
+  live: path.join(DATA_DIR, 'live.json')
+};
+
+function ensureDir() {
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+  }
+}
+
+function readJson(filePath, fallback) {
+  try {
+    if (!fs.existsSync(filePath)) return fallback;
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  } catch (_) {
+    return fallback;
+  }
+}
+
+function writeJson(filePath, data) {
+  ensureDir();
+  fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf8');
+}
+
+function hashPassword(password, salt) {
+  const s = salt || crypto.randomBytes(16).toString('hex');
+  const hash = crypto.scryptSync(String(password), s, 64).toString('hex');
+  return { salt: s, hash };
+}
+
+function verifyPassword(password, stored) {
+  if (!stored || !stored.salt || !stored.hash) return false;
+  const derived = crypto.scryptSync(String(password), stored.salt, 64);
+  const target = Buffer.from(stored.hash, 'hex');
+  if (derived.length !== target.length) return false;
+  return crypto.timingSafeEqual(derived, target);
+}
+
+function seedDefaults() {
+  ensureDir();
+  if (!fs.existsSync(FILES.auth)) {
+    // Default credentials: admin / Acrow2026! (change immediately in Admin -> Sécurité)
+    const { salt, hash } = hashPassword('Acrow2026!');
+    writeJson(FILES.auth, {
+      username: 'admin',
+      salt,
+      hash,
+      updatedAt: new Date().toISOString()
     });
-    return;
+  }
+  if (!fs.existsSync(FILES.leads)) {
+    writeJson(FILES.leads, []);
+  }
+  if (!fs.existsSync(FILES.settings)) {
+    writeJson(FILES.settings, {
+      companyName: 'SARL ACROW DZ',
+      phone: '+213 28 23 09 45',
+      whatsapp: '21328230945',
+      email: 'contact@acrow-dz.com',
+      addressSiege: "Cité des Travailleurs, Lot n°9 Groupe 2, 16033 Dar El Beïda, Alger",
+      addressDepot: 'Khemis El Khechna, Boumerdès (10 000 m²)',
+      hours: 'Dim – Jeu (08h00 – 17h00)',
+      facebook: 'https://www.facebook.com/',
+      linkedin: 'https://www.linkedin.com/',
+      instagram: 'https://www.instagram.com/'
+    });
+  }
+  if (!fs.existsSync(FILES.live)) {
+    writeJson(FILES.live, {
+      active: false,
+      title: 'Live Chantier — ACROW DZ',
+      location: 'Alger, Algérie',
+      description: 'Suivez nos opérations de coffrage, étaiement et échafaudage en direct depuis le chantier.',
+      url: '',
+      embedUrl: '',
+      updatedAt: new Date().toISOString()
+    });
+  }
+  if (!fs.existsSync(FILES.catalogs)) {
+    writeJson(FILES.catalogs, [
+      { id: 4, title: 'ACROW Eco-Form Panels', category: 'walls', categoryName: 'Voiles & Murs', norm: 'Pression 60 kN/m²', pdf: 'pdf/acrow-eco-form.pdf', cover: 'assets/images/ebook-covers/acrow-eco-form-cover.webp' },
+      { id: 5, title: 'ACROW Big Steel Panel', category: 'walls', categoryName: 'Voiles & Murs', norm: 'Pression 80 kN/m²', pdf: 'pdf/acrow-big-steel-panel.pdf', cover: 'assets/images/ebook-covers/acrow-big-steel-panel-cover.webp' },
+      { id: 6, title: 'ACROW TECH-Form Panels', category: 'walls', categoryName: 'Voiles & Murs', norm: 'Pression 80 kN/m²', pdf: 'pdf/acrow-tech-form.pdf', cover: 'assets/images/ebook-covers/acrow-tech-form-cover.webp' },
+      { id: 7, title: 'ACROW Dynamic H-20', category: 'walls', categoryName: 'Voiles & Murs', norm: 'Pression 60 kN/m²', pdf: 'pdf/acrow-h20-wall-soldier.pdf', cover: 'assets/images/ebook-covers/acrow-h20-wall-soldier-cover.webp' },
+      { id: 8, title: 'ACROW One-Side Shutter', category: 'walls', categoryName: 'Voiles & Murs', norm: 'Voile une face', pdf: 'pdf/acrow-one-side-shutter.pdf', cover: 'assets/images/ebook-covers/acrow-one-side-shutter-cover.webp' },
+      { id: 18, title: 'ACROW Vari-Form Advance', category: 'walls', categoryName: 'Voiles & Murs', norm: 'Voiles circulaires', pdf: 'pdf/acrow-vari-form.pdf', cover: 'assets/images/ebook-covers/acrow-vari-form-system-cover.webp' },
+      { id: 22, title: 'ACROW Crane Climbing System', category: 'walls', categoryName: 'Voiles & Murs', norm: 'Auto-grimpant', pdf: 'pdf/acrow-crane-climbing.pdf', cover: 'assets/images/ebook-covers/acrow-crane-climbing-system-cover.jpg' },
+      { id: 14, title: 'ACROW Shorebrace Frame', category: 'slabs', categoryName: 'Dalles & Poutres', norm: 'Étaiement lourd', pdf: 'pdf/acrow-shorebrace.pdf', cover: 'assets/images/ebook-covers/acrow-shorebrace-frame-cover.jpg' },
+      { id: 15, title: 'ACROW Shorebrace Table Form', category: 'slabs', categoryName: 'Dalles & Poutres', norm: 'Tables coffrantes', pdf: 'pdf/acrow-shorebrace-table.pdf', cover: 'assets/images/ebook-covers/acrow-shorebrace-table-form-cover.webp' },
+      { id: 11, title: 'ACROW Cup-Lock Scaffolding', category: 'scaffolding', categoryName: 'Échafaudages', norm: 'EN 12810 / BS 1139', pdf: 'pdf/acrow-cup-lock.pdf', cover: 'assets/images/ebook-covers/acrow-cup-lock-system-cover.webp' },
+      { id: 12, title: 'ACROW Ring-Lock Shoring', category: 'scaffolding', categoryName: 'Échafaudages', norm: 'EN 12810 / EN 12811', pdf: 'pdf/acrow-ring-lock.pdf', cover: 'assets/images/ebook-covers/acrow-ring-lock-system-cover.webp' },
+      { id: 24, title: 'ACROW Tube & Collier', category: 'scaffolding', categoryName: 'Échafaudages', norm: 'EN 39 / EN 74-1', pdf: 'pdf/acrow-tube-collier.pdf', cover: 'assets/images/ebook-covers/acrow-tube-collier-cover.jpg' }
+    ]);
+  }
+  if (!fs.existsSync(FILES.projects)) {
+    writeJson(FILES.projects, [
+      { id: 1, title: "Silos Céréaliers Stratégiques d'Oran", client: 'COSIDER', sector: 'Bâtiments & Silos', location: 'Oran', photo: 'assets/images/projects/silos-oran-cosider/photo_1.png' },
+      { id: 2, title: 'Silos Portuaires & Agricoles de 100 000 Tonnes', client: 'GCB', sector: 'Bâtiments & Silos', location: 'Algérie', photo: 'assets/images/projects/silos-oran-cosider/photo_2.png' },
+      { id: 3, title: 'Unités de Séparation & Décarbonatation — Alrar', client: 'GCB / Sonatrach', sector: 'Énergie & Pétrole', location: 'Alrar', photo: 'assets/images/projects/sonatrach-alrar/photo_1.jpg' },
+      { id: 4, title: 'Ligne Ferroviaire Mine de Fer Gâra Djebilet — Béchar', client: 'SEROR / SNTF', sector: 'Infrastructures & Rail', location: 'Béchar', photo: 'assets/images/projects/gara-djebilet-bechar/photo_1.jpg' },
+      { id: 5, title: "Barrage Hydraulique d'Oued Ksari", client: 'NUROL Construction', sector: 'Barrages & Eau', location: 'Algérie', photo: 'assets/images/projects/barrage-oued-ksari/photo_1.jpg' },
+      { id: 6, title: "Stations de Dessalement d'Eau de Mer (Cap Djinet & Oran)", client: 'GCB', sector: 'Barrages & Eau', location: 'Cap Djinet & Oran', photo: 'assets/images/projects/dessalement-boumerdes-oran/photo_1.jpg' },
+      { id: 7, title: "Extension du Métro d'Alger (Viaducs & Stations)", client: 'EMA / Cosider', sector: 'Infrastructures & Rail', location: 'Alger', photo: 'assets/images/projects/metro-alger-extension/metro-hd-1-tranchee.jpg' },
+      { id: 8, title: "Extension Souterraine de la Ligne du Métro d'Alger", client: 'Cosider TP / EMA', sector: 'Infrastructures & Rail', location: 'Alger', photo: 'assets/images/projects/metro-alger-ligne/photo_1.jpg' },
+      { id: 9, title: "Complexe d'Extraction de Gaz & Pétrole", client: 'GCB', sector: 'Énergie & Pétrole', location: 'Algérie', photo: 'assets/images/projects/sonatrach-gaz-petrole/photo_1.jpg' },
+      { id: 10, title: 'Nouveau Siège Social SONATRACH', client: 'GCB', sector: 'Bâtiments & Silos', location: 'Alger', photo: 'assets/images/projects/sonatrach-siege-alger/photo_1.jpg' },
+      { id: 11, title: '4ème Rocade Sud : Lots 1 & 2 (Hannacha — Berrouaghia)', client: 'ANA', sector: 'Infrastructures & Rail', location: 'Médéa', photo: 'assets/images/projects/quatrieme-rocade-sud/photo_1.jpg' },
+      { id: 12, title: "Marina Bay d'Alger & Front de Mer", client: 'Groupe DAHLI', sector: 'Bâtiments & Silos', location: 'Alger', photo: 'assets/images/projects/marina-alger-dahli/photo_1.jpg' }
+    ]);
+  }
+}
+
+seedDefaults();
+
+// ==========================================
+// SESSION MANAGEMENT (In-memory, HttpOnly)
+// ==========================================
+const SESSIONS = new Map(); // token -> { username, expiresAt }
+const SESSION_TTL_MS = 24 * 60 * 60 * 1000;
+
+function parseCookies(req) {
+  const raw = req.headers.cookie || '';
+  const out = {};
+  raw.split(';').forEach((part) => {
+    const idx = part.indexOf('=');
+    if (idx > -1) {
+      const k = part.slice(0, idx).trim();
+      const v = part.slice(idx + 1).trim();
+      out[k] = decodeURIComponent(v);
+    }
+  });
+  return out;
+}
+
+function getSession(req) {
+  const cookies = parseCookies(req);
+  const token = cookies.acrow_admin_session;
+  if (!token) return null;
+  const s = SESSIONS.get(token);
+  if (!s) return null;
+  if (Date.now() > s.expiresAt) {
+    SESSIONS.delete(token);
+    return null;
+  }
+  return { token, ...s };
+}
+
+function sendJson(res, status, payload, extraHeaders = {}) {
+  const body = JSON.stringify(payload);
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    ...extraHeaders
+  });
+  res.end(body);
+}
+
+function readBody(req, maxBytes = 2 * 1024 * 1024) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let size = 0;
+    req.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > maxBytes) {
+        reject(new Error('Payload too large'));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    req.on('error', reject);
+  });
+}
+
+function parseFormPayload(raw, contentType) {
+  const ct = (contentType || '').toLowerCase();
+  if (ct.includes('application/json')) {
+    try { return JSON.parse(raw || '{}'); } catch (_) { return {}; }
+  }
+  if (ct.includes('application/x-www-form-urlencoded')) {
+    const params = new URLSearchParams(raw || '');
+    const obj = {};
+    for (const [k, v] of params.entries()) obj[k] = v;
+    return obj;
+  }
+  if (ct.includes('multipart/form-data')) {
+    const m = (contentType || '').match(/boundary=(?:"([^"]+)"|([^;]+))/i);
+    if (!m) return {};
+    const boundary = '--' + (m[1] || m[2]).trim();
+    const obj = {};
+    raw.split(boundary).forEach((part) => {
+      const nameMatch = part.match(/name="([^"]+)"/i);
+      if (!nameMatch) return;
+      const splitIdx = part.indexOf('\r\n\r\n');
+      if (splitIdx === -1) return;
+      const val = part.slice(splitIdx + 4).replace(/\r\n$/, '');
+      if (nameMatch[1] !== 'form-name' && nameMatch[1] !== 'bot-field') {
+        obj[nameMatch[1]] = val.trim();
+      }
+    });
+    return obj;
+  }
+  return {};
+}
+
+// Convert YouTube / Vimeo / Facebook Live / raw .mp4/.m3u8 URLs to embeddable iframe URLs
+function toEmbedUrl(rawUrl) {
+  const u = String(rawUrl || '').trim();
+  if (!u) return '';
+  try {
+    const parsed = new URL(u);
+    const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+    // YouTube watch, live, shorts, youtu.be
+    if (host.includes('youtube.com')) {
+      const v = parsed.searchParams.get('v');
+      if (v) return `https://www.youtube.com/embed/${encodeURIComponent(v)}?autoplay=1&rel=0`;
+      const liveMatch = parsed.pathname.match(/^\/live\/([a-zA-Z0-9_-]+)/);
+      if (liveMatch) return `https://www.youtube.com/embed/${encodeURIComponent(liveMatch[1])}?autoplay=1&rel=0`;
+      if (parsed.pathname.startsWith('/embed/')) return u;
+    }
+    if (host === 'youtu.be') {
+      const id = parsed.pathname.replace(/^\//, '').split('/')[0];
+      if (id) return `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+    }
+    if (host.includes('vimeo.com')) {
+      const m = parsed.pathname.match(/(\d+)/);
+      if (m) return `https://player.vimeo.com/video/${m[1]}?autoplay=1`;
+    }
+    if (host.includes('facebook.com')) {
+      return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false&autoplay=true`;
+    }
+    if (host.includes('twitch.tv')) {
+      const ch = parsed.pathname.replace(/^\//, '').split('/')[0];
+      if (ch) return `https://player.twitch.tv/?channel=${encodeURIComponent(ch)}&parent=localhost`;
+    }
+  } catch (_) {}
+  return u;
+}
+
+function csvCell(v) {
+  const s = String(v == null ? '' : v).replace(/"/g, '""');
+  return `"${s}"`;
+}
+
+// ==========================================
+// HTTP SERVER
+// ==========================================
+const server = http.createServer(async (req, res) => {
+  const rawUrl = req.url || '/';
+  const pathname = decodeURI(rawUrl.split('?')[0]);
+
+  try {
+    // 1. Public API: Live Chantier status
+    if (pathname === '/api/public/live' && req.method === 'GET') {
+      const live = readJson(FILES.live, { active: false });
+      return sendJson(res, 200, live);
+    }
+
+    // 2. Public API: Public settings
+    if (pathname === '/api/public/settings' && req.method === 'GET') {
+      return sendJson(res, 200, readJson(FILES.settings, {}));
+    }
+
+    // 3. Admin Auth Endpoints
+    if (pathname === '/api/admin/login' && req.method === 'POST') {
+      const raw = await readBody(req);
+      const body = parseFormPayload(raw, req.headers['content-type']);
+      const auth = readJson(FILES.auth, {});
+      if (
+        String(body.username || '').trim() === auth.username &&
+        verifyPassword(body.password || '', auth)
+      ) {
+        const token = crypto.randomBytes(32).toString('hex');
+        SESSIONS.set(token, { username: auth.username, expiresAt: Date.now() + SESSION_TTL_MS });
+        return sendJson(res, 200, { ok: true, username: auth.username }, {
+          'Set-Cookie': `acrow_admin_session=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=86400`
+        });
+      }
+      return sendJson(res, 401, { ok: false, error: 'Identifiant ou mot de passe incorrect.' });
+    }
+
+    if (pathname === '/api/admin/logout' && req.method === 'POST') {
+      const session = getSession(req);
+      if (session) SESSIONS.delete(session.token);
+      return sendJson(res, 200, { ok: true }, {
+        'Set-Cookie': 'acrow_admin_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'
+      });
+    }
+
+    if (pathname === '/api/admin/me' && req.method === 'GET') {
+      const session = getSession(req);
+      if (!session) return sendJson(res, 401, { ok: false });
+      return sendJson(res, 200, { ok: true, username: session.username });
+    }
+
+    // 4. Protected Admin APIs
+    if (pathname.startsWith('/api/admin/')) {
+      const session = getSession(req);
+      if (!session) {
+        return sendJson(res, 401, { ok: false, error: 'Non autorisé. Veuillez vous connecter.' });
+      }
+
+      // Overview KPIs
+      if (pathname === '/api/admin/overview' && req.method === 'GET') {
+        const leads = readJson(FILES.leads, []);
+        const catalogs = readJson(FILES.catalogs, []);
+        const projects = readJson(FILES.projects, []);
+        const live = readJson(FILES.live, { active: false });
+        return sendJson(res, 200, {
+          leadsTotal: leads.length,
+          leadsNew: leads.filter((l) => l.status === 'new').length,
+          leadsInProgress: leads.filter((l) => l.status === 'in_progress').length,
+          leadsDone: leads.filter((l) => l.status === 'done').length,
+          catalogsCount: catalogs.length,
+          projectsCount: projects.length,
+          liveActive: !!live.active,
+          liveTitle: live.title || '',
+          recentLeads: leads.slice(0, 6)
+        });
+      }
+
+      // Change password
+      if (pathname === '/api/admin/password' && req.method === 'POST') {
+        const raw = await readBody(req);
+        const body = parseFormPayload(raw, req.headers['content-type']);
+        const auth = readJson(FILES.auth, {});
+        if (!verifyPassword(body.currentPassword || '', auth)) {
+          return sendJson(res, 400, { ok: false, error: 'Mot de passe actuel incorrect.' });
+        }
+        const nextPw = String(body.newPassword || '');
+        if (nextPw.length < 6) {
+          return sendJson(res, 400, { ok: false, error: 'Le nouveau mot de passe doit contenir au moins 6 caractères.' });
+        }
+        const { salt, hash } = hashPassword(nextPw);
+        writeJson(FILES.auth, {
+          username: body.username ? String(body.username).trim() || auth.username : auth.username,
+          salt,
+          hash,
+          updatedAt: new Date().toISOString()
+        });
+        return sendJson(res, 200, { ok: true });
+      }
+
+      // Leads CSV export
+      if (pathname === '/api/admin/leads/export' && req.method === 'GET') {
+        const leads = readJson(FILES.leads, []);
+        const header = ['Date', 'Type', 'Statut', 'Nom', 'Entreprise', 'Téléphone', 'Email', 'Objet / Prestation', 'Message', 'Note interne'];
+        const lines = [header.map(csvCell).join(';')];
+        leads.forEach((l) => {
+          lines.push([
+            l.createdAt, l.source, l.status, l.name, l.company, l.phone, l.email, l.subject, l.message, l.note
+          ].map(csvCell).join(';'));
+        });
+        const csv = '\uFEFF' + lines.join('\r\n');
+        res.writeHead(200, {
+          'Content-Type': 'text/csv; charset=utf-8',
+          'Content-Disposition': 'attachment; filename="acrow-dz-leads.csv"',
+          'Cache-Control': 'no-store'
+        });
+        res.end(csv);
+        return;
+      }
+
+      // Leads list
+      if (pathname === '/api/admin/leads' && req.method === 'GET') {
+        return sendJson(res, 200, readJson(FILES.leads, []));
+      }
+
+      // Lead update / delete
+      const leadMatch = pathname.match(/^\/api\/admin\/leads\/([^/]+)$/);
+      if (leadMatch) {
+        const id = decodeURIComponent(leadMatch[1]);
+        const leads = readJson(FILES.leads, []);
+        const idx = leads.findIndex((l) => String(l.id) === id);
+        if (idx === -1) return sendJson(res, 404, { ok: false, error: 'Demande introuvable.' });
+        if (req.method === 'PATCH' || req.method === 'PUT') {
+          const body = parseFormPayload(await readBody(req), req.headers['content-type']);
+          if (['new', 'in_progress', 'done'].includes(body.status)) leads[idx].status = body.status;
+          if (typeof body.note === 'string') leads[idx].note = body.note;
+          leads[idx].updatedAt = new Date().toISOString();
+          writeJson(FILES.leads, leads);
+          return sendJson(res, 200, { ok: true, lead: leads[idx] });
+        }
+        if (req.method === 'DELETE') {
+          leads.splice(idx, 1);
+          writeJson(FILES.leads, leads);
+          return sendJson(res, 200, { ok: true });
+        }
+      }
+
+      // Catalogs CRUD
+      if (pathname === '/api/admin/catalogs' && req.method === 'GET') {
+        return sendJson(res, 200, readJson(FILES.catalogs, []));
+      }
+      if (pathname === '/api/admin/catalogs' && req.method === 'POST') {
+        const body = parseFormPayload(await readBody(req), req.headers['content-type']);
+        const catalogs = readJson(FILES.catalogs, []);
+        const nextId = catalogs.reduce((m, c) => Math.max(m, Number(c.id) || 0), 0) + 1;
+        const item = {
+          id: nextId,
+          title: String(body.title || 'Nouveau Catalogue').trim(),
+          category: String(body.category || 'walls').trim(),
+          categoryName: String(body.categoryName || 'Voiles & Murs').trim(),
+          norm: String(body.norm || '').trim(),
+          pdf: String(body.pdf || '').trim(),
+          cover: String(body.cover || 'assets/images/logo.png').trim()
+        };
+        catalogs.push(item);
+        writeJson(FILES.catalogs, catalogs);
+        return sendJson(res, 201, { ok: true, item });
+      }
+      const catMatch = pathname.match(/^\/api\/admin\/catalogs\/([^/]+)$/);
+      if (catMatch) {
+        const id = Number(catMatch[1]);
+        const catalogs = readJson(FILES.catalogs, []);
+        const idx = catalogs.findIndex((c) => Number(c.id) === id);
+        if (idx === -1) return sendJson(res, 404, { ok: false, error: 'Catalogue introuvable.' });
+        if (req.method === 'PUT' || req.method === 'PATCH') {
+          const body = parseFormPayload(await readBody(req), req.headers['content-type']);
+          ['title', 'category', 'categoryName', 'norm', 'pdf', 'cover'].forEach((k) => {
+            if (typeof body[k] === 'string') catalogs[idx][k] = body[k].trim();
+          });
+          writeJson(FILES.catalogs, catalogs);
+          return sendJson(res, 200, { ok: true, item: catalogs[idx] });
+        }
+        if (req.method === 'DELETE') {
+          catalogs.splice(idx, 1);
+          writeJson(FILES.catalogs, catalogs);
+          return sendJson(res, 200, { ok: true });
+        }
+      }
+
+      // Projects CRUD
+      if (pathname === '/api/admin/projects' && req.method === 'GET') {
+        return sendJson(res, 200, readJson(FILES.projects, []));
+      }
+      if (pathname === '/api/admin/projects' && req.method === 'POST') {
+        const body = parseFormPayload(await readBody(req), req.headers['content-type']);
+        const projects = readJson(FILES.projects, []);
+        const nextId = projects.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0) + 1;
+        const item = {
+          id: nextId,
+          title: String(body.title || 'Nouveau Projet').trim(),
+          client: String(body.client || '').trim(),
+          sector: String(body.sector || 'Bâtiments & Silos').trim(),
+          location: String(body.location || 'Algérie').trim(),
+          photo: String(body.photo || '').trim()
+        };
+        projects.push(item);
+        writeJson(FILES.projects, projects);
+        return sendJson(res, 201, { ok: true, item });
+      }
+      const projMatch = pathname.match(/^\/api\/admin\/projects\/([^/]+)$/);
+      if (projMatch) {
+        const id = Number(projMatch[1]);
+        const projects = readJson(FILES.projects, []);
+        const idx = projects.findIndex((p) => Number(p.id) === id);
+        if (idx === -1) return sendJson(res, 404, { ok: false, error: 'Projet introuvable.' });
+        if (req.method === 'PUT' || req.method === 'PATCH') {
+          const body = parseFormPayload(await readBody(req), req.headers['content-type']);
+          ['title', 'client', 'sector', 'location', 'photo'].forEach((k) => {
+            if (typeof body[k] === 'string') projects[idx][k] = body[k].trim();
+          });
+          writeJson(FILES.projects, projects);
+          return sendJson(res, 200, { ok: true, item: projects[idx] });
+        }
+        if (req.method === 'DELETE') {
+          projects.splice(idx, 1);
+          writeJson(FILES.projects, projects);
+          return sendJson(res, 200, { ok: true });
+        }
+      }
+
+      // Settings
+      if (pathname === '/api/admin/settings' && req.method === 'GET') {
+        return sendJson(res, 200, readJson(FILES.settings, {}));
+      }
+      if (pathname === '/api/admin/settings' && req.method === 'PUT') {
+        const body = parseFormPayload(await readBody(req), req.headers['content-type']);
+        const current = readJson(FILES.settings, {});
+        const allowed = ['companyName', 'phone', 'whatsapp', 'email', 'addressSiege', 'addressDepot', 'hours', 'facebook', 'linkedin', 'instagram'];
+        allowed.forEach((k) => {
+          if (typeof body[k] === 'string') current[k] = body[k].trim();
+        });
+        writeJson(FILES.settings, current);
+        return sendJson(res, 200, { ok: true, settings: current });
+      }
+
+      // Live Chantier
+      if (pathname === '/api/admin/live' && req.method === 'GET') {
+        return sendJson(res, 200, readJson(FILES.live, { active: false }));
+      }
+      if (pathname === '/api/admin/live' && req.method === 'PUT') {
+        const body = parseFormPayload(await readBody(req), req.headers['content-type']);
+        const rawLiveUrl = String(body.url || '').trim();
+        const nextLive = {
+          active: !!body.active,
+          title: String(body.title || 'Live Chantier — ACROW DZ').trim(),
+          location: String(body.location || 'Algérie').trim(),
+          description: String(body.description || '').trim(),
+          url: rawLiveUrl,
+          embedUrl: toEmbedUrl(rawLiveUrl),
+          updatedAt: new Date().toISOString()
+        };
+        writeJson(FILES.live, nextLive);
+        return sendJson(res, 200, { ok: true, live: nextLive });
+      }
+
+      return sendJson(res, 404, { ok: false, error: 'Route API introuvable.' });
+    }
+
+    // 5. Public POST capture from Contact & Devis forms
+    if (req.method === 'POST') {
+      const raw = await readBody(req);
+      const data = parseFormPayload(raw, req.headers['content-type']);
+      if (data.name || data.phone || data.message || data.email || data.prestation) {
+        const leads = readJson(FILES.leads, []);
+        const isDevis = pathname.includes('devis') || !!data.prestation || !!data.wilaya;
+        leads.unshift({
+          id: 'LD-' + Date.now().toString(36).toUpperCase() + '-' + crypto.randomBytes(2).toString('hex').toUpperCase(),
+          source: isDevis ? 'devis' : 'contact',
+          status: 'new',
+          name: String(data.name || '').trim(),
+          company: String(data.company || '').trim(),
+          phone: String(data.phone || '').trim(),
+          email: String(data.email || '').trim(),
+          subject: String(data.subject || data.prestation || 'Demande site web').trim(),
+          message: String(data.message || data.details || data.wilaya || '').trim(),
+          note: '',
+          createdAt: new Date().toISOString()
+        });
+        writeJson(FILES.leads, leads);
+      }
+      return sendJson(res, 200, { ok: true });
+    }
+  } catch (err) {
+    console.error('[API ERROR]', err);
+    return sendJson(res, 500, { ok: false, error: 'Erreur serveur interne.' });
   }
 
-  let reqUrl = decodeURI(req.url.split('?')[0]);
+  // 6. Static Files Server (Block direct access to /data/)
+  let reqUrl = pathname;
   if (reqUrl === '/' || reqUrl === '') {
     reqUrl = '/index.html';
+  } else if (reqUrl === '/admin' || reqUrl === '/admin/') {
+    reqUrl = '/admin.html';
   } else if (reqUrl === '/favicon.ico') {
     reqUrl = '/assets/images/logo.png';
+  }
+
+  // Security: block private data directory
+  if (reqUrl === '/data' || reqUrl.startsWith('/data/')) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('403 Forbidden');
+    return;
   }
 
   const filePath = path.join(ROOT, reqUrl);
@@ -116,4 +667,5 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`Serveur ACROW DZ en écoute sur http://localhost:${PORT}`);
+  console.log(`Panneau Admin sécurisé : http://localhost:${PORT}/admin`);
 });

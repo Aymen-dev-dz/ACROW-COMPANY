@@ -1,0 +1,627 @@
+(function () {
+  'use strict';
+
+  const state = {
+    tab: 'overview',
+    leads: [],
+    catalogs: [],
+    projects: [],
+    settings: {},
+    live: { active: false }
+  };
+
+  const TITLES = {
+    overview: 'Tableau de bord',
+    leads: 'Devis & Messages',
+    live: 'Live Chantier',
+    catalogs: 'Catalogues produits',
+    projects: 'Projets & Chantiers',
+    settings: 'Paramètres & Sécurité'
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return '—';
+    try {
+      return new Date(iso).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
+    } catch (_) {
+      return iso;
+    }
+  }
+
+  let toastTimer = null;
+  function toast(msg, type = 'ok') {
+    const el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'adm-toast is-show ' + (type === 'err' ? 'is-err' : 'is-ok');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('is-show'), 2800);
+  }
+
+  async function api(url, opts = {}) {
+    const res = await fetch(url, {
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+      ...opts
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401 && !url.includes('/login') && !url.includes('/me')) {
+      showLogin();
+      throw new Error('Session expirée');
+    }
+    if (!res.ok) {
+      throw new Error(data.error || `Erreur HTTP ${res.status}`);
+    }
+    return data;
+  }
+
+  // Modal helpers
+  function openModal(title, html) {
+    $('modalTitle').textContent = title;
+    $('modalBody').innerHTML = html;
+    $('modalBackdrop').hidden = false;
+  }
+  function closeModal() {
+    $('modalBackdrop').hidden = true;
+    $('modalBody').innerHTML = '';
+  }
+  $('modalCloseBtn').addEventListener('click', closeModal);
+  $('modalBackdrop').addEventListener('click', (e) => {
+    if (e.target === $('modalBackdrop')) closeModal();
+  });
+
+  // View switching
+  function showLogin() {
+    $('loginScreen').hidden = false;
+    $('adminApp').hidden = true;
+  }
+  function showApp() {
+    $('loginScreen').hidden = true;
+    $('adminApp').hidden = false;
+  }
+
+  function switchTab(tab) {
+    state.tab = tab;
+    $('pageTitle').textContent = TITLES[tab] || 'Administration';
+    document.querySelectorAll('.adm-nav-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.tab === tab);
+    });
+    document.querySelectorAll('[data-panel]').forEach((panel) => {
+      panel.hidden = panel.dataset.panel !== tab;
+    });
+    $('adminSidebar').classList.remove('is-open');
+    $('sidebarOverlay').classList.remove('is-open');
+  }
+
+  document.querySelectorAll('.adm-nav-btn').forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+  document.querySelectorAll('[data-goto-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.gotoTab));
+  });
+  $('topbarLiveChip').addEventListener('click', () => switchTab('live'));
+  $('menuToggleBtn').addEventListener('click', () => {
+    $('adminSidebar').classList.toggle('is-open');
+    $('sidebarOverlay').classList.toggle('is-open');
+  });
+  $('sidebarOverlay').addEventListener('click', () => {
+    $('adminSidebar').classList.remove('is-open');
+    $('sidebarOverlay').classList.remove('is-open');
+  });
+
+  // Auth
+  $('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errEl = $('loginError');
+    errEl.hidden = true;
+    const username = $('loginUsername').value.trim();
+    const password = $('loginPassword').value;
+    try {
+      await api('/api/admin/login', {
+        method: 'POST',
+        body: JSON.stringify({ username, password })
+      });
+      $('loginPassword').value = '';
+      showApp();
+      await loadAllData();
+      toast('Connexion réussie');
+    } catch (err) {
+      errEl.textContent = err.message;
+      errEl.hidden = false;
+    }
+  });
+
+  $('logoutBtn').addEventListener('click', async () => {
+    try { await api('/api/admin/logout', { method: 'POST' }); } catch (_) {}
+    showLogin();
+    toast('Déconnecté');
+  });
+
+  // Render helpers
+  function statusBadge(status) {
+    if (status === 'done') return '<span class="adm-badge adm-badge--done">Traité</span>';
+    if (status === 'in_progress') return '<span class="adm-badge adm-badge--progress">En cours</span>';
+    return '<span class="adm-badge adm-badge--new">Nouveau</span>';
+  }
+
+  function updateLiveBadges() {
+    const active = !!(state.live && state.live.active);
+    $('navLiveBadge').textContent = active ? 'LIVE' : 'OFF';
+    $('topbarLiveChip').classList.toggle('is-live', active);
+    $('topbarLiveText').textContent = active ? 'EN DIRECT' : 'Live hors ligne';
+    $('liveStatusPill').classList.toggle('is-live', active);
+    $('liveStatusPillText').textContent = active ? 'EN DIRECT sur le site' : 'Hors ligne';
+    $('kpiLiveStatus').textContent = active ? 'LIVE' : 'OFF';
+    $('kpiLiveSub').textContent = active ? (state.live.title || 'Direct actif') : 'Aucun direct actif';
+  }
+
+  function renderOverview() {
+    const newCount = state.leads.filter((l) => l.status === 'new').length;
+    $('kpiLeadsTotal').textContent = state.leads.length;
+    $('kpiLeadsNew').textContent = newCount;
+    $('kpiCatalogs').textContent = state.catalogs.length;
+    $('kpiProjects').textContent = state.projects.length;
+    $('navNewLeadsCount').textContent = newCount;
+    $('navCatalogsCount').textContent = state.catalogs.length;
+    $('navProjectsCount').textContent = state.projects.length;
+    updateLiveBadges();
+
+    const tbody = $('overviewRecentLeads');
+    const recent = state.leads.slice(0, 6);
+    if (!recent.length) {
+      tbody.innerHTML = '<tr><td colspan="6" class="adm-empty">Aucune demande reçue pour le moment. Les soumissions des formulaires Contact &amp; Devis apparaîtront ici automatiquement.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = recent.map((l) => `
+      <tr>
+        <td>${esc(fmtDate(l.createdAt))}</td>
+        <td><span class="adm-badge adm-badge--${l.source === 'devis' ? 'devis' : 'contact'}">${l.source === 'devis' ? 'Devis' : 'Contact'}</span></td>
+        <td><strong>${esc(l.name || '—')}</strong>${l.company ? `<br><small style="color:#64748b">${esc(l.company)}</small>` : ''}</td>
+        <td>${esc(l.phone || l.email || '—')}</td>
+        <td>${esc(l.subject || '—')}</td>
+        <td>${statusBadge(l.status)}</td>
+      </tr>
+    `).join('');
+  }
+
+  function renderLeads() {
+    const q = ($('leadsSearch').value || '').toLowerCase();
+    const sf = $('leadsStatusFilter').value;
+    const rows = state.leads.filter((l) => {
+      if (sf !== 'all' && l.status !== sf) return false;
+      if (!q) return true;
+      return `${l.name} ${l.company} ${l.phone} ${l.email} ${l.subject} ${l.message}`.toLowerCase().includes(q);
+    });
+    const tbody = $('leadsTableBody');
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="7" class="adm-empty">Aucune demande trouvée.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = rows.map((l) => `
+      <tr>
+        <td style="white-space:nowrap">${esc(fmtDate(l.createdAt))}</td>
+        <td><span class="adm-badge adm-badge--${l.source === 'devis' ? 'devis' : 'contact'}">${l.source === 'devis' ? 'Devis' : 'Contact'}</span></td>
+        <td><strong>${esc(l.name || '—')}</strong>${l.company ? `<br><small style="color:#64748b">${esc(l.company)}</small>` : ''}</td>
+        <td>${esc(l.phone || '')}${l.email ? `<br><small style="color:#64748b">${esc(l.email)}</small>` : ''}</td>
+        <td style="max-width:260px">
+          <strong>${esc(l.subject || '')}</strong>
+          ${l.message ? `<div style="font-size:0.78rem;color:#475569;margin-top:2px">${esc(l.message)}</div>` : ''}
+          ${l.note ? `<div style="font-size:0.74rem;color:#003366;margin-top:4px"><i class="bi bi-sticky"></i> ${esc(l.note)}</div>` : ''}
+        </td>
+        <td>
+          <select class="adm-select adm-input--sm" data-lead-status="${esc(l.id)}">
+            <option value="new" ${l.status === 'new' ? 'selected' : ''}>Nouveau</option>
+            <option value="in_progress" ${l.status === 'in_progress' ? 'selected' : ''}>En cours</option>
+            <option value="done" ${l.status === 'done' ? 'selected' : ''}>Traité</option>
+          </select>
+        </td>
+        <td style="white-space:nowrap">
+          <button type="button" class="adm-btn adm-btn--outline adm-btn--sm" data-lead-note="${esc(l.id)}" title="Note interne"><i class="bi bi-pencil-square"></i></button>
+          <button type="button" class="adm-btn adm-btn--ghost-danger adm-btn--sm" data-lead-del="${esc(l.id)}" title="Supprimer"><i class="bi bi-trash3"></i></button>
+        </td>
+      </tr>
+    `).join('');
+
+    tbody.querySelectorAll('[data-lead-status]').forEach((sel) => {
+      sel.addEventListener('change', async () => {
+        try {
+          await api(`/api/admin/leads/${encodeURIComponent(sel.dataset.leadStatus)}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ status: sel.value })
+          });
+          const item = state.leads.find((x) => x.id === sel.dataset.leadStatus);
+          if (item) item.status = sel.value;
+          renderOverview();
+          toast('Statut mis à jour');
+        } catch (err) { toast(err.message, 'err'); }
+      });
+    });
+    tbody.querySelectorAll('[data-lead-note]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = state.leads.find((x) => x.id === btn.dataset.leadNote);
+        if (!item) return;
+        openModal(`Note interne — ${item.name || item.id}`, `
+          <form id="noteForm">
+            <div class="adm-field">
+              <label class="adm-label">Note de suivi</label>
+              <textarea name="note" class="adm-textarea">${esc(item.note || '')}</textarea>
+            </div>
+            <div class="adm-modal-foot">
+              <button type="button" class="adm-btn adm-btn--outline" id="cancelModalBtn">Annuler</button>
+              <button type="submit" class="adm-btn adm-btn--primary">Enregistrer</button>
+            </div>
+          </form>
+        `);
+        $('cancelModalBtn').addEventListener('click', closeModal);
+        $('noteForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const note = new FormData(e.target).get('note') || '';
+          try {
+            await api(`/api/admin/leads/${encodeURIComponent(item.id)}`, {
+              method: 'PATCH',
+              body: JSON.stringify({ note })
+            });
+            item.note = note;
+            closeModal();
+            renderLeads();
+            toast('Note enregistrée');
+          } catch (err) { toast(err.message, 'err'); }
+        });
+      });
+    });
+    tbody.querySelectorAll('[data-lead-del]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (!confirm('Supprimer cette demande ?')) return;
+        try {
+          await api(`/api/admin/leads/${encodeURIComponent(btn.dataset.leadDel)}`, { method: 'DELETE' });
+          state.leads = state.leads.filter((x) => x.id !== btn.dataset.leadDel);
+          renderOverview();
+          renderLeads();
+          toast('Demande supprimée');
+        } catch (err) { toast(err.message, 'err'); }
+      });
+    });
+  }
+  $('leadsSearch').addEventListener('input', renderLeads);
+  $('leadsStatusFilter').addEventListener('change', renderLeads);
+
+  // Live Chantier
+  function renderLivePreview(embedUrl) {
+    const box = $('livePreviewBox');
+    if (!embedUrl) {
+      box.innerHTML = '<div><i class="bi bi-camera-video-off" style="font-size:2rem;display:block;margin-bottom:8px;"></i>Collez un lien YouTube Live / Facebook Live / Vimeo pour prévisualiser le flux.</div>';
+      return;
+    }
+    box.innerHTML = `<iframe src="${esc(embedUrl)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  }
+  function renderLiveForm() {
+    $('liveTitle').value = state.live.title || '';
+    $('liveLocation').value = state.live.location || '';
+    $('liveUrl').value = state.live.url || '';
+    $('liveDesc').value = state.live.description || '';
+    renderLivePreview(state.live.embedUrl || '');
+    updateLiveBadges();
+  }
+  async function saveLive(active) {
+    const payload = {
+      active,
+      title: $('liveTitle').value.trim(),
+      location: $('liveLocation').value.trim(),
+      url: $('liveUrl').value.trim(),
+      description: $('liveDesc').value.trim()
+    };
+    try {
+      const res = await api('/api/admin/live', {
+        method: 'PUT',
+        body: JSON.stringify(payload)
+      });
+      state.live = res.live;
+      renderLiveForm();
+      toast(active ? 'Live Chantier démarré sur le site !' : 'Live Chantier arrêté / enregistré.');
+    } catch (err) { toast(err.message, 'err'); }
+  }
+  $('liveForm').addEventListener('submit', (e) => { e.preventDefault(); saveLive(!!state.live.active); });
+  $('startLiveBtn').addEventListener('click', () => {
+    if (!$('liveUrl').value.trim()) {
+      toast('Ajoutez d’abord un lien YouTube Live / Facebook / Vimeo.', 'err');
+      return;
+    }
+    saveLive(true);
+  });
+  $('stopLiveBtn').addEventListener('click', () => saveLive(false));
+
+  // Catalogs
+  function renderCatalogs() {
+    const q = ($('catalogsSearch').value || '').toLowerCase();
+    const rows = state.catalogs.filter((c) => !q || `${c.title} ${c.categoryName} ${c.norm}`.toLowerCase().includes(q));
+    const tbody = $('catalogsTableBody');
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="7" class="adm-empty">Aucun catalogue trouvé.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = rows.map((c) => `
+      <tr>
+        <td><img src="${esc(c.cover || 'assets/images/logo.png')}" alt="" class="adm-thumb" onerror="this.src='assets/images/logo.png'" /></td>
+        <td>#${esc(c.id)}</td>
+        <td><strong>${esc(c.title)}</strong></td>
+        <td>${esc(c.categoryName)}</td>
+        <td>${esc(c.norm || '—')}</td>
+        <td>${c.pdf ? `<a href="ebook-reader.html?pdf=${encodeURIComponent(c.pdf)}&title=${encodeURIComponent(c.title)}" target="_blank" class="adm-btn adm-btn--outline adm-btn--sm"><i class="bi bi-book-half"></i> Lire</a>` : '—'}</td>
+        <td style="white-space:nowrap">
+          <button type="button" class="adm-btn adm-btn--outline adm-btn--sm" data-cat-edit="${esc(c.id)}"><i class="bi bi-pencil"></i></button>
+          <button type="button" class="adm-btn adm-btn--ghost-danger adm-btn--sm" data-cat-del="${esc(c.id)}"><i class="bi bi-trash3"></i></button>
+        </td>
+      </tr>
+    `).join('');
+
+    tbody.querySelectorAll('[data-cat-edit]').forEach((btn) => {
+      btn.addEventListener('click', () => openCatalogModal(state.catalogs.find((c) => String(c.id) === btn.dataset.catEdit)));
+    });
+    tbody.querySelectorAll('[data-cat-del]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (!confirm('Supprimer ce catalogue ?')) return;
+        try {
+          await api(`/api/admin/catalogs/${btn.dataset.catDel}`, { method: 'DELETE' });
+          state.catalogs = state.catalogs.filter((c) => String(c.id) !== btn.dataset.catDel);
+          renderOverview();
+          renderCatalogs();
+          toast('Catalogue supprimé');
+        } catch (err) { toast(err.message, 'err'); }
+      });
+    });
+  }
+  function openCatalogModal(item) {
+    const isEdit = !!item;
+    openModal(isEdit ? 'Modifier le catalogue' : 'Ajouter un catalogue', `
+      <form id="catForm">
+        <div class="adm-field">
+          <label class="adm-label">Titre *</label>
+          <input name="title" class="adm-input" value="${esc(item ? item.title : '')}" required />
+        </div>
+        <div class="adm-form-grid">
+          <div class="adm-field">
+            <label class="adm-label">Catégorie</label>
+            <select name="category" class="adm-select">
+              <option value="walls" ${item && item.category === 'walls' ? 'selected' : ''}>Voiles &amp; Murs</option>
+              <option value="slabs" ${item && item.category === 'slabs' ? 'selected' : ''}>Dalles &amp; Poutres</option>
+              <option value="scaffolding" ${item && item.category === 'scaffolding' ? 'selected' : ''}>Échafaudages</option>
+            </select>
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Norme / Pression</label>
+            <input name="norm" class="adm-input" value="${esc(item ? item.norm : '')}" placeholder="Ex: Pression 60 kN/m²" />
+          </div>
+        </div>
+        <div class="adm-field">
+          <label class="adm-label">Chemin du PDF</label>
+          <input name="pdf" class="adm-input" value="${esc(item ? item.pdf : 'pdf/')}" />
+        </div>
+        <div class="adm-field">
+          <label class="adm-label">Chemin de l'image couverture</label>
+          <input name="cover" class="adm-input" value="${esc(item ? item.cover : 'assets/images/catalogs/')}" />
+        </div>
+        <div class="adm-modal-foot">
+          <button type="button" class="adm-btn adm-btn--outline" id="cancelModalBtn">Annuler</button>
+          <button type="submit" class="adm-btn adm-btn--danger">${isEdit ? 'Enregistrer' : 'Ajouter'}</button>
+        </div>
+      </form>
+    `);
+    $('cancelModalBtn').addEventListener('click', closeModal);
+    $('catForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const catNames = { walls: 'Voiles & Murs', slabs: 'Dalles & Poutres', scaffolding: 'Échafaudages' };
+      const category = fd.get('category');
+      const body = {
+        title: fd.get('title'),
+        category,
+        categoryName: catNames[category] || category,
+        norm: fd.get('norm'),
+        pdf: fd.get('pdf'),
+        cover: fd.get('cover')
+      };
+      try {
+        if (isEdit) {
+          const res = await api(`/api/admin/catalogs/${item.id}`, { method: 'PUT', body: JSON.stringify(body) });
+          const idx = state.catalogs.findIndex((c) => c.id === item.id);
+          if (idx > -1) state.catalogs[idx] = res.item;
+        } else {
+          const res = await api('/api/admin/catalogs', { method: 'POST', body: JSON.stringify(body) });
+          state.catalogs.push(res.item);
+        }
+        closeModal();
+        renderOverview();
+        renderCatalogs();
+        toast(isEdit ? 'Catalogue mis à jour' : 'Catalogue ajouté');
+      } catch (err) { toast(err.message, 'err'); }
+    });
+  }
+  $('addCatalogBtn').addEventListener('click', () => openCatalogModal(null));
+  $('catalogsSearch').addEventListener('input', renderCatalogs);
+
+  // Projects
+  function renderProjects() {
+    const q = ($('projectsSearch').value || '').toLowerCase();
+    const rows = state.projects.filter((p) => !q || `${p.title} ${p.client} ${p.sector} ${p.location}`.toLowerCase().includes(q));
+    const tbody = $('projectsTableBody');
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="6" class="adm-empty">Aucun projet trouvé.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = rows.map((p) => `
+      <tr>
+        <td><img src="${esc(p.photo || 'assets/images/logo.png')}" alt="" class="adm-thumb" onerror="this.src='assets/images/logo.png'" /></td>
+        <td><strong>${esc(p.title)}</strong></td>
+        <td>${esc(p.client || '—')}</td>
+        <td>${esc(p.sector || '—')}</td>
+        <td>${esc(p.location || '—')}</td>
+        <td style="white-space:nowrap">
+          <button type="button" class="adm-btn adm-btn--outline adm-btn--sm" data-proj-edit="${esc(p.id)}"><i class="bi bi-pencil"></i></button>
+          <button type="button" class="adm-btn adm-btn--ghost-danger adm-btn--sm" data-proj-del="${esc(p.id)}"><i class="bi bi-trash3"></i></button>
+        </td>
+      </tr>
+    `).join('');
+    tbody.querySelectorAll('[data-proj-edit]').forEach((btn) => {
+      btn.addEventListener('click', () => openProjectModal(state.projects.find((p) => String(p.id) === btn.dataset.projEdit)));
+    });
+    tbody.querySelectorAll('[data-proj-del]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (!confirm('Supprimer ce projet ?')) return;
+        try {
+          await api(`/api/admin/projects/${btn.dataset.projDel}`, { method: 'DELETE' });
+          state.projects = state.projects.filter((p) => String(p.id) !== btn.dataset.projDel);
+          renderOverview();
+          renderProjects();
+          toast('Projet supprimé');
+        } catch (err) { toast(err.message, 'err'); }
+      });
+    });
+  }
+  function openProjectModal(item) {
+    const isEdit = !!item;
+    openModal(isEdit ? 'Modifier le projet' : 'Ajouter un projet', `
+      <form id="projForm">
+        <div class="adm-field">
+          <label class="adm-label">Titre du chantier *</label>
+          <input name="title" class="adm-input" value="${esc(item ? item.title : '')}" required />
+        </div>
+        <div class="adm-form-grid">
+          <div class="adm-field">
+            <label class="adm-label">Client</label>
+            <input name="client" class="adm-input" value="${esc(item ? item.client : '')}" placeholder="Ex: COSIDER, GCB..." />
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Secteur</label>
+            <select name="sector" class="adm-select">
+              <option ${item && item.sector === 'Bâtiments & Silos' ? 'selected' : ''}>Bâtiments &amp; Silos</option>
+              <option ${item && item.sector === 'Infrastructures & Rail' ? 'selected' : ''}>Infrastructures &amp; Rail</option>
+              <option ${item && item.sector === 'Énergie & Pétrole' ? 'selected' : ''}>Énergie &amp; Pétrole</option>
+              <option ${item && item.sector === 'Barrages & Eau' ? 'selected' : ''}>Barrages &amp; Eau</option>
+            </select>
+          </div>
+        </div>
+        <div class="adm-form-grid">
+          <div class="adm-field">
+            <label class="adm-label">Wilaya / Lieu</label>
+            <input name="location" class="adm-input" value="${esc(item ? item.location : '')}" />
+          </div>
+          <div class="adm-field">
+            <label class="adm-label">Chemin photo principale</label>
+            <input name="photo" class="adm-input" value="${esc(item ? item.photo : 'assets/images/projects/')}" />
+          </div>
+        </div>
+        <div class="adm-modal-foot">
+          <button type="button" class="adm-btn adm-btn--outline" id="cancelModalBtn">Annuler</button>
+          <button type="submit" class="adm-btn adm-btn--danger">${isEdit ? 'Enregistrer' : 'Ajouter'}</button>
+        </div>
+      </form>
+    `);
+    $('cancelModalBtn').addEventListener('click', closeModal);
+    $('projForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const body = {
+        title: fd.get('title'),
+        client: fd.get('client'),
+        sector: fd.get('sector'),
+        location: fd.get('location'),
+        photo: fd.get('photo')
+      };
+      try {
+        if (isEdit) {
+          const res = await api(`/api/admin/projects/${item.id}`, { method: 'PUT', body: JSON.stringify(body) });
+          const idx = state.projects.findIndex((p) => p.id === item.id);
+          if (idx > -1) state.projects[idx] = res.item;
+        } else {
+          const res = await api('/api/admin/projects', { method: 'POST', body: JSON.stringify(body) });
+          state.projects.push(res.item);
+        }
+        closeModal();
+        renderOverview();
+        renderProjects();
+        toast(isEdit ? 'Projet mis à jour' : 'Projet ajouté');
+      } catch (err) { toast(err.message, 'err'); }
+    });
+  }
+  $('addProjectBtn').addEventListener('click', () => openProjectModal(null));
+  $('projectsSearch').addEventListener('input', renderProjects);
+
+  // Settings & Password
+  function renderSettings() {
+    const form = $('settingsForm');
+    Object.keys(state.settings || {}).forEach((k) => {
+      if (form.elements[k]) form.elements[k].value = state.settings[k];
+    });
+  }
+  $('settingsForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const body = {};
+    for (const [k, v] of fd.entries()) body[k] = v;
+    try {
+      const res = await api('/api/admin/settings', { method: 'PUT', body: JSON.stringify(body) });
+      state.settings = res.settings;
+      toast('Paramètres enregistrés');
+    } catch (err) { toast(err.message, 'err'); }
+  });
+  $('passwordForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    try {
+      await api('/api/admin/password', {
+        method: 'POST',
+        body: JSON.stringify({
+          username: fd.get('username'),
+          currentPassword: fd.get('currentPassword'),
+          newPassword: fd.get('newPassword')
+        })
+      });
+      e.target.reset();
+      toast('Mot de passe mis à jour avec succès');
+    } catch (err) { toast(err.message, 'err'); }
+  });
+
+  // Load all data
+  async function loadAllData() {
+    const [leads, catalogs, projects, settings, live] = await Promise.all([
+      api('/api/admin/leads'),
+      api('/api/admin/catalogs'),
+      api('/api/admin/projects'),
+      api('/api/admin/settings'),
+      api('/api/admin/live')
+    ]);
+    state.leads = Array.isArray(leads) ? leads : [];
+    state.catalogs = Array.isArray(catalogs) ? catalogs : [];
+    state.projects = Array.isArray(projects) ? projects : [];
+    state.settings = settings || {};
+    state.live = live || { active: false };
+    renderOverview();
+    renderLeads();
+    renderLiveForm();
+    renderCatalogs();
+    renderProjects();
+    renderSettings();
+  }
+
+  // Boot
+  (async function init() {
+    try {
+      await api('/api/admin/me');
+      showApp();
+      await loadAllData();
+    } catch (_) {
+      showLogin();
+    }
+  })();
+})();

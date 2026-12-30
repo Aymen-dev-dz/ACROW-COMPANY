@@ -3657,41 +3657,64 @@
     }
     .contact-map-frame {
       position: relative;
-      background: #e8eef5;
-      border-radius: 12px;
+      background: linear-gradient(90deg, #e8eef5 25%, #f4f7fb 50%, #e8eef5 75%);
+      background-size: 200% 100%;
+      animation: mapShimmer 1.6s ease-in-out infinite;
+      border-radius: 14px;
       overflow: hidden;
       border: 1px solid #cbd5e1;
+      box-shadow: 0 8px 24px rgba(0, 26, 51, 0.08);
       margin-top: 16px;
+    }
+    @keyframes mapShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
     }
     .contact-map-frame iframe {
       display: block;
       width: 100%;
-      height: 220px;
+      height: 260px;
       border: 0;
-      background: #e8eef5;
+      background: transparent;
     }
-    .contact-map-overlay-btn {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background: rgba(255, 255, 255, 0.96);
-      color: #003366;
-      border: 1px solid rgba(0, 51, 102, 0.22);
+    .contact-map-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .contact-map-coords {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       border-radius: 50px;
       padding: 6px 12px;
-      font-size: 0.74rem;
+    }
+    .contact-map-action-btn {
+      background: #cc0000;
+      color: #ffffff;
+      border: 1px solid #cc0000;
+      border-radius: 50px;
+      padding: 6px 14px;
+      font-size: 0.76rem;
       font-weight: 800;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
-      z-index: 4;
+      box-shadow: 0 4px 12px rgba(204, 0, 0, 0.22);
       transition: all 0.2s ease;
     }
-    .contact-map-overlay-btn:hover {
-      background: #cc0000;
-      border-color: #cc0000;
+    .contact-map-action-btn:hover {
+      background: #003366;
+      border-color: #003366;
       color: #ffffff;
     }
     .contact-depot-features {

@@ -28,3 +28,5 @@ acrow project/
 # AI agent local folders
 .agents/
 .gemini/
+
+data/

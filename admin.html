@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACROW DZ — Administration</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <section id="loginScreen" class="adm-login-screen">
+    <form id="loginForm" class="adm-login-card" autocomplete="on">
+      <img src="assets/images/logo.svg" alt="ACROW DZ" class="adm-login-logo" />
+      <h1 class="adm-login-title">Espace Administration</h1>
+      <p class="adm-login-sub">Connectez-vous pour gérer vos devis, catalogues, projets, paramètres et Live Chantier.</p>
+
+      <div id="loginError" class="adm-login-err" hidden></div>
+
+      <div class="adm-field">
+        <label class="adm-label" for="loginUsername">Identifiant</label>
+        <input id="loginUsername" name="username" type="text" class="adm-input" placeholder="admin" value="admin" required autocomplete="username" />
+      </div>
+
+      <div class="adm-field">
+        <label class="adm-label" for="loginPassword">Mot de passe</label>
+        <input id="loginPassword" name="password" type="password" class="adm-input" placeholder="••••••••" required autocomplete="current-password" />
+      </div>
+
+      <button type="submit" id="loginSubmitBtn" class="adm-btn adm-btn--danger adm-btn--full">
+        <i class="bi bi-shield-lock-fill"></i> Se connecter
+      </button>
+
+      <p class="adm-login-hint">
+        Accès initial : <strong>admin</strong> / <strong>Acrow2026!</strong><br />
+        (Changez-le immédiatement dans <em>Paramètres &amp; Sécurité</em>.)
+      </p>
+    </form>
+  </section>
+
+  <!-- ADMIN APP -->
+  <div id="adminApp" class="adm-app" hidden>
+    <div id="sidebarOverlay" class="adm-overlay"></div>
+
+    <aside id="adminSidebar" class="adm-sidebar">
+      <div class="adm-sidebar-head">
+        <div class="adm-sidebar-logo-bg">
+          <img src="assets/images/logo.svg" alt="ACROW DZ" class="adm-sidebar-logo" />
+        </div>
+        <span class="adm-sidebar-badge">Admin</span>
+      </div>
+
+      <nav class="adm-nav" aria-label="Menu Administration">
+        <button type="button" class="adm-nav-btn is-active" data-tab="overview">
+          <i class="bi bi-speedometer2"></i> Tableau de bord
+        </button>
+        <button type="button" class="adm-nav-btn" data-tab="leads">
+          <i class="bi bi-envelope-paper-fill"></i> Devis &amp; Messages
+          <span class="adm-nav-pill" id="navNewLeadsCount">0</span>
+        </button>
+        <button type="button" class="adm-nav-btn" data-tab="live">
+          <i class="bi bi-broadcast"></i> Live Chantier
+          <span class="adm-nav-pill" id="navLiveBadge">OFF</span>
+        </button>
+        <button type="button" class="adm-nav-btn" data-tab="catalogs">
+          <i class="bi bi-book-half"></i> Catalogues
+          <span class="adm-nav-pill" id="navCatalogsCount">0</span>
+        </button>
+        <button type="button" class="adm-nav-btn" data-tab="projects">
+          <i class="bi bi-buildings-fill"></i> Projets
+          <span class="adm-nav-pill" id="navProjectsCount">0</span>
+        </button>
+        <button type="button" class="adm-nav-btn" data-tab="settings">
+          <i class="bi bi-gear-fill"></i> Paramètres &amp; Sécurité
+        </button>
+      </nav>
+
+      <div class="adm-sidebar-foot">
+        <a href="/" target="_blank" rel="noopener" class="adm-foot-link">
+          <i class="bi bi-box-arrow-up-right"></i> Voir le site public
+        </a>
+        <button type="button" id="logoutBtn" class="adm-foot-link adm-foot-link--danger">
+          <i class="bi bi-box-arrow-right"></i> Déconnexion
+        </button>
+      </div>
+    </aside>
+
+    <div class="adm-main">
+      <header class="adm-topbar">
+        <div class="adm-topbar-left">
+          <button type="button" id="menuToggleBtn" class="adm-menu-toggle" aria-label="Ouvrir le menu">
+            <i class="bi bi-list"></i>
+          </button>
+          <h2 id="pageTitle" class="adm-page-title">Tableau de bord</h2>
+        </div>
+        <button type="button" id="topbarLiveChip" class="adm-live-chip" title="Gérer le Live Chantier">
+          <span class="adm-live-dot"></span>
+          <span id="topbarLiveText">Live hors ligne</span>
+        </button>
+      </header>
+
+      <main class="adm-content">
+        <!-- TAB: OVERVIEW -->
+        <section data-panel="overview">
+          <div class="adm-kpi-grid">
+            <div class="adm-kpi">
+              <div class="adm-kpi-label"><span>Devis &amp; Messages</span><i class="bi bi-envelope-fill text-primary"></i></div>
+              <div class="adm-kpi-value" id="kpiLeadsTotal">0</div>
+              <div class="adm-kpi-sub"><strong id="kpiLeadsNew">0</strong> nouveau(x) à traiter</div>
+            </div>
+            <div class="adm-kpi">
+              <div class="adm-kpi-label"><span>Catalogues PDF</span><i class="bi bi-book-half text-danger"></i></div>
+              <div class="adm-kpi-value" id="kpiCatalogs">0</div>
+              <div class="adm-kpi-sub">Fiches techniques enregistrées</div>
+            </div>
+            <div class="adm-kpi">
+              <div class="adm-kpi-label"><span>Projets / Chantiers</span><i class="bi bi-buildings-fill text-primary"></i></div>
+              <div class="adm-kpi-value" id="kpiProjects">0</div>
+              <div class="adm-kpi-sub">Références nationales</div>
+            </div>
+            <div class="adm-kpi">
+              <div class="adm-kpi-label"><span>Live Chantier</span><i class="bi bi-broadcast text-danger"></i></div>
+              <div class="adm-kpi-value" id="kpiLiveStatus">OFF</div>
+              <div class="adm-kpi-sub" id="kpiLiveSub">Aucun direct actif</div>
+            </div>
+          </div>
+
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3 class="adm-card-title">Dernières demandes reçues</h3>
+              <button type="button" class="adm-btn adm-btn--outline adm-btn--sm" data-goto-tab="leads">
+                Voir tout <i class="bi bi-arrow-right"></i>
+              </button>
+            </div>
+            <div class="adm-table-wrap">
+              <table class="adm-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Client</th>
+                    <th>Téléphone</th>
+                    <th>Objet</th>
+                    <th>Statut</th>
+                  </tr>
+                </thead>
+                <tbody id="overviewRecentLeads"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: LEADS -->
+        <section data-panel="leads" hidden>
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3 class="adm-card-title">Demandes de devis &amp; messages de contact</h3>
+              <div class="adm-toolbar">
+                <input type="search" id="leadsSearch" class="adm-input adm-input--sm" placeholder="Rechercher..." />
+                <select id="leadsStatusFilter" class="adm-select adm-input--sm">
+                  <option value="all">Tous les statuts</option>
+                  <option value="new">Nouveau</option>
+                  <option value="in_progress">En cours</option>
+                  <option value="done">Traité</option>
+                </select>
+                <a href="/api/admin/leads/export" class="adm-btn adm-btn--success adm-btn--sm">
+                  <i class="bi bi-file-earmark-spreadsheet-fill"></i> Exporter CSV
+                </a>
+              </div>
+            </div>
+            <div class="adm-table-wrap">
+              <table class="adm-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Nom / Entreprise</th>
+                    <th>Contact</th>
+                    <th>Objet &amp; Message</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="leadsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: LIVE CHANTIER -->
+        <section data-panel="live" hidden>
+          <div class="adm-live-grid">
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <h3 class="adm-card-title">Contrôle du Live Chantier</h3>
+                <span id="liveStatusPill" class="adm-live-chip">
+                  <span class="adm-live-dot"></span> <span id="liveStatusPillText">Hors ligne</span>
+                </span>
+              </div>
+              <form id="liveForm">
+                <div class="adm-field">
+                  <label class="adm-label" for="liveTitle">Titre du direct *</label>
+                  <input id="liveTitle" type="text" class="adm-input" placeholder="Ex: Coulage voile Métro d'Alger — Lot 2" required />
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="liveLocation">Lieu / Chantier</label>
+                  <input id="liveLocation" type="text" class="adm-input" placeholder="Ex: Alger, Oran, Béchar..." />
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="liveUrl">Lien du flux (YouTube Live, Facebook Live, Vimeo)</label>
+                  <input id="liveUrl" type="url" class="adm-input" placeholder="https://www.youtube.com/live/..." />
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="liveDesc">Description courte</label>
+                  <textarea id="liveDesc" class="adm-textarea" placeholder="Expliquez brièvement l'opération en cours..."></textarea>
+                </div>
+                <div class="adm-toolbar">
+                  <button type="button" id="startLiveBtn" class="adm-btn adm-btn--danger">
+                    <i class="bi bi-broadcast"></i> Démarrer le Live sur le site
+                  </button>
+                  <button type="button" id="stopLiveBtn" class="adm-btn adm-btn--outline">
+                    <i class="bi bi-stop-circle"></i> Arrêter le Live
+                  </button>
+                  <button type="submit" class="adm-btn adm-btn--primary">
+                    <i class="bi bi-save"></i> Enregistrer
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div>
+              <div class="adm-card">
+                <div class="adm-card-head">
+                  <h3 class="adm-card-title">Aperçu en direct</h3>
+                </div>
+                <div class="adm-live-preview" id="livePreviewBox">
+                  <div>
+                    <i class="bi bi-camera-video-off" style="font-size:2rem; display:block; margin-bottom:8px;"></i>
+                    Collez un lien YouTube Live / Facebook Live / Vimeo pour prévisualiser le flux.
+                  </div>
+                </div>
+              </div>
+
+              <div class="adm-card">
+                <h3 class="adm-card-title" style="margin-bottom:10px;">Comment faire un Live depuis un chantier (4G / 5G)</h3>
+                <ol class="adm-guide-steps">
+                  <li>Ouvrez <strong>YouTube</strong> (ou Facebook) sur votre téléphone sur le chantier et lancez un <strong>Direct</strong> (Public ou Non répertorié).</li>
+                  <li>Copiez le <strong>lien de partage</strong> du direct.</li>
+                  <li>Collez-le ci-contre, indiquez le nom du chantier et cliquez sur <strong>Démarrer le Live sur le site</strong>.</li>
+                  <li>Un badge rouge <strong>● EN DIRECT</strong> apparaît instantanément pour tous vos visiteurs sur le site ACROW DZ.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: CATALOGS -->
+        <section data-panel="catalogs" hidden>
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3 class="adm-card-title">Gestion des catalogues produits</h3>
+              <div class="adm-toolbar">
+                <input type="search" id="catalogsSearch" class="adm-input adm-input--sm" placeholder="Rechercher un catalogue..." />
+                <button type="button" id="addCatalogBtn" class="adm-btn adm-btn--danger adm-btn--sm">
+                  <i class="bi bi-plus-lg"></i> Ajouter
+                </button>
+              </div>
+            </div>
+            <div class="adm-table-wrap">
+              <table class="adm-table">
+                <thead>
+                  <tr>
+                    <th>Couverture</th>
+                    <th>ID</th>
+                    <th>Titre</th>
+                    <th>Catégorie</th>
+                    <th>Norme / Pression</th>
+                    <th>PDF</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="catalogsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: PROJECTS -->
+        <section data-panel="projects" hidden>
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3 class="adm-card-title">Gestion des projets &amp; chantiers</h3>
+              <div class="adm-toolbar">
+                <input type="search" id="projectsSearch" class="adm-input adm-input--sm" placeholder="Rechercher un projet..." />
+                <button type="button" id="addProjectBtn" class="adm-btn adm-btn--danger adm-btn--sm">
+                  <i class="bi bi-plus-lg"></i> Ajouter
+                </button>
+              </div>
+            </div>
+            <div class="adm-table-wrap">
+              <table class="adm-table">
+                <thead>
+                  <tr>
+                    <th>Photo</th>
+                    <th>Titre</th>
+                    <th>Client</th>
+                    <th>Secteur</th>
+                    <th>Wilaya / Lieu</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="projectsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: SETTINGS & SECURITY -->
+        <section data-panel="settings" hidden>
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3 class="adm-card-title">Paramètres généraux du site</h3>
+            </div>
+            <form id="settingsForm">
+              <div class="adm-form-grid">
+                <div class="adm-field">
+                  <label class="adm-label">Nom de la société</label>
+                  <input name="companyName" type="text" class="adm-input" />
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label">Téléphone</label>
+                  <input name="phone" type="text" class="adm-input" />
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label">WhatsApp (format international sans +)</label>
+                  <input name="whatsapp" type="text" class="adm-input" />
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label">Email</label>
+                  <input name="email" type="email" class="adm-input" />
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label">Adresse Siège</label>
+                  <input name="addressSiege" type="text" class="adm-input" />
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label">Adresse Dépôt</label>
+                  <input name="addressDepot" type="text" class="adm-input" />
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label">Horaires d'ouverture</label>
+                  <input name="hours" type="text" class="adm-input" />
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label">Lien Facebook</label>
+                  <input name="facebook" type="url" class="adm-input" />
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label">Lien LinkedIn</label>
+                  <input name="linkedin" type="url" class="adm-input" />
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label">Lien Instagram</label>
+                  <input name="instagram" type="url" class="adm-input" />
+                </div>
+              </div>
+              <button type="submit" class="adm-btn adm-btn--primary">
+                <i class="bi bi-save"></i> Enregistrer les paramètres
+              </button>
+            </form>
+          </div>
+
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3 class="adm-card-title">Sécurité — Changer le mot de passe Admin</h3>
+            </div>
+            <form id="passwordForm" style="max-width:440px;">
+              <div class="adm-field">
+                <label class="adm-label">Identifiant</label>
+                <input name="username" type="text" class="adm-input" placeholder="admin" />
+              </div>
+              <div class="adm-field">
+                <label class="adm-label">Mot de passe actuel *</label>
+                <input name="currentPassword" type="password" class="adm-input" required />
+              </div>
+              <div class="adm-field">
+                <label class="adm-label">Nouveau mot de passe (min. 6 caractères) *</label>
+                <input name="newPassword" type="password" class="adm-input" minlength="6" required />
+              </div>
+              <button type="submit" class="adm-btn adm-btn--danger">
+                <i class="bi bi-key-fill"></i> Mettre à jour le mot de passe
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL HOST -->
+  <div id="modalBackdrop" class="adm-modal-backdrop" hidden>
+    <div class="adm-modal" role="dialog" aria-modal="true">
+      <div class="adm-modal-head">
+        <h3 id="modalTitle" class="adm-modal-title">Édition</h3>
+        <button type="button" id="modalCloseBtn" class="adm-btn adm-btn--outline adm-btn--sm" aria-label="Fermer">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="adm-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
