@@ -578,10 +578,11 @@
 
         <!-- Lecteur Cinéma Principal -->
         <div class="pv-cinema-card">
-          <div class="pv-video-stage">
+          <div class="pv-video-stage" id="pvVideoStage">
             <video id="pvMainVideo" class="is-hd-enhanced" src="assets/videos/oran-silos-1080p.mp4" controls playsinline webkit-playsinline preload="metadata" poster="assets/images/projects/silos-oran-cosider/photo_2.png">
               Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
             </video>
+            <iframe id="pvLiveIframe" title="Live Chantier ACROW DZ" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="display:none;position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5;background:#000;"></iframe>
           </div>
 
           <!-- Contrôles Pro : Vitesse, Netteté HD, Plein écran -->
@@ -610,7 +611,7 @@
                   <span id="pvActiveClientText">COSIDER Construction</span>
                 </span>
                 <span class="pv-badge-loc" id="pvActiveLocation"><i class="bi bi-geo-alt-fill"></i> Oran, Algérie</span>
-                <span class="pv-badge-status"><span class="pv-live-dot" style="background:#16a34a;"></span> En cours</span>
+                <span class="pv-badge-status" id="pvActiveStatus"><span class="pv-live-dot" style="background:#16a34a;"></span> En cours</span>
               </div>
               <h2 class="pv-active-title" id="pvActiveTitle">Silos Céréaliers Stratégiques d'Oran — COSIDER</h2>
               <p class="pv-active-desc" id="pvActiveDesc">Coffrage circulaire grimpant, poutrelles H20 et tours d'accès Ring-Lock en exploitation continue sur les batteries de silos à Oran.</p>
@@ -624,7 +625,7 @@
         <!-- Panneau Droit : Chantiers & Fiche Technique -->
         <aside class="pv-side-panel">
           <div class="pv-side-head">
-            <h2><i class="bi bi-collection-play-fill text-danger me-2"></i>Chantiers en Cours (2)</h2>
+            <h2 id="pvSideHeading"><i class="bi bi-collection-play-fill text-danger me-2"></i>Chantiers en Cours (2)</h2>
           </div>
 
           <div class="pv-filter-bar" role="tablist" aria-label="Filtrer les vidéos par chantier">
@@ -778,6 +779,18 @@
           pvLoc, pvTitle, pvDesc, pvSys, pvCad, pvDur
         } = card.dataset;
 
+        const liveIframe = document.getElementById('pvLiveIframe');
+        const activeStatus = document.getElementById('pvActiveStatus');
+        if (liveIframe) {
+          liveIframe.style.display = 'none';
+          liveIframe.src = '';
+        }
+        video.style.display = 'block';
+        if (activeStatus) {
+          activeStatus.style.background = 'rgba(22, 163, 74, 0.12)';
+          activeStatus.style.color = '#166534';
+          activeStatus.innerHTML = '<span class="pv-live-dot" style="background:#16a34a;"></span> En cours';
+        }
         video.pause();
         video.poster = pvPoster || '';
         video.src = pvSrc || '';
@@ -830,17 +843,107 @@
 
       filterChips.forEach(chip => {
         chip.addEventListener('click', () => {
-          filterChips.forEach(c => c.classList.remove('active'));
+          document.querySelectorAll('.pv-filter-chip').forEach(c => c.classList.remove('active'));
           chip.classList.add('active');
           const f = chip.dataset.pvFilter || 'all';
-          cards.forEach(c => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.pvCat !== f));
-          const activeCard = cards.find(c => c.classList.contains('is-playing'));
+          const allCards = Array.from(document.querySelectorAll('.pv-card'));
+          allCards.forEach(c => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.pvCat !== f));
+          const activeCard = allCards.find(c => c.classList.contains('is-playing'));
           if (!activeCard || activeCard.classList.contains('is-hidden')) {
-            const firstVisible = cards.find(c => !c.classList.contains('is-hidden'));
-            if (firstVisible) selectCard(firstVisible, false);
+            const firstVisible = allCards.find(c => !c.classList.contains('is-hidden'));
+            if (firstVisible) firstVisible.click();
           }
         });
       });
+
+      // Live Chantier integration from /admin (auto-displays inside Vidéos Projets en Cours)
+      (function checkLiveChantier() {
+        const liveIframe = document.getElementById('pvLiveIframe');
+        const activeStatus = document.getElementById('pvActiveStatus');
+        const sideHeading = document.getElementById('pvSideHeading');
+        const videoGrid = document.getElementById('pvVideoGrid');
+        const filterBar = document.querySelector('.pv-filter-bar');
+        if (!liveIframe || !videoGrid) return;
+
+        fetch('/api/public/live', { cache: 'no-store' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((live) => {
+            if (!live || !live.active || !live.embedUrl) return;
+
+            function showLive() {
+              document.querySelectorAll('.pv-card').forEach((c) => c.classList.remove('is-playing'));
+              const liveCardEl = document.getElementById('pvLiveCard');
+              if (liveCardEl) liveCardEl.classList.add('is-playing');
+              video.pause();
+              video.style.display = 'none';
+              liveIframe.src = live.embedUrl;
+              liveIframe.style.display = 'block';
+
+              if (activeClientText) activeClientText.textContent = 'ACROW DZ — Direct';
+              if (activeClientLogo) { activeClientLogo.src = 'assets/images/logo.png'; activeClientLogo.hidden = false; }
+              if (activeLoc) activeLoc.innerHTML = `<i class="bi bi-geo-alt-fill"></i> ${live.location || 'Algérie'}`;
+              if (activeTitle) activeTitle.textContent = live.title || 'Live Chantier — ACROW DZ';
+              if (activeDesc) activeDesc.textContent = live.description || 'Diffusion en direct depuis notre chantier actif.';
+              if (activeStatus) {
+                activeStatus.style.background = '#fef2f2';
+                activeStatus.style.color = '#b91c1c';
+                activeStatus.innerHTML = '<span class="pv-live-dot" style="background:#dc2626;"></span> EN DIRECT';
+              }
+              if (techPartner) techPartner.textContent = 'ACROW DZ (Direct Terrain)';
+              if (techLoc) techLoc.textContent = live.location || 'Algérie';
+              if (techSys) techSys.textContent = 'Diffusion Live Chantier';
+              if (techCad) techCad.textContent = 'Streaming en temps réel';
+              if (techDur) techDur.textContent = 'EN DIRECT';
+            }
+
+            // Inject pulsing Live card at the top of the playlist
+            const liveCard = document.createElement('article');
+            liveCard.id = 'pvLiveCard';
+            liveCard.className = 'pv-card is-playing';
+            liveCard.dataset.pvCat = 'live';
+            liveCard.innerHTML = `
+              <div class="pv-card-thumb" style="background:linear-gradient(135deg,#991b1b 0%,#0b1f3a 100%);display:flex;align-items:center;justify-content:center;">
+                <span style="display:inline-flex;align-items:center;gap:6px;background:#dc2626;color:#fff;font-size:0.68rem;font-weight:900;padding:5px 10px;border-radius:999px;letter-spacing:0.06em;">
+                  <span class="pv-live-dot" style="background:#fff;"></span> LIVE
+                </span>
+              </div>
+              <div class="pv-card-body">
+                <div class="pv-card-meta">
+                  <span style="color:#b91c1c;font-weight:800;">EN DIRECT</span>
+                  <span>LIVE</span>
+                </div>
+                <h3 class="pv-card-title">${(live.title || 'Live Chantier — ACROW DZ').replace(/</g, '&lt;')}</h3>
+                <div class="pv-card-sub">${(live.location || 'Algérie').replace(/</g, '&lt;')} · Direct chantier</div>
+              </div>
+            `;
+            liveCard.addEventListener('click', showLive);
+            videoGrid.prepend(liveCard);
+
+            if (sideHeading) {
+              sideHeading.innerHTML = '<i class="bi bi-collection-play-fill text-danger me-2"></i>Chantiers en Cours (3)';
+            }
+            if (filterBar) {
+              const allBtn = filterBar.querySelector('[data-pv-filter="all"]');
+              if (allBtn) allBtn.textContent = 'Tous (3)';
+              const liveChip = document.createElement('button');
+              liveChip.type = 'button';
+              liveChip.className = 'pv-filter-chip';
+              liveChip.dataset.pvFilter = 'live';
+              liveChip.innerHTML = '<span class="pv-live-dot" style="display:inline-block;width:7px;height:7px;background:#dc2626;margin-right:4px;"></span>Live (1)';
+              liveChip.addEventListener('click', () => {
+                filterBar.querySelectorAll('.pv-filter-chip').forEach((c) => c.classList.remove('active'));
+                liveChip.classList.add('active');
+                document.querySelectorAll('.pv-card').forEach((c) => c.classList.toggle('is-hidden', c.dataset.pvCat !== 'live'));
+                showLive();
+              });
+              filterBar.insertBefore(liveChip, allBtn ? allBtn.nextSibling : null);
+            }
+
+            // Immediately display the Live stream in the main theater stage
+            showLive();
+          })
+          .catch(() => {});
+      })();
     })();
   </script>
   <script src="js/acrow-i18n.js"></script>

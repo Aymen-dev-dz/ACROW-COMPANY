@@ -3499,19 +3499,7 @@
         .catch(() => {});
 
       fab.addEventListener('click', () => {
-        if (!currentLive) return;
-        titleEl.textContent = currentLive.title || 'Live Chantier — ACROW DZ';
-        meta.textContent = [currentLive.location, currentLive.description].filter(Boolean).join(' • ');
-        wrap.innerHTML = '';
-        const iframe = document.createElement('iframe');
-        iframe.src = currentLive.embedUrl;
-        iframe.style.width = '100%';
-        iframe.style.height = '100%';
-        iframe.style.border = '0';
-        iframe.allow = 'autoplay; fullscreen; picture-in-picture';
-        iframe.allowFullscreen = true;
-        wrap.appendChild(iframe);
-        modal.style.display = 'flex';
+        window.location.href = 'projets-en-cours.html';
       });
       function closeLive() {
         modal.style.display = 'none';
