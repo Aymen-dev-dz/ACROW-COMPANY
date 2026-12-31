@@ -583,6 +583,7 @@
               Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
             </video>
             <iframe id="pvLiveIframe" title="Live Chantier ACROW DZ" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="display:none;position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5;background:#000;"></iframe>
+            <img id="pvLiveCameraImg" alt="Flux caméra en direct chantier ACROW DZ" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:6;background:#071529;" />
           </div>
 
           <!-- Contrôles Pro : Vitesse, Netteté HD, Plein écran -->
@@ -780,10 +781,15 @@
         } = card.dataset;
 
         const liveIframe = document.getElementById('pvLiveIframe');
+        const liveCamImg = document.getElementById('pvLiveCameraImg');
         const activeStatus = document.getElementById('pvActiveStatus');
         if (liveIframe) {
           liveIframe.style.display = 'none';
           liveIframe.src = '';
+        }
+        if (liveCamImg) {
+          liveCamImg.style.display = 'none';
+          liveCamImg.src = '';
         }
         video.style.display = 'block';
         if (activeStatus) {
@@ -856,9 +862,10 @@
         });
       });
 
-      // Live Chantier integration from /admin (auto-displays inside Vidéos Projets en Cours)
+      // Live Chantier integration from /admin (supports both phone camera MJPEG & YouTube/FB/Vimeo embed)
       (function checkLiveChantier() {
         const liveIframe = document.getElementById('pvLiveIframe');
+        const liveCamImg = document.getElementById('pvLiveCameraImg');
         const activeStatus = document.getElementById('pvActiveStatus');
         const sideHeading = document.getElementById('pvSideHeading');
         const videoGrid = document.getElementById('pvVideoGrid');
@@ -868,7 +875,9 @@
         fetch('/api/public/live', { cache: 'no-store' })
           .then((r) => (r.ok ? r.json() : null))
           .then((live) => {
-            if (!live || !live.active || !live.embedUrl) return;
+            const hasCamera = live && live.active && live.mode === 'camera';
+            const hasEmbed = live && live.active && live.embedUrl;
+            if (!hasCamera && !hasEmbed) return;
 
             function showLive() {
               document.querySelectorAll('.pv-card').forEach((c) => c.classList.remove('is-playing'));
@@ -876,8 +885,16 @@
               if (liveCardEl) liveCardEl.classList.add('is-playing');
               video.pause();
               video.style.display = 'none';
-              liveIframe.src = live.embedUrl;
-              liveIframe.style.display = 'block';
+              if (hasCamera && liveCamImg) {
+                liveIframe.style.display = 'none';
+                liveIframe.src = '';
+                liveCamImg.src = (live.streamUrl || '/api/public/live/stream') + '?t=' + Date.now();
+                liveCamImg.style.display = 'block';
+              } else {
+                if (liveCamImg) { liveCamImg.style.display = 'none'; liveCamImg.src = ''; }
+                liveIframe.src = live.embedUrl;
+                liveIframe.style.display = 'block';
+              }
 
               if (activeClientText) activeClientText.textContent = 'ACROW DZ — Direct';
               if (activeClientLogo) { activeClientLogo.src = 'assets/images/logo.png'; activeClientLogo.hidden = false; }

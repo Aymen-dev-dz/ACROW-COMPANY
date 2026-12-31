@@ -149,6 +149,56 @@ function seedDefaults() {
 seedDefaults();
 
 // ==========================================
+// LIVE CAMERA IN-MEMORY RELAY (Zero deps, MJPEG)
+// ==========================================
+let latestLiveFrame = null; // Buffer (image/jpeg)
+let latestLiveFrameAt = 0;
+let liveFrameSeq = 0;
+const liveStreamClients = new Set(); // active MJPEG HTTP responses
+const CAMERA_IDLE_TIMEOUT_MS = 12000;
+
+function isCameraLiveNow() {
+  return Boolean(latestLiveFrame && (Date.now() - latestLiveFrameAt) < CAMERA_IDLE_TIMEOUT_MS);
+}
+
+function broadcastMjpegFrame(buf) {
+  if (!liveStreamClients.size || !buf) return;
+  const header = `--acrowframe\r\nContent-Type: image/jpeg\r\nContent-Length: ${buf.length}\r\n\r\n`;
+  const footer = '\r\n';
+  for (const clientRes of Array.from(liveStreamClients)) {
+    try {
+      if (clientRes.destroyed || clientRes.writableEnded) {
+        liveStreamClients.delete(clientRes);
+        continue;
+      }
+      clientRes.write(header);
+      clientRes.write(buf);
+      clientRes.write(footer);
+    } catch (_) {
+      liveStreamClients.delete(clientRes);
+    }
+  }
+}
+
+function readBinaryBody(req, maxBytes = 600 * 1024) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let size = 0;
+    req.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > maxBytes) {
+        reject(new Error('Frame too large'));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks)));
+    req.on('error', reject);
+  });
+}
+
+// ==========================================
 // SESSION MANAGEMENT (In-memory, HttpOnly)
 // ==========================================
 const SESSIONS = new Map(); // token -> { username, expiresAt }
@@ -287,10 +337,62 @@ const server = http.createServer(async (req, res) => {
   const pathname = decodeURI(rawUrl.split('?')[0]);
 
   try {
-    // 1. Public API: Live Chantier status
+    // 1. Public API: Live Chantier status (supports both 'camera' MJPEG and 'embed' iframe)
     if (pathname === '/api/public/live' && req.method === 'GET') {
       const live = readJson(FILES.live, { active: false });
-      return sendJson(res, 200, live);
+      const camLive = isCameraLiveNow();
+      if (live.mode === 'camera') {
+        return sendJson(res, 200, {
+          ...live,
+          active: Boolean(live.active && camLive),
+          mode: 'camera',
+          streamUrl: '/api/public/live/stream',
+          frameUrl: '/api/public/live/frame',
+          frameSeq: liveFrameSeq,
+          lastFrameAgeMs: latestLiveFrameAt ? Date.now() - latestLiveFrameAt : null
+        });
+      }
+      return sendJson(res, 200, { ...live, mode: live.mode || 'embed' });
+    }
+
+    // 1b. Public API: Live Camera single latest JPEG frame
+    if (pathname === '/api/public/live/frame' && req.method === 'GET') {
+      if (!isCameraLiveNow()) {
+        res.writeHead(204, { 'Cache-Control': 'no-store' });
+        res.end();
+        return;
+      }
+      res.writeHead(200, {
+        'Content-Type': 'image/jpeg',
+        'Content-Length': latestLiveFrame.length,
+        'Cache-Control': 'no-store, no-cache, must-revalidate'
+      });
+      res.end(latestLiveFrame);
+      return;
+    }
+
+    // 1c. Public API: Live Camera MJPEG continuous stream (<img src="/api/public/live/stream">)
+    if (pathname === '/api/public/live/stream' && req.method === 'GET') {
+      res.writeHead(200, {
+        'Content-Type': 'multipart/x-mixed-replace; boundary=acrowframe',
+        'Cache-Control': 'no-store, no-cache, must-revalidate, pre-check=0, post-check=0, max-age=0',
+        'Pragma': 'no-cache',
+        'Connection': 'keep-alive',
+        'X-Accel-Buffering': 'no'
+      });
+      liveStreamClients.add(res);
+      if (latestLiveFrame) {
+        const header = `--acrowframe\r\nContent-Type: image/jpeg\r\nContent-Length: ${latestLiveFrame.length}\r\n\r\n`;
+        try {
+          res.write(header);
+          res.write(latestLiveFrame);
+          res.write('\r\n');
+        } catch (_) {}
+      }
+      req.on('close', () => {
+        liveStreamClients.delete(res);
+      });
+      return;
     }
 
     // 2. Public API: Public settings
@@ -525,18 +627,66 @@ const server = http.createServer(async (req, res) => {
 
       // Live Chantier
       if (pathname === '/api/admin/live' && req.method === 'GET') {
-        return sendJson(res, 200, readJson(FILES.live, { active: false }));
+        const live = readJson(FILES.live, { active: false });
+        return sendJson(res, 200, {
+          ...live,
+          cameraConnected: isCameraLiveNow(),
+          viewers: liveStreamClients.size,
+          frameSeq: liveFrameSeq
+        });
+      }
+      if (pathname === '/api/admin/live/frame' && req.method === 'POST') {
+        const buf = await readBinaryBody(req);
+        if (!buf || buf.length < 100) {
+          return sendJson(res, 400, { ok: false, error: 'Image vide.' });
+        }
+        latestLiveFrame = buf;
+        latestLiveFrameAt = Date.now();
+        liveFrameSeq += 1;
+        broadcastMjpegFrame(buf);
+        return sendJson(res, 200, { ok: true, seq: liveFrameSeq, viewers: liveStreamClients.size });
+      }
+      if (pathname === '/api/admin/live/camera/start' && req.method === 'POST') {
+        const body = parseFormPayload(await readBody(req), req.headers['content-type']);
+        const nextLive = {
+          active: true,
+          mode: 'camera',
+          title: String(body.title || 'Live Caméra Chantier — ACROW DZ').trim(),
+          location: String(body.location || 'Chantier ACROW DZ').trim(),
+          description: String(body.description || 'Diffusion directe depuis la caméra du chantier.').trim(),
+          url: '',
+          embedUrl: '',
+          streamUrl: '/api/public/live/stream',
+          updatedAt: new Date().toISOString()
+        };
+        writeJson(FILES.live, nextLive);
+        return sendJson(res, 200, { ok: true, live: nextLive });
+      }
+      if (pathname === '/api/admin/live/camera/stop' && req.method === 'POST') {
+        latestLiveFrame = null;
+        latestLiveFrameAt = 0;
+        const current = readJson(FILES.live, {});
+        const nextLive = {
+          ...current,
+          active: false,
+          updatedAt: new Date().toISOString()
+        };
+        writeJson(FILES.live, nextLive);
+        return sendJson(res, 200, { ok: true, live: nextLive });
       }
       if (pathname === '/api/admin/live' && req.method === 'PUT') {
         const body = parseFormPayload(await readBody(req), req.headers['content-type']);
         const rawLiveUrl = String(body.url || '').trim();
+        const mode = body.mode === 'camera' ? 'camera' : 'embed';
         const nextLive = {
           active: !!body.active,
+          mode,
           title: String(body.title || 'Live Chantier — ACROW DZ').trim(),
           location: String(body.location || 'Algérie').trim(),
           description: String(body.description || '').trim(),
           url: rawLiveUrl,
-          embedUrl: toEmbedUrl(rawLiveUrl),
+          embedUrl: mode === 'embed' ? toEmbedUrl(rawLiveUrl) : '',
+          streamUrl: mode === 'camera' ? '/api/public/live/stream' : '',
           updatedAt: new Date().toISOString()
         };
         writeJson(FILES.live, nextLive);

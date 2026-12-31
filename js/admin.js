@@ -341,6 +341,185 @@
   });
   $('stopLiveBtn').addEventListener('click', () => saveLive(false));
 
+  // ==========================================
+  // DIRECT PHONE CAMERA BROADCASTER (MJPEG Relay)
+  // ==========================================
+  let camStream = null;
+  let camRunning = false;
+  let camFacing = 'environment'; // Back camera by default on phone
+  let camTimerId = null;
+  let camLoopActive = false;
+  let camStartAt = 0;
+  let camFramesSent = 0;
+  const camCanvas = document.createElement('canvas');
+  const camCtx = camCanvas.getContext('2d');
+
+  const CAM_PRESETS = {
+    eco: { w: 640, h: 360, q: 0.56, interval: 330 },
+    balanced: { w: 854, h: 480, q: 0.66, interval: 200 },
+    hd: { w: 1024, h: 576, q: 0.72, interval: 145 }
+  };
+
+  function setCamUI(live) {
+    const pill = $('camStatusPill');
+    const txt = $('camStatusText');
+    if (pill) pill.classList.toggle('is-live', live);
+    if (txt) txt.textContent = live ? 'EN DIRECT (Caméra)' : 'Caméra arrêtée';
+    if ($('camStartBtn')) $('camStartBtn').disabled = live;
+    if ($('camFlipBtn')) $('camFlipBtn').disabled = !live;
+    if ($('camStopBtn')) $('camStopBtn').disabled = !live;
+    if ($('camPreviewVideo')) $('camPreviewVideo').style.display = live ? 'block' : 'none';
+    if ($('camPlaceholder')) $('camPlaceholder').style.display = live ? 'none' : 'block';
+    if ($('camHudOverlay')) $('camHudOverlay').hidden = !live;
+  }
+
+  function formatElapsed(ms) {
+    const s = Math.floor(ms / 1000);
+    const mm = String(Math.floor(s / 60)).padStart(2, '0');
+    const ss = String(s % 60).padStart(2, '0');
+    return `${mm}:${ss}`;
+  }
+
+  async function sendOneCameraFrame() {
+    if (!camRunning || !camStream) return;
+    const videoEl = $('camPreviewVideo');
+    if (!videoEl || videoEl.readyState < 2) return;
+    const preset = CAM_PRESETS[$('camQuality').value] || CAM_PRESETS.balanced;
+    const vw = videoEl.videoWidth || preset.w;
+    const vh = videoEl.videoHeight || preset.h;
+    const scale = Math.min(1, preset.w / vw);
+    const tw = Math.max(240, Math.round(vw * scale));
+    const th = Math.max(180, Math.round(vh * scale));
+    camCanvas.width = tw;
+    camCanvas.height = th;
+    camCtx.drawImage(videoEl, 0, 0, tw, th);
+
+    const blob = await new Promise((resolve) => camCanvas.toBlob(resolve, 'image/jpeg', preset.q));
+    if (!blob || !camRunning) return;
+
+    const resp = await fetch('/api/admin/live/frame', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'image/jpeg' },
+      body: blob
+    });
+    if (resp.status === 401) {
+      await stopPhoneCamera(false);
+      showLogin();
+      return;
+    }
+    const info = await resp.json().catch(() => ({}));
+    camFramesSent += 1;
+    const elapsedSec = Math.max(1, (Date.now() - camStartAt) / 1000);
+    const fps = (camFramesSent / elapsedSec).toFixed(1);
+    const kb = Math.round(blob.size / 1024);
+    if ($('camStatsBadge')) {
+      $('camStatsBadge').textContent = `${fps} FPS · ${kb} KB · ${info.viewers || 0} spec.`;
+    }
+  }
+
+  async function pumpCameraFrames() {
+    if (camLoopActive) return;
+    camLoopActive = true;
+    while (camRunning) {
+      const preset = CAM_PRESETS[$('camQuality').value] || CAM_PRESETS.balanced;
+      const t0 = Date.now();
+      try {
+        await sendOneCameraFrame();
+      } catch (_) {}
+      const spent = Date.now() - t0;
+      const wait = Math.max(20, preset.interval - spent);
+      await new Promise((r) => setTimeout(r, wait));
+    }
+    camLoopActive = false;
+  }
+
+  async function startPhoneCamera() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      toast('Votre navigateur bloque la caméra (utilisez HTTPS sur Render).', 'err');
+      return;
+    }
+    try {
+      const preset = CAM_PRESETS[$('camQuality').value] || CAM_PRESETS.balanced;
+      if (camStream) {
+        camStream.getTracks().forEach((t) => t.stop());
+      }
+      camStream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: { ideal: camFacing },
+          width: { ideal: preset.w },
+          height: { ideal: preset.h }
+        },
+        audio: false
+      });
+      const videoEl = $('camPreviewVideo');
+      videoEl.srcObject = camStream;
+      await videoEl.play().catch(() => {});
+
+      const res = await api('/api/admin/live/camera/start', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: $('camTitle').value.trim() || 'Live Chantier — ACROW DZ',
+          location: $('camLocation').value.trim() || 'Chantier ACROW DZ',
+          description: 'Diffusion directe depuis la caméra du chantier.'
+        })
+      });
+      state.live = res.live;
+      camRunning = true;
+      camStartAt = Date.now();
+      camFramesSent = 0;
+      setCamUI(true);
+      updateLiveBadges();
+      if (camTimerId) clearInterval(camTimerId);
+      camTimerId = setInterval(() => {
+        if ($('camTimer')) $('camTimer').textContent = formatElapsed(Date.now() - camStartAt);
+      }, 1000);
+      pumpCameraFrames();
+      toast('Caméra en DIRECT sur Vidéos Projets en Cours !');
+    } catch (err) {
+      toast('Impossible d’ouvrir la caméra : ' + (err.message || 'permission refusée'), 'err');
+      await stopPhoneCamera(false);
+    }
+  }
+
+  async function stopPhoneCamera(notifyServer = true) {
+    camRunning = false;
+    if (camTimerId) {
+      clearInterval(camTimerId);
+      camTimerId = null;
+    }
+    if (camStream) {
+      camStream.getTracks().forEach((t) => t.stop());
+      camStream = null;
+    }
+    const videoEl = $('camPreviewVideo');
+    if (videoEl) videoEl.srcObject = null;
+    setCamUI(false);
+    if (notifyServer) {
+      try {
+        const res = await api('/api/admin/live/camera/stop', { method: 'POST' });
+        state.live = res.live;
+        updateLiveBadges();
+        toast('Diffusion caméra arrêtée.');
+      } catch (_) {}
+    }
+  }
+
+  if ($('camStartBtn')) $('camStartBtn').addEventListener('click', startPhoneCamera);
+  if ($('camStopBtn')) $('camStopBtn').addEventListener('click', () => stopPhoneCamera(true));
+  if ($('camFlipBtn')) {
+    $('camFlipBtn').addEventListener('click', () => {
+      camFacing = camFacing === 'environment' ? 'user' : 'environment';
+      if (camRunning) startPhoneCamera();
+    });
+  }
+  window.addEventListener('beforeunload', () => {
+    if (camRunning) {
+      camRunning = false;
+      navigator.sendBeacon('/api/admin/live/camera/stop');
+    }
+  });
+
   // Catalogs
   function renderCatalogs() {
     const q = ($('catalogsSearch').value || '').toLowerCase();

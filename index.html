@@ -3497,7 +3497,7 @@
       fetch('/api/public/live', { cache: 'no-store' })
         .then((r) => r.ok ? r.json() : null)
         .then((live) => {
-          if (!live || !live.active || !live.embedUrl) return;
+          if (!live || !live.active || (live.mode !== 'camera' && !live.embedUrl)) return;
           currentLive = live;
           fabLabel.textContent = live.location ? '— ' + live.location : '';
           host.hidden = false;

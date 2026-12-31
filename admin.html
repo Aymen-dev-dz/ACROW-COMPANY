@@ -195,10 +195,69 @@
 
         <!-- TAB: LIVE CHANTIER -->
         <section data-panel="live" hidden>
+          <!-- Direct Phone Camera Broadcast Card -->
+          <div class="adm-card" style="border-top:4px solid #cc0000;">
+            <div class="adm-card-head">
+              <h3 class="adm-card-title"><i class="bi bi-camera-video-fill text-danger me-2"></i>Ma Caméra en Direct (Téléphone / PC)</h3>
+              <span id="camStatusPill" class="adm-live-chip">
+                <span class="adm-live-dot"></span> <span id="camStatusText">Caméra arrêtée</span>
+              </span>
+            </div>
+            <div class="adm-live-grid">
+              <div>
+                <div class="adm-live-preview" style="position:relative;padding:0;background:#071529;">
+                  <video id="camPreviewVideo" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover;display:none;"></video>
+                  <div id="camPlaceholder" style="padding:20px;color:#94a3b8;text-align:center;">
+                    <i class="bi bi-phone-fill" style="font-size:2.1rem;display:block;margin-bottom:8px;color:#e2e8f0;"></i>
+                    Ouvrez ce lien sur votre téléphone (en HTTPS sur Render) et appuyez sur <strong>Ouvrir ma caméra &amp; Diffuser</strong> pour filmer en direct vers <em>Vidéos Projets en Cours</em>.
+                  </div>
+                  <div id="camHudOverlay" hidden style="position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;">
+                    <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(185,28,28,0.92);color:#fff;font-size:0.72rem;font-weight:800;padding:4px 10px;border-radius:999px;">
+                      <span style="width:7px;height:7px;border-radius:50%;background:#fff;"></span> EN DIRECT · <span id="camTimer">00:00</span>
+                    </span>
+                    <span id="camStatsBadge" style="background:rgba(11,31,58,0.82);color:#fff;font-size:0.7rem;font-weight:700;padding:4px 9px;border-radius:999px;">0 FPS · 0 spec.</span>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="adm-field">
+                  <label class="adm-label" for="camTitle">Titre affiché aux clients</label>
+                  <input id="camTitle" type="text" class="adm-input" value="Live Chantier — ACROW DZ" placeholder="Ex: Coulage voile Métro d'Alger" />
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="camLocation">Lieu / Chantier</label>
+                  <input id="camLocation" type="text" class="adm-input" value="Alger, Algérie" placeholder="Ex: Oran, Alger, Béchar..." />
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label" for="camQuality">Qualité / Débit 4G</label>
+                  <select id="camQuality" class="adm-select">
+                    <option value="eco">Éco 4G (640×360 · 3 FPS · très fluide)</option>
+                    <option value="balanced" selected>Fluide (854×480 · 5 FPS · recommandé)</option>
+                    <option value="hd">HD Wi-Fi (1024×576 · 7 FPS)</option>
+                  </select>
+                </div>
+                <div class="adm-toolbar" style="margin-top:8px;">
+                  <button type="button" id="camStartBtn" class="adm-btn adm-btn--danger">
+                    <i class="bi bi-broadcast"></i> Ouvrir ma caméra &amp; Diffuser
+                  </button>
+                  <button type="button" id="camFlipBtn" class="adm-btn adm-btn--outline" disabled>
+                    <i class="bi bi-arrow-repeat"></i> Avant / Arrière
+                  </button>
+                  <button type="button" id="camStopBtn" class="adm-btn adm-btn--outline" disabled>
+                    <i class="bi bi-stop-circle"></i> Arrêter
+                  </button>
+                </div>
+                <p id="camNotice" style="font-size:0.76rem;color:#64748b;margin:10px 0 0;">
+                  <i class="bi bi-info-circle"></i> Utilise directement la caméra de votre navigateur (aucun compte YouTube requis). Sur téléphone, la caméra arrière s'ouvre par défaut.
+                </p>
+              </div>
+            </div>
+          </div>
+
           <div class="adm-live-grid">
             <div class="adm-card">
               <div class="adm-card-head">
-                <h3 class="adm-card-title">Contrôle du Live Chantier</h3>
+                <h3 class="adm-card-title">Alternative : Flux externe (YouTube / Facebook / Vimeo)</h3>
                 <span id="liveStatusPill" class="adm-live-chip">
                   <span class="adm-live-dot"></span> <span id="liveStatusPillText">Hors ligne</span>
                 </span>
