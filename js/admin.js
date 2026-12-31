@@ -9,14 +9,12 @@
     projects: [],
     clients: [],
     videos: [],
-    settings: {},
-    live: { active: false }
+    settings: {}
   };
 
   const TITLES = {
     overview: 'Tableau de bord',
     leads: 'Devis & Messages',
-    live: 'Live Chantier',
     catalogs: 'Catalogues produits',
     projects: 'Projets & Chantiers',
     clients: 'Clients & Logos',
@@ -115,7 +113,6 @@
   document.querySelectorAll('[data-goto-tab]').forEach((btn) => {
     btn.addEventListener('click', () => switchTab(btn.dataset.gotoTab));
   });
-  $('topbarLiveChip').addEventListener('click', () => switchTab('live'));
   $('menuToggleBtn').addEventListener('click', () => {
     $('adminSidebar').classList.toggle('is-open');
     $('sidebarOverlay').classList.toggle('is-open');
@@ -160,17 +157,6 @@
     return '<span class="adm-badge adm-badge--new">Nouveau</span>';
   }
 
-  function updateLiveBadges() {
-    const active = !!(state.live && state.live.active);
-    $('navLiveBadge').textContent = active ? 'LIVE' : 'OFF';
-    $('topbarLiveChip').classList.toggle('is-live', active);
-    $('topbarLiveText').textContent = active ? 'EN DIRECT' : 'Live hors ligne';
-    $('liveStatusPill').classList.toggle('is-live', active);
-    $('liveStatusPillText').textContent = active ? 'EN DIRECT sur le site' : 'Hors ligne';
-    $('kpiLiveStatus').textContent = active ? 'LIVE' : 'OFF';
-    $('kpiLiveSub').textContent = active ? (state.live.title || 'Direct actif') : 'Aucun direct actif';
-  }
-
   function renderBars(elId, entries, total) {
     const el = $(elId);
     if (!el) return;
@@ -207,7 +193,6 @@
     $('navProjectsCount').textContent = state.projects.length;
     if ($('navClientsCount')) $('navClientsCount').textContent = state.clients.length;
     if ($('navVideosCount')) $('navVideosCount').textContent = state.videos.length;
-    updateLiveBadges();
 
     // Real-time Visit Analytics (Render link)
     const an = ov.analytics || {};
@@ -429,236 +414,6 @@
   }
   $('leadsSearch').addEventListener('input', renderLeads);
   $('leadsStatusFilter').addEventListener('change', renderLeads);
-
-  // Live Chantier
-  function renderLivePreview(embedUrl) {
-    const box = $('livePreviewBox');
-    if (!embedUrl) {
-      box.innerHTML = '<div><i class="bi bi-camera-video-off" style="font-size:2rem;display:block;margin-bottom:8px;"></i>Collez un lien YouTube Live / Facebook Live / Vimeo pour prévisualiser le flux.</div>';
-      return;
-    }
-    box.innerHTML = `<iframe src="${esc(embedUrl)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-  }
-  function renderLiveForm() {
-    $('liveTitle').value = state.live.title || '';
-    $('liveLocation').value = state.live.location || '';
-    $('liveUrl').value = state.live.url || '';
-    $('liveDesc').value = state.live.description || '';
-    renderLivePreview(state.live.embedUrl || '');
-    updateLiveBadges();
-  }
-  async function saveLive(active) {
-    const payload = {
-      active,
-      title: $('liveTitle').value.trim(),
-      location: $('liveLocation').value.trim(),
-      url: $('liveUrl').value.trim(),
-      description: $('liveDesc').value.trim()
-    };
-    try {
-      const res = await api('/api/admin/live', {
-        method: 'PUT',
-        body: JSON.stringify(payload)
-      });
-      state.live = res.live;
-      renderLiveForm();
-      toast(active ? 'Live Chantier démarré sur le site !' : 'Live Chantier arrêté / enregistré.');
-    } catch (err) { toast(err.message, 'err'); }
-  }
-  $('liveForm').addEventListener('submit', (e) => { e.preventDefault(); saveLive(!!state.live.active); });
-  $('startLiveBtn').addEventListener('click', () => {
-    if (!$('liveUrl').value.trim()) {
-      toast('Ajoutez d’abord un lien YouTube Live / Facebook / Vimeo.', 'err');
-      return;
-    }
-    saveLive(true);
-  });
-  $('stopLiveBtn').addEventListener('click', () => saveLive(false));
-
-  // ==========================================
-  // DIRECT PHONE CAMERA BROADCASTER (MJPEG Relay)
-  // ==========================================
-  let camStream = null;
-  let camRunning = false;
-  let camFacing = 'environment'; // Back camera by default on phone
-  let camTimerId = null;
-  let camLoopActive = false;
-  let camStartAt = 0;
-  let camFramesSent = 0;
-  const camCanvas = document.createElement('canvas');
-  const camCtx = camCanvas.getContext('2d');
-
-  const CAM_PRESETS = {
-    eco: { w: 640, h: 360, q: 0.56, interval: 330 },
-    balanced: { w: 854, h: 480, q: 0.66, interval: 200 },
-    hd: { w: 1024, h: 576, q: 0.72, interval: 145 }
-  };
-
-  function setCamUI(live) {
-    const pill = $('camStatusPill');
-    const txt = $('camStatusText');
-    if (pill) pill.classList.toggle('is-live', live);
-    if (txt) txt.textContent = live ? 'EN DIRECT (Caméra)' : 'Caméra arrêtée';
-    if ($('camStartBtn')) $('camStartBtn').disabled = live;
-    if ($('camFlipBtn')) $('camFlipBtn').disabled = !live;
-    if ($('camStopBtn')) $('camStopBtn').disabled = !live;
-    if ($('camPreviewVideo')) $('camPreviewVideo').style.display = live ? 'block' : 'none';
-    if ($('camPlaceholder')) $('camPlaceholder').style.display = live ? 'none' : 'block';
-    if ($('camHudOverlay')) $('camHudOverlay').hidden = !live;
-  }
-
-  function formatElapsed(ms) {
-    const s = Math.floor(ms / 1000);
-    const mm = String(Math.floor(s / 60)).padStart(2, '0');
-    const ss = String(s % 60).padStart(2, '0');
-    return `${mm}:${ss}`;
-  }
-
-  async function sendOneCameraFrame() {
-    if (!camRunning || !camStream) return;
-    const videoEl = $('camPreviewVideo');
-    if (!videoEl || videoEl.readyState < 2) return;
-    const preset = CAM_PRESETS[$('camQuality').value] || CAM_PRESETS.balanced;
-    const vw = videoEl.videoWidth || preset.w;
-    const vh = videoEl.videoHeight || preset.h;
-    const scale = Math.min(1, preset.w / vw);
-    const tw = Math.max(240, Math.round(vw * scale));
-    const th = Math.max(180, Math.round(vh * scale));
-    camCanvas.width = tw;
-    camCanvas.height = th;
-    camCtx.drawImage(videoEl, 0, 0, tw, th);
-
-    const blob = await new Promise((resolve) => camCanvas.toBlob(resolve, 'image/jpeg', preset.q));
-    if (!blob || !camRunning) return;
-
-    const resp = await fetch('/api/admin/live/frame', {
-      method: 'POST',
-      credentials: 'same-origin',
-      headers: { 'Content-Type': 'image/jpeg' },
-      body: blob
-    });
-    if (resp.status === 401) {
-      await stopPhoneCamera(false);
-      showLogin();
-      return;
-    }
-    if (!resp.ok) {
-      if ($('camStatsBadge')) {
-        $('camStatsBadge').textContent = `ERR HTTP ${resp.status}`;
-      }
-      return;
-    }
-    const info = await resp.json().catch(() => ({}));
-    camFramesSent += 1;
-    const elapsedSec = Math.max(1, (Date.now() - camStartAt) / 1000);
-    const fps = (camFramesSent / elapsedSec).toFixed(1);
-    const kb = Math.round(blob.size / 1024);
-    if ($('camStatsBadge')) {
-      $('camStatsBadge').textContent = `${fps} FPS · ${kb} KB · #${info.seq || camFramesSent}`;
-    }
-  }
-
-  async function pumpCameraFrames() {
-    if (camLoopActive) return;
-    camLoopActive = true;
-    while (camRunning) {
-      const preset = CAM_PRESETS[$('camQuality').value] || CAM_PRESETS.balanced;
-      const t0 = Date.now();
-      try {
-        await sendOneCameraFrame();
-      } catch (_) {}
-      const spent = Date.now() - t0;
-      const wait = Math.max(20, preset.interval - spent);
-      await new Promise((r) => setTimeout(r, wait));
-    }
-    camLoopActive = false;
-  }
-
-  async function startPhoneCamera() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      toast('Votre navigateur bloque la caméra (utilisez HTTPS sur Render).', 'err');
-      return;
-    }
-    try {
-      const preset = CAM_PRESETS[$('camQuality').value] || CAM_PRESETS.balanced;
-      if (camStream) {
-        camStream.getTracks().forEach((t) => t.stop());
-      }
-      camStream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          facingMode: { ideal: camFacing },
-          width: { ideal: preset.w },
-          height: { ideal: preset.h }
-        },
-        audio: false
-      });
-      const videoEl = $('camPreviewVideo');
-      videoEl.srcObject = camStream;
-      await videoEl.play().catch(() => {});
-
-      const res = await api('/api/admin/live/camera/start', {
-        method: 'POST',
-        body: JSON.stringify({
-          title: $('camTitle').value.trim() || 'Live Chantier — ACROW DZ',
-          location: $('camLocation').value.trim() || 'Chantier ACROW DZ',
-          description: 'Diffusion directe depuis la caméra du chantier.'
-        })
-      });
-      state.live = res.live;
-      camRunning = true;
-      camStartAt = Date.now();
-      camFramesSent = 0;
-      setCamUI(true);
-      updateLiveBadges();
-      if (camTimerId) clearInterval(camTimerId);
-      camTimerId = setInterval(() => {
-        if ($('camTimer')) $('camTimer').textContent = formatElapsed(Date.now() - camStartAt);
-      }, 1000);
-      pumpCameraFrames();
-      toast('Caméra en DIRECT sur Vidéos Projets en Cours !');
-    } catch (err) {
-      toast('Impossible d’ouvrir la caméra : ' + (err.message || 'permission refusée'), 'err');
-      await stopPhoneCamera(false);
-    }
-  }
-
-  async function stopPhoneCamera(notifyServer = true) {
-    camRunning = false;
-    if (camTimerId) {
-      clearInterval(camTimerId);
-      camTimerId = null;
-    }
-    if (camStream) {
-      camStream.getTracks().forEach((t) => t.stop());
-      camStream = null;
-    }
-    const videoEl = $('camPreviewVideo');
-    if (videoEl) videoEl.srcObject = null;
-    setCamUI(false);
-    if (notifyServer) {
-      try {
-        const res = await api('/api/admin/live/camera/stop', { method: 'POST' });
-        state.live = res.live;
-        updateLiveBadges();
-        toast('Diffusion caméra arrêtée.');
-      } catch (_) {}
-    }
-  }
-
-  if ($('camStartBtn')) $('camStartBtn').addEventListener('click', startPhoneCamera);
-  if ($('camStopBtn')) $('camStopBtn').addEventListener('click', () => stopPhoneCamera(true));
-  if ($('camFlipBtn')) {
-    $('camFlipBtn').addEventListener('click', () => {
-      camFacing = camFacing === 'environment' ? 'user' : 'environment';
-      if (camRunning) startPhoneCamera();
-    });
-  }
-  window.addEventListener('beforeunload', () => {
-    if (camRunning) {
-      camRunning = false;
-      navigator.sendBeacon('/api/admin/live/camera/stop');
-    }
-  });
 
   // Catalogs
   function renderCatalogs() {
@@ -1063,15 +818,14 @@
 
   // Load all data
   async function loadAllData() {
-    const [overview, leads, catalogs, projects, clients, videos, settings, live] = await Promise.all([
+    const [overview, leads, catalogs, projects, clients, videos, settings] = await Promise.all([
       api('/api/admin/overview'),
       api('/api/admin/leads'),
       api('/api/admin/catalogs'),
       api('/api/admin/projects'),
       api('/api/admin/clients'),
       api('/api/admin/videos'),
-      api('/api/admin/settings'),
-      api('/api/admin/live')
+      api('/api/admin/settings')
     ]);
     state.overview = overview || {};
     state.leads = Array.isArray(leads) ? leads : [];
@@ -1080,10 +834,8 @@
     state.clients = Array.isArray(clients) ? clients : [];
     state.videos = Array.isArray(videos) ? videos : [];
     state.settings = settings || {};
-    state.live = live || { active: false };
     renderOverview();
     renderLeads();
-    renderLiveForm();
     renderCatalogs();
     renderProjects();
     renderClients();

@@ -19,7 +19,7 @@
     <form id="loginForm" class="adm-login-card" autocomplete="on">
       <img src="assets/images/logo.svg" alt="ACROW DZ" class="adm-login-logo" />
       <h1 class="adm-login-title">Espace Administration</h1>
-      <p class="adm-login-sub">Connectez-vous pour gérer vos devis, catalogues, projets, paramètres et Live Chantier.</p>
+      <p class="adm-login-sub">Connectez-vous pour gérer vos devis, catalogues, projets, clients et paramètres.</p>
 
       <div id="loginError" class="adm-login-err" hidden></div>
 
@@ -64,10 +64,6 @@
           <i class="bi bi-envelope-paper-fill"></i> Devis &amp; Messages
           <span class="adm-nav-pill" id="navNewLeadsCount">0</span>
         </button>
-        <button type="button" class="adm-nav-btn" data-tab="live">
-          <i class="bi bi-broadcast"></i> Live Chantier
-          <span class="adm-nav-pill" id="navLiveBadge">OFF</span>
-        </button>
         <button type="button" class="adm-nav-btn" data-tab="catalogs">
           <i class="bi bi-book-half"></i> Catalogues
           <span class="adm-nav-pill" id="navCatalogsCount">0</span>
@@ -107,10 +103,9 @@
           </button>
           <h2 id="pageTitle" class="adm-page-title">Tableau de bord</h2>
         </div>
-        <button type="button" id="topbarLiveChip" class="adm-live-chip" title="Gérer le Live Chantier">
-          <span class="adm-live-dot"></span>
-          <span id="topbarLiveText">Live hors ligne</span>
-        </button>
+        <a href="/" target="_blank" rel="noopener" class="adm-btn adm-btn--outline adm-btn--sm">
+          <i class="bi bi-box-arrow-up-right"></i> Voir le site
+        </a>
       </header>
 
       <main class="adm-content">
@@ -145,7 +140,6 @@
             <div class="adm-stat-mini"><i class="bi bi-camera-reels-fill"></i><span><strong id="kpiVideos">2</strong> Vidéos Full HD 1080p</span></div>
             <div class="adm-stat-mini"><i class="bi bi-translate"></i><span><strong id="kpiLangs">3</strong> Langues (FR / EN / AR)</span></div>
             <div class="adm-stat-mini"><i class="bi bi-file-earmark-pdf-fill"></i><span><strong id="kpiPdfFiles">12</strong> Fichiers PDF</span></div>
-            <div class="adm-stat-mini" id="kpiLiveMini"><i class="bi bi-broadcast"></i><span>Live : <strong id="kpiLiveStatus">OFF</strong></span></div>
             <div class="adm-stat-mini"><i class="bi bi-eye-fill"></i><span><strong id="kpiViewsTotal">0</strong> Vues totales</span></div>
             <div class="adm-stat-mini"><i class="bi bi-people-fill"></i><span><strong id="kpiUniquesTotal">0</strong> Visiteurs uniques</span></div>
             <div class="adm-stat-mini" style="border-color:#bbf7d0;background:#f0fdf4;"><i class="bi bi-circle-fill" style="color:#16a34a;font-size:0.55rem;"></i><span><strong id="kpiOnlineNow">0</strong> en ligne</span></div>
@@ -212,15 +206,13 @@
             </div>
           </div>
 
-          <!-- Actions rapides & État Live -->
+          <!-- Actions rapides -->
           <div class="adm-card">
             <div class="adm-card-head">
-              <h3 class="adm-card-title">Accès rapide &amp; Diffusion</h3>
-              <span class="adm-kpi-sub" id="kpiLiveSub">Aucun direct actif</span>
+              <h3 class="adm-card-title">Accès rapide au site</h3>
             </div>
             <div class="adm-toolbar">
-              <button type="button" class="adm-btn adm-btn--danger adm-btn--sm" data-goto-tab="live"><i class="bi bi-broadcast"></i> Lancer un Live Caméra</button>
-              <a href="projets-en-cours.html" target="_blank" class="adm-btn adm-btn--outline adm-btn--sm"><i class="bi bi-play-circle-fill"></i> Vidéos Projets en Cours</a>
+              <a href="projets-en-cours.html" target="_blank" class="adm-btn adm-btn--primary adm-btn--sm"><i class="bi bi-play-circle-fill"></i> Vidéos Projets en Cours</a>
               <a href="index.html#produits" target="_blank" class="adm-btn adm-btn--outline adm-btn--sm"><i class="bi bi-box"></i> Ouvrir Showroom 3D</a>
               <a href="index.html#clients" target="_blank" class="adm-btn adm-btn--outline adm-btn--sm"><i class="bi bi-award"></i> Voir les 59 logos clients</a>
               <a href="devis.html" target="_blank" class="adm-btn adm-btn--outline adm-btn--sm"><i class="bi bi-file-earmark-text"></i> Formulaire Devis</a>
@@ -285,132 +277,6 @@
                 </thead>
                 <tbody id="leadsTableBody"></tbody>
               </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB: LIVE CHANTIER -->
-        <section data-panel="live" hidden>
-          <!-- Direct Phone Camera Broadcast Card -->
-          <div class="adm-card" style="border-top:4px solid #cc0000;">
-            <div class="adm-card-head">
-              <h3 class="adm-card-title"><i class="bi bi-camera-video-fill text-danger me-2"></i>Ma Caméra en Direct (Téléphone / PC)</h3>
-              <span id="camStatusPill" class="adm-live-chip">
-                <span class="adm-live-dot"></span> <span id="camStatusText">Caméra arrêtée</span>
-              </span>
-            </div>
-            <div class="adm-live-grid">
-              <div>
-                <div class="adm-live-preview" style="position:relative;padding:0;background:#071529;">
-                  <video id="camPreviewVideo" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover;display:none;"></video>
-                  <div id="camPlaceholder" style="padding:20px;color:#94a3b8;text-align:center;">
-                    <i class="bi bi-phone-fill" style="font-size:2.1rem;display:block;margin-bottom:8px;color:#e2e8f0;"></i>
-                    Ouvrez ce lien sur votre téléphone (en HTTPS sur Render) et appuyez sur <strong>Ouvrir ma caméra &amp; Diffuser</strong> pour filmer en direct vers <em>Vidéos Projets en Cours</em>.
-                  </div>
-                  <div id="camHudOverlay" hidden style="position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;">
-                    <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(185,28,28,0.92);color:#fff;font-size:0.72rem;font-weight:800;padding:4px 10px;border-radius:999px;">
-                      <span style="width:7px;height:7px;border-radius:50%;background:#fff;"></span> EN DIRECT · <span id="camTimer">00:00</span>
-                    </span>
-                    <span id="camStatsBadge" style="background:rgba(11,31,58,0.82);color:#fff;font-size:0.7rem;font-weight:700;padding:4px 9px;border-radius:999px;">0 FPS · 0 spec.</span>
-                  </div>
-                </div>
-              </div>
-              <div>
-                <div class="adm-field">
-                  <label class="adm-label" for="camTitle">Titre affiché aux clients</label>
-                  <input id="camTitle" type="text" class="adm-input" value="Live Chantier — ACROW DZ" placeholder="Ex: Coulage voile Métro d'Alger" />
-                </div>
-                <div class="adm-field">
-                  <label class="adm-label" for="camLocation">Lieu / Chantier</label>
-                  <input id="camLocation" type="text" class="adm-input" value="Alger, Algérie" placeholder="Ex: Oran, Alger, Béchar..." />
-                </div>
-                <div class="adm-field">
-                  <label class="adm-label" for="camQuality">Qualité / Débit 4G</label>
-                  <select id="camQuality" class="adm-select">
-                    <option value="eco">Éco 4G (640×360 · 3 FPS · très fluide)</option>
-                    <option value="balanced" selected>Fluide (854×480 · 5 FPS · recommandé)</option>
-                    <option value="hd">HD Wi-Fi (1024×576 · 7 FPS)</option>
-                  </select>
-                </div>
-                <div class="adm-toolbar" style="margin-top:8px;">
-                  <button type="button" id="camStartBtn" class="adm-btn adm-btn--danger">
-                    <i class="bi bi-broadcast"></i> Ouvrir ma caméra &amp; Diffuser
-                  </button>
-                  <button type="button" id="camFlipBtn" class="adm-btn adm-btn--outline" disabled>
-                    <i class="bi bi-arrow-repeat"></i> Avant / Arrière
-                  </button>
-                  <button type="button" id="camStopBtn" class="adm-btn adm-btn--outline" disabled>
-                    <i class="bi bi-stop-circle"></i> Arrêter
-                  </button>
-                </div>
-                <p id="camNotice" style="font-size:0.76rem;color:#64748b;margin:10px 0 0;">
-                  <i class="bi bi-info-circle"></i> Utilise directement la caméra de votre navigateur (aucun compte YouTube requis). Sur téléphone, la caméra arrière s'ouvre par défaut.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="adm-live-grid">
-            <div class="adm-card">
-              <div class="adm-card-head">
-                <h3 class="adm-card-title">Alternative : Flux externe (YouTube / Facebook / Vimeo)</h3>
-                <span id="liveStatusPill" class="adm-live-chip">
-                  <span class="adm-live-dot"></span> <span id="liveStatusPillText">Hors ligne</span>
-                </span>
-              </div>
-              <form id="liveForm">
-                <div class="adm-field">
-                  <label class="adm-label" for="liveTitle">Titre du direct *</label>
-                  <input id="liveTitle" type="text" class="adm-input" placeholder="Ex: Coulage voile Métro d'Alger — Lot 2" required />
-                </div>
-                <div class="adm-field">
-                  <label class="adm-label" for="liveLocation">Lieu / Chantier</label>
-                  <input id="liveLocation" type="text" class="adm-input" placeholder="Ex: Alger, Oran, Béchar..." />
-                </div>
-                <div class="adm-field">
-                  <label class="adm-label" for="liveUrl">Lien du flux (YouTube Live, Facebook Live, Vimeo)</label>
-                  <input id="liveUrl" type="url" class="adm-input" placeholder="https://www.youtube.com/live/..." />
-                </div>
-                <div class="adm-field">
-                  <label class="adm-label" for="liveDesc">Description courte</label>
-                  <textarea id="liveDesc" class="adm-textarea" placeholder="Expliquez brièvement l'opération en cours..."></textarea>
-                </div>
-                <div class="adm-toolbar">
-                  <button type="button" id="startLiveBtn" class="adm-btn adm-btn--danger">
-                    <i class="bi bi-broadcast"></i> Démarrer le Live sur le site
-                  </button>
-                  <button type="button" id="stopLiveBtn" class="adm-btn adm-btn--outline">
-                    <i class="bi bi-stop-circle"></i> Arrêter le Live
-                  </button>
-                  <button type="submit" class="adm-btn adm-btn--primary">
-                    <i class="bi bi-save"></i> Enregistrer
-                  </button>
-                </div>
-              </form>
-            </div>
-
-            <div>
-              <div class="adm-card">
-                <div class="adm-card-head">
-                  <h3 class="adm-card-title">Aperçu en direct</h3>
-                </div>
-                <div class="adm-live-preview" id="livePreviewBox">
-                  <div>
-                    <i class="bi bi-camera-video-off" style="font-size:2rem; display:block; margin-bottom:8px;"></i>
-                    Collez un lien YouTube Live / Facebook Live / Vimeo pour prévisualiser le flux.
-                  </div>
-                </div>
-              </div>
-
-              <div class="adm-card">
-                <h3 class="adm-card-title" style="margin-bottom:10px;">Comment faire un Live depuis un chantier (4G / 5G)</h3>
-                <ol class="adm-guide-steps">
-                  <li>Ouvrez <strong>YouTube</strong> (ou Facebook) sur votre téléphone sur le chantier et lancez un <strong>Direct</strong> (Public ou Non répertorié).</li>
-                  <li>Copiez le <strong>lien de partage</strong> du direct.</li>
-                  <li>Collez-le ci-contre, indiquez le nom du chantier et cliquez sur <strong>Démarrer le Live sur le site</strong>.</li>
-                  <li>Un badge rouge <strong>● EN DIRECT</strong> apparaît instantanément pour tous vos visiteurs sur le site ACROW DZ.</li>
-                </ol>
-              </div>
             </div>
           </div>
         </section>
