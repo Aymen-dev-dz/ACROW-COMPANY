@@ -542,13 +542,19 @@
       showLogin();
       return;
     }
+    if (!resp.ok) {
+      if ($('camStatsBadge')) {
+        $('camStatsBadge').textContent = `ERR HTTP ${resp.status}`;
+      }
+      return;
+    }
     const info = await resp.json().catch(() => ({}));
     camFramesSent += 1;
     const elapsedSec = Math.max(1, (Date.now() - camStartAt) / 1000);
     const fps = (camFramesSent / elapsedSec).toFixed(1);
     const kb = Math.round(blob.size / 1024);
     if ($('camStatsBadge')) {
-      $('camStatsBadge').textContent = `${fps} FPS · ${kb} KB · ${info.viewers || 0} spec.`;
+      $('camStatsBadge').textContent = `${fps} FPS · ${kb} KB · #${info.seq || camFramesSent}`;
     }
   }
 

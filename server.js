@@ -215,6 +215,7 @@ let liveFrameSeq = 0;
 const liveStreamClients = new Set(); // active MJPEG HTTP responses
 const CAMERA_IDLE_TIMEOUT_MS = 25000;
 let cameraStartedAt = 0;
+let cameraForceActive = false;
 
 // In-memory online visitor tracker (active within last 3 minutes)
 const onlineVisitors = new Map(); // visitorHash -> lastSeenMs
@@ -472,10 +473,24 @@ const server = http.createServer(async (req, res) => {
   const pathname = decodeURI(rawUrl.split('?')[0]);
 
   try {
-    // 1. Public API: Live Chantier status (supports both 'camera' MJPEG and 'embed' iframe)
+    // 1. Public API: Live Chantier status (supports both 'camera' frame relay and 'embed' iframe)
     if (pathname === '/api/public/live' && req.method === 'GET') {
       const live = readJson(FILES.live, { active: false });
       const camLive = isCameraLiveNow();
+      if (cameraForceActive && camLive) {
+        return sendJson(res, 200, {
+          ...live,
+          active: true,
+          mode: 'camera',
+          title: live.title || 'Live Chantier — ACROW DZ',
+          location: live.location || 'Chantier ACROW DZ',
+          description: live.description || 'Diffusion directe depuis la caméra du chantier.',
+          streamUrl: '/api/public/live/stream',
+          frameUrl: '/api/public/live/frame',
+          frameSeq: liveFrameSeq,
+          lastFrameAgeMs: latestLiveFrameAt ? Date.now() - latestLiveFrameAt : null
+        });
+      }
       if (live.mode === 'camera') {
         return sendJson(res, 200, {
           ...live,
@@ -945,13 +960,15 @@ const server = http.createServer(async (req, res) => {
         }
         latestLiveFrame = buf;
         latestLiveFrameAt = Date.now();
+        cameraForceActive = true;
         liveFrameSeq += 1;
         broadcastMjpegFrame(buf);
-        return sendJson(res, 200, { ok: true, seq: liveFrameSeq, viewers: liveStreamClients.size });
+        return sendJson(res, 200, { ok: true, seq: liveFrameSeq, viewers: liveStreamClients.size, bytes: buf.length });
       }
       if (pathname === '/api/admin/live/camera/start' && req.method === 'POST') {
         const body = parseFormPayload(await readBody(req), req.headers['content-type']);
         cameraStartedAt = Date.now();
+        cameraForceActive = true;
         const nextLive = {
           active: true,
           mode: 'camera',
@@ -970,6 +987,7 @@ const server = http.createServer(async (req, res) => {
         latestLiveFrame = null;
         latestLiveFrameAt = 0;
         cameraStartedAt = 0;
+        cameraForceActive = false;
         const current = readJson(FILES.live, {});
         const nextLive = {
           ...current,
