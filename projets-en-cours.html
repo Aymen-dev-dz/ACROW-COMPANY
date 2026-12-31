@@ -862,7 +862,7 @@
         });
       });
 
-      // Live Chantier integration from /admin (supports both phone camera MJPEG & YouTube/FB/Vimeo embed)
+      // Live Chantier integration from /admin (polls every 3s + rock-solid frame polling for iPhone/Render 4G)
       (function checkLiveChantier() {
         const liveIframe = document.getElementById('pvLiveIframe');
         const liveCamImg = document.getElementById('pvLiveCameraImg');
@@ -872,94 +872,167 @@
         const filterBar = document.querySelector('.pv-filter-bar');
         if (!liveIframe || !videoGrid) return;
 
-        fetch('/api/public/live', { cache: 'no-store' })
-          .then((r) => (r.ok ? r.json() : null))
-          .then((live) => {
-            const hasCamera = live && live.active && live.mode === 'camera';
-            const hasEmbed = live && live.active && live.embedUrl;
-            if (!hasCamera && !hasEmbed) return;
+        let currentLiveState = null;
+        let liveInjected = false;
+        let frameLoopTimer = null;
+        let frameLoopRunning = false;
 
-            function showLive() {
-              document.querySelectorAll('.pv-card').forEach((c) => c.classList.remove('is-playing'));
-              const liveCardEl = document.getElementById('pvLiveCard');
-              if (liveCardEl) liveCardEl.classList.add('is-playing');
-              video.pause();
-              video.style.display = 'none';
-              if (hasCamera && liveCamImg) {
-                liveIframe.style.display = 'none';
-                liveIframe.src = '';
-                liveCamImg.src = (live.streamUrl || '/api/public/live/stream') + '?t=' + Date.now();
-                liveCamImg.style.display = 'block';
+        function stopCameraLoop() {
+          frameLoopRunning = false;
+          if (frameLoopTimer) {
+            clearTimeout(frameLoopTimer);
+            frameLoopTimer = null;
+          }
+        }
+
+        function startCameraLoop() {
+          stopCameraLoop();
+          frameLoopRunning = true;
+          function nextFrame() {
+            if (!frameLoopRunning || !liveCamImg || liveCamImg.style.display === 'none') return;
+            const probe = new Image();
+            probe.onload = () => {
+              if (!frameLoopRunning) return;
+              liveCamImg.src = probe.src;
+              frameLoopTimer = setTimeout(nextFrame, 160);
+            };
+            probe.onerror = () => {
+              if (!frameLoopRunning) return;
+              frameLoopTimer = setTimeout(nextFrame, 450);
+            };
+            probe.src = '/api/public/live/frame?t=' + Date.now();
+          }
+          nextFrame();
+        }
+
+        function showLive(liveData) {
+          const live = liveData || currentLiveState;
+          if (!live) return;
+          const hasCamera = live.active && live.mode === 'camera';
+          document.querySelectorAll('.pv-card').forEach((c) => c.classList.remove('is-playing'));
+          const liveCardEl = document.getElementById('pvLiveCard');
+          if (liveCardEl) liveCardEl.classList.add('is-playing');
+          video.pause();
+          video.style.display = 'none';
+          if (hasCamera && liveCamImg) {
+            liveIframe.style.display = 'none';
+            liveIframe.src = '';
+            liveCamImg.style.display = 'block';
+            startCameraLoop();
+          } else {
+            stopCameraLoop();
+            if (liveCamImg) { liveCamImg.style.display = 'none'; liveCamImg.src = ''; }
+            liveIframe.src = live.embedUrl || '';
+            liveIframe.style.display = 'block';
+          }
+
+          if (activeClientText) activeClientText.textContent = 'ACROW DZ — Direct';
+          if (activeClientLogo) { activeClientLogo.src = 'assets/images/logo.png'; activeClientLogo.hidden = false; }
+          if (activeLoc) activeLoc.innerHTML = `<i class="bi bi-geo-alt-fill"></i> ${live.location || 'Algérie'}`;
+          if (activeTitle) activeTitle.textContent = live.title || 'Live Chantier — ACROW DZ';
+          if (activeDesc) activeDesc.textContent = live.description || 'Diffusion en direct depuis notre chantier actif.';
+          if (activeStatus) {
+            activeStatus.style.background = '#fef2f2';
+            activeStatus.style.color = '#b91c1c';
+            activeStatus.innerHTML = '<span class="pv-live-dot" style="background:#dc2626;"></span> EN DIRECT';
+          }
+          if (techPartner) techPartner.textContent = 'ACROW DZ (Direct Terrain)';
+          if (techLoc) techLoc.textContent = live.location || 'Algérie';
+          if (techSys) techSys.textContent = hasCamera ? 'Caméra Téléphone (Direct)' : 'Diffusion Live Chantier';
+          if (techCad) techCad.textContent = 'Streaming en temps réel';
+          if (techDur) techDur.textContent = 'EN DIRECT';
+        }
+
+        function removeLiveUI() {
+          if (!liveInjected) return;
+          liveInjected = false;
+          currentLiveState = null;
+          stopCameraLoop();
+          const oldCard = document.getElementById('pvLiveCard');
+          if (oldCard) oldCard.remove();
+          if (filterBar) {
+            const oldChip = filterBar.querySelector('[data-pv-filter="live"]');
+            if (oldChip) oldChip.remove();
+            const allBtn = filterBar.querySelector('[data-pv-filter="all"]');
+            if (allBtn) allBtn.textContent = 'Tous (2)';
+          }
+          if (sideHeading) {
+            sideHeading.innerHTML = '<i class="bi bi-collection-play-fill text-danger me-2"></i>Chantiers en Cours (2)';
+          }
+          if (liveCamImg) { liveCamImg.style.display = 'none'; liveCamImg.src = ''; }
+          if (liveIframe) { liveIframe.style.display = 'none'; liveIframe.src = ''; }
+          video.style.display = 'block';
+          const first = document.querySelector('.pv-card');
+          if (first) first.click();
+        }
+
+        function mountLiveUI(live) {
+          currentLiveState = live;
+          if (liveInjected) return;
+          liveInjected = true;
+
+          const liveCard = document.createElement('article');
+          liveCard.id = 'pvLiveCard';
+          liveCard.className = 'pv-card is-playing';
+          liveCard.dataset.pvCat = 'live';
+          liveCard.innerHTML = `
+            <div class="pv-card-thumb" style="background:linear-gradient(135deg,#991b1b 0%,#0b1f3a 100%);display:flex;align-items:center;justify-content:center;">
+              <span style="display:inline-flex;align-items:center;gap:6px;background:#dc2626;color:#fff;font-size:0.68rem;font-weight:900;padding:5px 10px;border-radius:999px;letter-spacing:0.06em;">
+                <span class="pv-live-dot" style="background:#fff;"></span> LIVE
+              </span>
+            </div>
+            <div class="pv-card-body">
+              <div class="pv-card-meta">
+                <span style="color:#b91c1c;font-weight:800;">EN DIRECT</span>
+                <span>LIVE</span>
+              </div>
+              <h3 class="pv-card-title">${(live.title || 'Live Chantier — ACROW DZ').replace(/</g, '&lt;')}</h3>
+              <div class="pv-card-sub">${(live.location || 'Algérie').replace(/</g, '&lt;')} · Direct chantier</div>
+            </div>
+          `;
+          liveCard.addEventListener('click', () => showLive(currentLiveState));
+          videoGrid.prepend(liveCard);
+
+          if (sideHeading) {
+            sideHeading.innerHTML = '<i class="bi bi-collection-play-fill text-danger me-2"></i>Chantiers en Cours (3)';
+          }
+          if (filterBar) {
+            const allBtn = filterBar.querySelector('[data-pv-filter="all"]');
+            if (allBtn) allBtn.textContent = 'Tous (3)';
+            const liveChip = document.createElement('button');
+            liveChip.type = 'button';
+            liveChip.className = 'pv-filter-chip';
+            liveChip.dataset.pvFilter = 'live';
+            liveChip.innerHTML = '<span class="pv-live-dot" style="display:inline-block;width:7px;height:7px;background:#dc2626;margin-right:4px;"></span>Live (1)';
+            liveChip.addEventListener('click', () => {
+              filterBar.querySelectorAll('.pv-filter-chip').forEach((c) => c.classList.remove('active'));
+              liveChip.classList.add('active');
+              document.querySelectorAll('.pv-card').forEach((c) => c.classList.toggle('is-hidden', c.dataset.pvCat !== 'live'));
+              showLive(currentLiveState);
+            });
+            filterBar.insertBefore(liveChip, allBtn ? allBtn.nextSibling : null);
+          }
+
+          showLive(live);
+        }
+
+        function pollLiveStatus() {
+          fetch('/api/public/live?t=' + Date.now(), { cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((live) => {
+              const hasCamera = live && live.active && live.mode === 'camera';
+              const hasEmbed = live && live.active && live.embedUrl;
+              if (hasCamera || hasEmbed) {
+                mountLiveUI(live);
               } else {
-                if (liveCamImg) { liveCamImg.style.display = 'none'; liveCamImg.src = ''; }
-                liveIframe.src = live.embedUrl;
-                liveIframe.style.display = 'block';
+                removeLiveUI();
               }
+            })
+            .catch(() => {});
+        }
 
-              if (activeClientText) activeClientText.textContent = 'ACROW DZ — Direct';
-              if (activeClientLogo) { activeClientLogo.src = 'assets/images/logo.png'; activeClientLogo.hidden = false; }
-              if (activeLoc) activeLoc.innerHTML = `<i class="bi bi-geo-alt-fill"></i> ${live.location || 'Algérie'}`;
-              if (activeTitle) activeTitle.textContent = live.title || 'Live Chantier — ACROW DZ';
-              if (activeDesc) activeDesc.textContent = live.description || 'Diffusion en direct depuis notre chantier actif.';
-              if (activeStatus) {
-                activeStatus.style.background = '#fef2f2';
-                activeStatus.style.color = '#b91c1c';
-                activeStatus.innerHTML = '<span class="pv-live-dot" style="background:#dc2626;"></span> EN DIRECT';
-              }
-              if (techPartner) techPartner.textContent = 'ACROW DZ (Direct Terrain)';
-              if (techLoc) techLoc.textContent = live.location || 'Algérie';
-              if (techSys) techSys.textContent = 'Diffusion Live Chantier';
-              if (techCad) techCad.textContent = 'Streaming en temps réel';
-              if (techDur) techDur.textContent = 'EN DIRECT';
-            }
-
-            // Inject pulsing Live card at the top of the playlist
-            const liveCard = document.createElement('article');
-            liveCard.id = 'pvLiveCard';
-            liveCard.className = 'pv-card is-playing';
-            liveCard.dataset.pvCat = 'live';
-            liveCard.innerHTML = `
-              <div class="pv-card-thumb" style="background:linear-gradient(135deg,#991b1b 0%,#0b1f3a 100%);display:flex;align-items:center;justify-content:center;">
-                <span style="display:inline-flex;align-items:center;gap:6px;background:#dc2626;color:#fff;font-size:0.68rem;font-weight:900;padding:5px 10px;border-radius:999px;letter-spacing:0.06em;">
-                  <span class="pv-live-dot" style="background:#fff;"></span> LIVE
-                </span>
-              </div>
-              <div class="pv-card-body">
-                <div class="pv-card-meta">
-                  <span style="color:#b91c1c;font-weight:800;">EN DIRECT</span>
-                  <span>LIVE</span>
-                </div>
-                <h3 class="pv-card-title">${(live.title || 'Live Chantier — ACROW DZ').replace(/</g, '&lt;')}</h3>
-                <div class="pv-card-sub">${(live.location || 'Algérie').replace(/</g, '&lt;')} · Direct chantier</div>
-              </div>
-            `;
-            liveCard.addEventListener('click', showLive);
-            videoGrid.prepend(liveCard);
-
-            if (sideHeading) {
-              sideHeading.innerHTML = '<i class="bi bi-collection-play-fill text-danger me-2"></i>Chantiers en Cours (3)';
-            }
-            if (filterBar) {
-              const allBtn = filterBar.querySelector('[data-pv-filter="all"]');
-              if (allBtn) allBtn.textContent = 'Tous (3)';
-              const liveChip = document.createElement('button');
-              liveChip.type = 'button';
-              liveChip.className = 'pv-filter-chip';
-              liveChip.dataset.pvFilter = 'live';
-              liveChip.innerHTML = '<span class="pv-live-dot" style="display:inline-block;width:7px;height:7px;background:#dc2626;margin-right:4px;"></span>Live (1)';
-              liveChip.addEventListener('click', () => {
-                filterBar.querySelectorAll('.pv-filter-chip').forEach((c) => c.classList.remove('active'));
-                liveChip.classList.add('active');
-                document.querySelectorAll('.pv-card').forEach((c) => c.classList.toggle('is-hidden', c.dataset.pvCat !== 'live'));
-                showLive();
-              });
-              filterBar.insertBefore(liveChip, allBtn ? allBtn.nextSibling : null);
-            }
-
-            // Immediately display the Live stream in the main theater stage
-            showLive();
-          })
-          .catch(() => {});
+        pollLiveStatus();
+        setInterval(pollLiveStatus, 3000);
       })();
     })();
   </script>

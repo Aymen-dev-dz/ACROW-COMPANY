@@ -5,7 +5,7 @@
  * - Never intercepts POST/form submissions or cross-origin requests
  * - Always fetches latest HTML/CSS/JS when online, falls back to cache offline
  */
-const CACHE_NAME = 'acrow-dz-v1';
+const CACHE_NAME = 'acrow-dz-v2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -46,6 +46,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin')) return;
   if (url.pathname.endsWith('.mp4') || url.pathname.includes('/assets/videos/')) return;
 
   // Network-first for all same-origin pages/assets so updates appear immediately

@@ -213,7 +213,8 @@ let latestLiveFrame = null; // Buffer (image/jpeg)
 let latestLiveFrameAt = 0;
 let liveFrameSeq = 0;
 const liveStreamClients = new Set(); // active MJPEG HTTP responses
-const CAMERA_IDLE_TIMEOUT_MS = 12000;
+const CAMERA_IDLE_TIMEOUT_MS = 25000;
+let cameraStartedAt = 0;
 
 // In-memory online visitor tracker (active within last 3 minutes)
 const onlineVisitors = new Map(); // visitorHash -> lastSeenMs
@@ -288,7 +289,11 @@ function buildAnalyticsSummary() {
 }
 
 function isCameraLiveNow() {
-  return Boolean(latestLiveFrame && (Date.now() - latestLiveFrameAt) < CAMERA_IDLE_TIMEOUT_MS);
+  const now = Date.now();
+  if (latestLiveFrame && (now - latestLiveFrameAt) < CAMERA_IDLE_TIMEOUT_MS) return true;
+  // Grace period right after clicking "Ouvrir ma caméra" while phone sends first 4G frame
+  if (cameraStartedAt && (now - cameraStartedAt) < 20000) return true;
+  return false;
 }
 
 function broadcastMjpegFrame(buf) {
@@ -946,6 +951,7 @@ const server = http.createServer(async (req, res) => {
       }
       if (pathname === '/api/admin/live/camera/start' && req.method === 'POST') {
         const body = parseFormPayload(await readBody(req), req.headers['content-type']);
+        cameraStartedAt = Date.now();
         const nextLive = {
           active: true,
           mode: 'camera',
@@ -963,6 +969,7 @@ const server = http.createServer(async (req, res) => {
       if (pathname === '/api/admin/live/camera/stop' && req.method === 'POST') {
         latestLiveFrame = null;
         latestLiveFrameAt = 0;
+        cameraStartedAt = 0;
         const current = readJson(FILES.live, {});
         const nextLive = {
           ...current,
