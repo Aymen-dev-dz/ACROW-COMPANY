@@ -3504,6 +3504,15 @@
         })
         .catch(() => {});
 
+      try {
+        fetch('/api/public/track', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ page: location.pathname || '/', ref: document.referrer || '' }),
+          keepalive: true
+        }).catch(() => {});
+      } catch (_) {}
+
       fab.addEventListener('click', () => {
         window.location.href = 'projets-en-cours.html';
       });

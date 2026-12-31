@@ -35,7 +35,8 @@ const FILES = {
   catalogs: path.join(DATA_DIR, 'catalogs.json'),
   projects: path.join(DATA_DIR, 'projects.json'),
   settings: path.join(DATA_DIR, 'settings.json'),
-  live: path.join(DATA_DIR, 'live.json')
+  live: path.join(DATA_DIR, 'live.json'),
+  analytics: path.join(DATA_DIR, 'analytics.json')
 };
 
 function ensureDir() {
@@ -112,6 +113,15 @@ function seedDefaults() {
       updatedAt: new Date().toISOString()
     });
   }
+  if (!fs.existsSync(FILES.analytics)) {
+    writeJson(FILES.analytics, {
+      totalViews: 0,
+      visitorHashes: [],
+      byDay: {},
+      byPage: {},
+      recent: []
+    });
+  }
   if (!fs.existsSync(FILES.catalogs)) {
     writeJson(FILES.catalogs, [
       { id: 4, title: 'ACROW Eco-Form Panels', category: 'walls', categoryName: 'Voiles & Murs', norm: 'Pression 60 kN/m²', pdf: 'pdf/acrow-eco-form.pdf', cover: 'assets/images/ebook-covers/acrow-eco-form-cover.webp' },
@@ -156,6 +166,78 @@ let latestLiveFrameAt = 0;
 let liveFrameSeq = 0;
 const liveStreamClients = new Set(); // active MJPEG HTTP responses
 const CAMERA_IDLE_TIMEOUT_MS = 12000;
+
+// In-memory online visitor tracker (active within last 3 minutes)
+const onlineVisitors = new Map(); // visitorHash -> lastSeenMs
+const ONLINE_WINDOW_MS = 3 * 60 * 1000;
+const dailyVisitorSets = new Map(); // YYYY-MM-DD -> Set(visitorHash)
+
+function getClientIp(req) {
+  const fwd = req.headers['x-forwarded-for'];
+  if (fwd) return String(fwd).split(',')[0].trim();
+  return (req.socket && req.socket.remoteAddress) || 'unknown';
+}
+
+function getVisitorHash(req) {
+  const ip = getClientIp(req);
+  const ua = String(req.headers['user-agent'] || '');
+  return crypto.createHash('sha256').update(`acrow:${ip}:${ua}`).digest('hex').slice(0, 16);
+}
+
+function getDeviceType(ua) {
+  const s = String(ua || '').toLowerCase();
+  if (/iphone|android.*mobile|windows phone|mobile/.test(s)) return 'Mobile';
+  if (/ipad|tablet|android/.test(s)) return 'Tablette';
+  return 'Desktop';
+}
+
+function pruneOnlineVisitors() {
+  const now = Date.now();
+  for (const [k, ts] of onlineVisitors.entries()) {
+    if (now - ts > ONLINE_WINDOW_MS) onlineVisitors.delete(k);
+  }
+  return onlineVisitors.size;
+}
+
+function getTodayKey() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function buildAnalyticsSummary() {
+  const data = readJson(FILES.analytics, { totalViews: 0, visitorHashes: [], byDay: {}, byPage: {}, recent: [] });
+  const todayKey = getTodayKey();
+  const todayObj = data.byDay && data.byDay[todayKey] ? data.byDay[todayKey] : { views: 0, uniques: 0 };
+
+  // Last 7 days series
+  const last7Days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(Date.now() - i * 86400000);
+    const key = d.toISOString().slice(0, 10);
+    const rec = (data.byDay && data.byDay[key]) || { views: 0, uniques: 0 };
+    last7Days.push({
+      date: key,
+      label: key.slice(8, 10) + '/' + key.slice(5, 7),
+      views: rec.views || 0,
+      uniques: rec.uniques || 0
+    });
+  }
+
+  const topPages = Object.entries(data.byPage || {})
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6)
+    .map(([page, count]) => ({ page, count }));
+
+  return {
+    totalViews: data.totalViews || 0,
+    uniqueTotal: Array.isArray(data.visitorHashes) ? data.visitorHashes.length : 0,
+    todayViews: todayObj.views || 0,
+    todayUniques: todayObj.uniques || 0,
+    onlineNow: pruneOnlineVisitors(),
+    last7Days,
+    topPages,
+    recentVisits: Array.isArray(data.recent) ? data.recent.slice(0, 10) : []
+  };
+}
 
 function isCameraLiveNow() {
   return Boolean(latestLiveFrame && (Date.now() - latestLiveFrameAt) < CAMERA_IDLE_TIMEOUT_MS);
@@ -400,6 +482,57 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, readJson(FILES.settings, {}));
     }
 
+    // 2b. Public API: Lightweight Visit Analytics (ignores bots & /admin)
+    if (pathname === '/api/public/track' && req.method === 'POST') {
+      const ua = String(req.headers['user-agent'] || '');
+      if (/bot|crawler|spider|render|uptime|pingdom|curl|wget/i.test(ua)) {
+        return sendJson(res, 200, { ok: true, ignored: true });
+      }
+      const raw = await readBody(req).catch(() => '{}');
+      const body = parseFormPayload(raw, req.headers['content-type']);
+      const page = String(body.page || '/').split('?')[0].slice(0, 120);
+      if (page.startsWith('/admin')) return sendJson(res, 200, { ok: true, ignored: true });
+
+      const vHash = getVisitorHash(req);
+      const todayKey = getTodayKey();
+      onlineVisitors.set(vHash, Date.now());
+
+      const data = readJson(FILES.analytics, { totalViews: 0, visitorHashes: [], byDay: {}, byPage: {}, recent: [] });
+      data.totalViews = (data.totalViews || 0) + 1;
+
+      if (!Array.isArray(data.visitorHashes)) data.visitorHashes = [];
+      if (!data.visitorHashes.includes(vHash)) {
+        data.visitorHashes.push(vHash);
+        if (data.visitorHashes.length > 5000) data.visitorHashes = data.visitorHashes.slice(-5000);
+      }
+
+      if (!data.byDay) data.byDay = {};
+      if (!data.byDay[todayKey]) data.byDay[todayKey] = { views: 0, uniques: 0 };
+      data.byDay[todayKey].views = (data.byDay[todayKey].views || 0) + 1;
+
+      if (!dailyVisitorSets.has(todayKey)) dailyVisitorSets.set(todayKey, new Set());
+      const todaySet = dailyVisitorSets.get(todayKey);
+      if (!todaySet.has(vHash)) {
+        todaySet.add(vHash);
+        data.byDay[todayKey].uniques = Math.max(data.byDay[todayKey].uniques || 0, todaySet.size);
+      }
+
+      if (!data.byPage) data.byPage = {};
+      data.byPage[page] = (data.byPage[page] || 0) + 1;
+
+      if (!Array.isArray(data.recent)) data.recent = [];
+      data.recent.unshift({
+        at: new Date().toISOString(),
+        page,
+        device: getDeviceType(ua),
+        ref: String(body.ref || '').slice(0, 80)
+      });
+      if (data.recent.length > 50) data.recent = data.recent.slice(0, 50);
+
+      writeJson(FILES.analytics, data);
+      return sendJson(res, 200, { ok: true });
+    }
+
     // 3. Admin Auth Endpoints
     if (pathname === '/api/admin/login' && req.method === 'POST') {
       const raw = await readBody(req);
@@ -439,12 +572,26 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 401, { ok: false, error: 'Non autorisé. Veuillez vous connecter.' });
       }
 
-      // Overview KPIs
+      // Overview KPIs (includes live counts scanned from site index.html)
       if (pathname === '/api/admin/overview' && req.method === 'GET') {
         const leads = readJson(FILES.leads, []);
         const catalogs = readJson(FILES.catalogs, []);
         const projects = readJson(FILES.projects, []);
         const live = readJson(FILES.live, { active: false });
+        let clientLogosCount = 59;
+        let models3dCount = 11;
+        let pdfFilesCount = 0;
+        try {
+          const idxHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+          clientLogosCount = (idxHtml.match(/class="client-logo"/g) || []).length || 59;
+          models3dCount = (idxHtml.match(/class="acrow-3d-preset"/g) || []).length || 11;
+        } catch (_) {}
+        try {
+          const pdfDir = path.join(ROOT, 'pdf');
+          if (fs.existsSync(pdfDir)) {
+            pdfFilesCount = fs.readdirSync(pdfDir).filter((f) => f.toLowerCase().endsWith('.pdf')).length;
+          }
+        } catch (_) {}
         return sendJson(res, 200, {
           leadsTotal: leads.length,
           leadsNew: leads.filter((l) => l.status === 'new').length,
@@ -452,8 +599,16 @@ const server = http.createServer(async (req, res) => {
           leadsDone: leads.filter((l) => l.status === 'done').length,
           catalogsCount: catalogs.length,
           projectsCount: projects.length,
+          advancedProjectsCount: 2,
+          videosInProgressCount: 2,
+          clientLogosCount,
+          models3dCount,
+          pdfFilesCount,
+          languagesCount: 3,
           liveActive: !!live.active,
+          liveMode: live.mode || 'embed',
           liveTitle: live.title || '',
+          analytics: buildAnalyticsSummary(),
           recentLeads: leads.slice(0, 6)
         });
       }

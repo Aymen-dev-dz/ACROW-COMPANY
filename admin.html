@@ -110,24 +110,106 @@
         <section data-panel="overview">
           <div class="adm-kpi-grid">
             <div class="adm-kpi">
-              <div class="adm-kpi-label"><span>Devis &amp; Messages</span><i class="bi bi-envelope-fill text-primary"></i></div>
+              <div class="adm-kpi-label"><span>Catalogues PDF</span><i class="bi bi-book-half text-danger"></i></div>
+              <div class="adm-kpi-value" id="kpiCatalogs">0</div>
+              <div class="adm-kpi-sub" id="kpiCatalogsSub">Fiches techniques officielles</div>
+            </div>
+            <div class="adm-kpi">
+              <div class="adm-kpi-label"><span>Projets Réalisés</span><i class="bi bi-buildings-fill text-primary"></i></div>
+              <div class="adm-kpi-value" id="kpiProjects">0</div>
+              <div class="adm-kpi-sub" id="kpiProjectsSub">+ 2 projets avancés &amp; 2 vidéos</div>
+            </div>
+            <div class="adm-kpi">
+              <div class="adm-kpi-label"><span>Clients &amp; Partenaires</span><i class="bi bi-award-fill text-primary"></i></div>
+              <div class="adm-kpi-value" id="kpiClients">59</div>
+              <div class="adm-kpi-sub">Logos uniques vérifiés</div>
+            </div>
+            <div class="adm-kpi">
+              <div class="adm-kpi-label"><span>Devis &amp; Messages</span><i class="bi bi-envelope-fill text-danger"></i></div>
               <div class="adm-kpi-value" id="kpiLeadsTotal">0</div>
               <div class="adm-kpi-sub"><strong id="kpiLeadsNew">0</strong> nouveau(x) à traiter</div>
             </div>
-            <div class="adm-kpi">
-              <div class="adm-kpi-label"><span>Catalogues PDF</span><i class="bi bi-book-half text-danger"></i></div>
-              <div class="adm-kpi-value" id="kpiCatalogs">0</div>
-              <div class="adm-kpi-sub">Fiches techniques enregistrées</div>
+          </div>
+
+          <!-- Secondary real site snapshot pills -->
+          <div class="adm-stat-strip">
+            <div class="adm-stat-mini"><i class="bi bi-box"></i><span><strong id="kpiModels3d">11</strong> Modèles 3D CAD</span></div>
+            <div class="adm-stat-mini"><i class="bi bi-camera-reels-fill"></i><span><strong id="kpiVideos">2</strong> Vidéos Full HD 1080p</span></div>
+            <div class="adm-stat-mini"><i class="bi bi-translate"></i><span><strong id="kpiLangs">3</strong> Langues (FR / EN / AR)</span></div>
+            <div class="adm-stat-mini"><i class="bi bi-file-earmark-pdf-fill"></i><span><strong id="kpiPdfFiles">12</strong> Fichiers PDF</span></div>
+            <div class="adm-stat-mini" id="kpiLiveMini"><i class="bi bi-broadcast"></i><span>Live : <strong id="kpiLiveStatus">OFF</strong></span></div>
+            <div class="adm-stat-mini"><i class="bi bi-eye-fill"></i><span><strong id="kpiViewsTotal">0</strong> Vues totales</span></div>
+            <div class="adm-stat-mini"><i class="bi bi-people-fill"></i><span><strong id="kpiUniquesTotal">0</strong> Visiteurs uniques</span></div>
+            <div class="adm-stat-mini" style="border-color:#bbf7d0;background:#f0fdf4;"><i class="bi bi-circle-fill" style="color:#16a34a;font-size:0.55rem;"></i><span><strong id="kpiOnlineNow">0</strong> en ligne</span></div>
+          </div>
+
+          <!-- Real-Time Visitor Traffic Card (Render Link Analytics) -->
+          <div class="adm-dash-grid">
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <h3 class="adm-card-title"><i class="bi bi-graph-up-arrow text-danger me-1"></i> Visiteurs (7 derniers jours)</h3>
+                <span class="adm-kpi-sub"><strong id="kpiTodayViews">0</strong> vues aujourd'hui</span>
+              </div>
+              <div id="dashTrafficBars" class="adm-bars"></div>
             </div>
-            <div class="adm-kpi">
-              <div class="adm-kpi-label"><span>Projets / Chantiers</span><i class="bi bi-buildings-fill text-primary"></i></div>
-              <div class="adm-kpi-value" id="kpiProjects">0</div>
-              <div class="adm-kpi-sub">Références nationales</div>
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <h3 class="adm-card-title"><i class="bi bi-phone-fill text-primary me-1"></i> Pages vues &amp; dernières visites</h3>
+                <span class="adm-kpi-sub"><strong id="kpiTodayUniques">0</strong> unique(s) aujourd'hui</span>
+              </div>
+              <div id="dashTopPages" class="adm-bars" style="margin-bottom:14px;"></div>
+              <div id="dashRecentVisits" style="font-size:0.78rem;color:#475569;"></div>
             </div>
-            <div class="adm-kpi">
-              <div class="adm-kpi-label"><span>Live Chantier</span><i class="bi bi-broadcast text-danger"></i></div>
-              <div class="adm-kpi-value" id="kpiLiveStatus">OFF</div>
-              <div class="adm-kpi-sub" id="kpiLiveSub">Aucun direct actif</div>
+          </div>
+
+          <!-- Visual Breakdown Charts -->
+          <div class="adm-dash-grid">
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <h3 class="adm-card-title">Répartition des catalogues par gamme</h3>
+                <button type="button" class="adm-btn adm-btn--outline adm-btn--sm" data-goto-tab="catalogs">Gérer</button>
+              </div>
+              <div id="dashCatalogBars" class="adm-bars"></div>
+            </div>
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <h3 class="adm-card-title">Répartition des projets par secteur</h3>
+                <button type="button" class="adm-btn adm-btn--outline adm-btn--sm" data-goto-tab="projects">Gérer</button>
+              </div>
+              <div id="dashProjectBars" class="adm-bars"></div>
+            </div>
+          </div>
+
+          <!-- Visual Galleries pulled straight from site data -->
+          <div class="adm-dash-grid">
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <h3 class="adm-card-title">Catalogues officiels (aperçu)</h3>
+                <button type="button" class="adm-btn adm-btn--outline adm-btn--sm" data-goto-tab="catalogs">Tout voir <i class="bi bi-arrow-right"></i></button>
+              </div>
+              <div id="dashCatalogPreview" class="adm-mini-grid"></div>
+            </div>
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <h3 class="adm-card-title">Projets &amp; Chantiers (aperçu)</h3>
+                <button type="button" class="adm-btn adm-btn--outline adm-btn--sm" data-goto-tab="projects">Tout voir <i class="bi bi-arrow-right"></i></button>
+              </div>
+              <div id="dashProjectPreview" class="adm-mini-grid"></div>
+            </div>
+          </div>
+
+          <!-- Actions rapides & État Live -->
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3 class="adm-card-title">Accès rapide &amp; Diffusion</h3>
+              <span class="adm-kpi-sub" id="kpiLiveSub">Aucun direct actif</span>
+            </div>
+            <div class="adm-toolbar">
+              <button type="button" class="adm-btn adm-btn--danger adm-btn--sm" data-goto-tab="live"><i class="bi bi-broadcast"></i> Lancer un Live Caméra</button>
+              <a href="projets-en-cours.html" target="_blank" class="adm-btn adm-btn--outline adm-btn--sm"><i class="bi bi-play-circle-fill"></i> Vidéos Projets en Cours</a>
+              <a href="index.html#produits" target="_blank" class="adm-btn adm-btn--outline adm-btn--sm"><i class="bi bi-box"></i> Ouvrir Showroom 3D</a>
+              <a href="index.html#clients" target="_blank" class="adm-btn adm-btn--outline adm-btn--sm"><i class="bi bi-award"></i> Voir les 59 logos clients</a>
+              <a href="devis.html" target="_blank" class="adm-btn adm-btn--outline adm-btn--sm"><i class="bi bi-file-earmark-text"></i> Formulaire Devis</a>
             </div>
           </div>
 

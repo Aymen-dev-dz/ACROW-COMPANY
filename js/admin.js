@@ -3,6 +3,7 @@
 
   const state = {
     tab: 'overview',
+    overview: {},
     leads: [],
     catalogs: [],
     projects: [],
@@ -166,16 +167,109 @@
     $('kpiLiveSub').textContent = active ? (state.live.title || 'Direct actif') : 'Aucun direct actif';
   }
 
+  function renderBars(elId, entries, total) {
+    const el = $(elId);
+    if (!el) return;
+    if (!entries.length) {
+      el.innerHTML = '<div class="adm-empty">Aucune donnée.</div>';
+      return;
+    }
+    const max = Math.max(total || 1, 1);
+    el.innerHTML = entries.map(([name, count]) => {
+      const pct = Math.round((count / max) * 100);
+      return `
+        <div class="adm-bar-row">
+          <div class="adm-bar-head"><span>${esc(name)}</span><strong>${count} (${pct}%)</strong></div>
+          <div class="adm-bar-track"><div class="adm-bar-fill" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    }).join('');
+  }
+
   function renderOverview() {
+    const ov = state.overview || {};
     const newCount = state.leads.filter((l) => l.status === 'new').length;
     $('kpiLeadsTotal').textContent = state.leads.length;
     $('kpiLeadsNew').textContent = newCount;
     $('kpiCatalogs').textContent = state.catalogs.length;
     $('kpiProjects').textContent = state.projects.length;
+    if ($('kpiClients')) $('kpiClients').textContent = ov.clientLogosCount || 59;
+    if ($('kpiModels3d')) $('kpiModels3d').textContent = ov.models3dCount || 11;
+    if ($('kpiVideos')) $('kpiVideos').textContent = ov.videosInProgressCount || 2;
+    if ($('kpiLangs')) $('kpiLangs').textContent = ov.languagesCount || 3;
+    if ($('kpiPdfFiles')) $('kpiPdfFiles').textContent = ov.pdfFilesCount || state.catalogs.length;
     $('navNewLeadsCount').textContent = newCount;
     $('navCatalogsCount').textContent = state.catalogs.length;
     $('navProjectsCount').textContent = state.projects.length;
     updateLiveBadges();
+
+    // Real-time Visit Analytics (Render link)
+    const an = ov.analytics || {};
+    if ($('kpiViewsTotal')) $('kpiViewsTotal').textContent = an.totalViews || 0;
+    if ($('kpiUniquesTotal')) $('kpiUniquesTotal').textContent = an.uniqueTotal || 0;
+    if ($('kpiOnlineNow')) $('kpiOnlineNow').textContent = an.onlineNow || 0;
+    if ($('kpiTodayViews')) $('kpiTodayViews').textContent = an.todayViews || 0;
+    if ($('kpiTodayUniques')) $('kpiTodayUniques').textContent = an.todayUniques || 0;
+    const days = Array.isArray(an.last7Days) ? an.last7Days : [];
+    const maxDay = Math.max(1, ...days.map((d) => d.views || 0));
+    renderBars('dashTrafficBars', days.map((d) => [`${d.label} (${d.uniques} unique${d.uniques > 1 ? 's' : ''})`, d.views || 0]), maxDay);
+    const pages = Array.isArray(an.topPages) ? an.topPages : [];
+    const maxPage = Math.max(1, ...pages.map((p) => p.count || 0));
+    renderBars('dashTopPages', pages.map((p) => [p.page === '/' ? 'Accueil (/)' : p.page, p.count || 0]), maxPage);
+    const rvEl = $('dashRecentVisits');
+    if (rvEl) {
+      const rv = Array.isArray(an.recentVisits) ? an.recentVisits.slice(0, 5) : [];
+      rvEl.innerHTML = rv.length
+        ? rv.map((v) => `<div style="display:flex;justify-content:space-between;padding:4px 0;border-top:1px solid #f1f5f9;"><span><strong>${esc(v.device)}</strong> · ${esc(v.page === '/' ? 'Accueil' : v.page)}</span><span style="color:#64748b">${esc(fmtDate(v.at))}</span></div>`).join('')
+        : '<div style="color:#94a3b8;font-size:0.76rem;">Les visites depuis votre lien Render apparaîtront ici en temps réel.</div>';
+    }
+
+    // Category breakdown bars (Catalogs)
+    const catMap = {};
+    state.catalogs.forEach((c) => {
+      const k = c.categoryName || c.category || 'Autres';
+      catMap[k] = (catMap[k] || 0) + 1;
+    });
+    renderBars('dashCatalogBars', Object.entries(catMap).sort((a, b) => b[1] - a[1]), state.catalogs.length);
+    if ($('kpiCatalogsSub')) {
+      $('kpiCatalogsSub').textContent = Object.entries(catMap).map(([k, v]) => `${v} ${k.split(' ')[0]}`).join(' · ') || 'Fiches techniques officielles';
+    }
+
+    // Sector breakdown bars (Projects)
+    const projMap = {};
+    state.projects.forEach((p) => {
+      const k = p.sector || 'Autres';
+      projMap[k] = (projMap[k] || 0) + 1;
+    });
+    renderBars('dashProjectBars', Object.entries(projMap).sort((a, b) => b[1] - a[1]), state.projects.length);
+
+    // Visual catalog preview (first 6 real covers)
+    const catPrev = $('dashCatalogPreview');
+    if (catPrev) {
+      catPrev.innerHTML = state.catalogs.slice(0, 6).map((c) => `
+        <a class="adm-mini-card" href="${c.pdf ? `ebook-reader.html?pdf=${encodeURIComponent(c.pdf)}&title=${encodeURIComponent(c.title)}` : '#'}" target="_blank" rel="noopener">
+          <img src="${esc(c.cover || 'assets/images/logo.png')}" alt="" loading="lazy" onerror="this.src='assets/images/logo.png'" />
+          <div class="adm-mini-card-body">
+            <div class="adm-mini-card-title">${esc(c.title)}</div>
+            <div class="adm-mini-card-sub">${esc(c.norm || c.categoryName)}</div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    // Visual project preview (first 6 real photos)
+    const projPrev = $('dashProjectPreview');
+    if (projPrev) {
+      projPrev.innerHTML = state.projects.slice(0, 6).map((p) => `
+        <a class="adm-mini-card" href="index.html#projets" target="_blank" rel="noopener">
+          <img src="${esc(p.photo || 'assets/images/logo.png')}" alt="" loading="lazy" onerror="this.src='assets/images/logo.png'" />
+          <div class="adm-mini-card-body">
+            <div class="adm-mini-card-title">${esc(p.title)}</div>
+            <div class="adm-mini-card-sub">${esc([p.client, p.location].filter(Boolean).join(' · '))}</div>
+          </div>
+        </a>
+      `).join('');
+    }
 
     const tbody = $('overviewRecentLeads');
     const recent = state.leads.slice(0, 6);
@@ -773,13 +867,15 @@
 
   // Load all data
   async function loadAllData() {
-    const [leads, catalogs, projects, settings, live] = await Promise.all([
+    const [overview, leads, catalogs, projects, settings, live] = await Promise.all([
+      api('/api/admin/overview'),
       api('/api/admin/leads'),
       api('/api/admin/catalogs'),
       api('/api/admin/projects'),
       api('/api/admin/settings'),
       api('/api/admin/live')
     ]);
+    state.overview = overview || {};
     state.leads = Array.isArray(leads) ? leads : [];
     state.catalogs = Array.isArray(catalogs) ? catalogs : [];
     state.projects = Array.isArray(projects) ? projects : [];
