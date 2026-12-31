@@ -674,6 +674,16 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.adm-mini-actions {
+  display: flex;
+  gap: 4px;
+  padding: 0 7px 7px;
+}
+.adm-mini-actions .adm-btn {
+  flex: 1;
+  padding: 4px 6px;
+  font-size: 0.7rem;
+}
 
 /* Responsive */
 .adm-overlay {

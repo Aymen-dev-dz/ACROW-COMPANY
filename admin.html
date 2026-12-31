@@ -76,6 +76,14 @@
           <i class="bi bi-buildings-fill"></i> Projets
           <span class="adm-nav-pill" id="navProjectsCount">0</span>
         </button>
+        <button type="button" class="adm-nav-btn" data-tab="clients">
+          <i class="bi bi-award-fill"></i> Clients &amp; Logos
+          <span class="adm-nav-pill" id="navClientsCount">0</span>
+        </button>
+        <button type="button" class="adm-nav-btn" data-tab="videos">
+          <i class="bi bi-camera-reels-fill"></i> Vidéos en Cours
+          <span class="adm-nav-pill" id="navVideosCount">0</span>
+        </button>
         <button type="button" class="adm-nav-btn" data-tab="settings">
           <i class="bi bi-gear-fill"></i> Paramètres &amp; Sécurité
         </button>
@@ -185,14 +193,20 @@
             <div class="adm-card">
               <div class="adm-card-head">
                 <h3 class="adm-card-title">Catalogues officiels (aperçu)</h3>
-                <button type="button" class="adm-btn adm-btn--outline adm-btn--sm" data-goto-tab="catalogs">Tout voir <i class="bi bi-arrow-right"></i></button>
+                <div class="adm-toolbar">
+                  <button type="button" class="adm-btn adm-btn--danger adm-btn--sm" id="dashAddCatalogBtn"><i class="bi bi-plus-lg"></i> Ajouter</button>
+                  <button type="button" class="adm-btn adm-btn--outline adm-btn--sm" data-goto-tab="catalogs">Tout voir <i class="bi bi-arrow-right"></i></button>
+                </div>
               </div>
               <div id="dashCatalogPreview" class="adm-mini-grid"></div>
             </div>
             <div class="adm-card">
               <div class="adm-card-head">
                 <h3 class="adm-card-title">Projets &amp; Chantiers (aperçu)</h3>
-                <button type="button" class="adm-btn adm-btn--outline adm-btn--sm" data-goto-tab="projects">Tout voir <i class="bi bi-arrow-right"></i></button>
+                <div class="adm-toolbar">
+                  <button type="button" class="adm-btn adm-btn--danger adm-btn--sm" id="dashAddProjectBtn"><i class="bi bi-plus-lg"></i> Ajouter</button>
+                  <button type="button" class="adm-btn adm-btn--outline adm-btn--sm" data-goto-tab="projects">Tout voir <i class="bi bi-arrow-right"></i></button>
+                </div>
               </div>
               <div id="dashProjectPreview" class="adm-mini-grid"></div>
             </div>
@@ -457,6 +471,65 @@
                   </tr>
                 </thead>
                 <tbody id="projectsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: CLIENTS -->
+        <section data-panel="clients" hidden>
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3 class="adm-card-title">Gestion des clients &amp; partenaires (logos)</h3>
+              <div class="adm-toolbar">
+                <input type="search" id="clientsSearch" class="adm-input adm-input--sm" placeholder="Rechercher un client..." />
+                <button type="button" id="addClientBtn" class="adm-btn adm-btn--danger adm-btn--sm">
+                  <i class="bi bi-plus-lg"></i> Ajouter
+                </button>
+              </div>
+            </div>
+            <div class="adm-table-wrap">
+              <table class="adm-table">
+                <thead>
+                  <tr>
+                    <th>Logo</th>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Secteur</th>
+                    <th>Chemin</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="clientsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: VIDEOS -->
+        <section data-panel="videos" hidden>
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3 class="adm-card-title">Gestion des vidéos projets en cours</h3>
+              <div class="adm-toolbar">
+                <button type="button" id="addVideoBtn" class="adm-btn adm-btn--danger adm-btn--sm">
+                  <i class="bi bi-plus-lg"></i> Ajouter
+                </button>
+              </div>
+            </div>
+            <div class="adm-table-wrap">
+              <table class="adm-table">
+                <thead>
+                  <tr>
+                    <th>Aperçu</th>
+                    <th>Titre</th>
+                    <th>Client / Lieu</th>
+                    <th>Durée / Format</th>
+                    <th>Systèmes</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="videosTableBody"></tbody>
               </table>
             </div>
           </div>

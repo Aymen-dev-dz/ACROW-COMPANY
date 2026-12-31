@@ -7,6 +7,8 @@
     leads: [],
     catalogs: [],
     projects: [],
+    clients: [],
+    videos: [],
     settings: {},
     live: { active: false }
   };
@@ -17,6 +19,8 @@
     live: 'Live Chantier',
     catalogs: 'Catalogues produits',
     projects: 'Projets & Chantiers',
+    clients: 'Clients & Logos',
+    videos: 'Vidéos Projets en Cours',
     settings: 'Paramètres & Sécurité'
   };
 
@@ -193,14 +197,16 @@
     $('kpiLeadsNew').textContent = newCount;
     $('kpiCatalogs').textContent = state.catalogs.length;
     $('kpiProjects').textContent = state.projects.length;
-    if ($('kpiClients')) $('kpiClients').textContent = ov.clientLogosCount || 59;
+    if ($('kpiClients')) $('kpiClients').textContent = state.clients.length || ov.clientLogosCount || 59;
     if ($('kpiModels3d')) $('kpiModels3d').textContent = ov.models3dCount || 11;
-    if ($('kpiVideos')) $('kpiVideos').textContent = ov.videosInProgressCount || 2;
+    if ($('kpiVideos')) $('kpiVideos').textContent = state.videos.length || ov.videosInProgressCount || 2;
     if ($('kpiLangs')) $('kpiLangs').textContent = ov.languagesCount || 3;
     if ($('kpiPdfFiles')) $('kpiPdfFiles').textContent = ov.pdfFilesCount || state.catalogs.length;
     $('navNewLeadsCount').textContent = newCount;
     $('navCatalogsCount').textContent = state.catalogs.length;
     $('navProjectsCount').textContent = state.projects.length;
+    if ($('navClientsCount')) $('navClientsCount').textContent = state.clients.length;
+    if ($('navVideosCount')) $('navVideosCount').textContent = state.videos.length;
     updateLiveBadges();
 
     // Real-time Visit Analytics (Render link)
@@ -243,32 +249,66 @@
     });
     renderBars('dashProjectBars', Object.entries(projMap).sort((a, b) => b[1] - a[1]), state.projects.length);
 
-    // Visual catalog preview (first 6 real covers)
+    // Visual catalog preview (first 6 real covers) with inline Edit / Delete right on Dashboard
     const catPrev = $('dashCatalogPreview');
     if (catPrev) {
       catPrev.innerHTML = state.catalogs.slice(0, 6).map((c) => `
-        <a class="adm-mini-card" href="${c.pdf ? `ebook-reader.html?pdf=${encodeURIComponent(c.pdf)}&title=${encodeURIComponent(c.title)}` : '#'}" target="_blank" rel="noopener">
+        <div class="adm-mini-card">
           <img src="${esc(c.cover || 'assets/images/logo.png')}" alt="" loading="lazy" onerror="this.src='assets/images/logo.png'" />
           <div class="adm-mini-card-body">
             <div class="adm-mini-card-title">${esc(c.title)}</div>
             <div class="adm-mini-card-sub">${esc(c.norm || c.categoryName)}</div>
           </div>
-        </a>
+          <div class="adm-mini-actions">
+            <button type="button" class="adm-btn adm-btn--outline adm-btn--sm" data-dash-cat-edit="${esc(c.id)}" title="Modifier"><i class="bi bi-pencil"></i></button>
+            <button type="button" class="adm-btn adm-btn--ghost-danger adm-btn--sm" data-dash-cat-del="${esc(c.id)}" title="Supprimer"><i class="bi bi-trash3"></i></button>
+          </div>
+        </div>
       `).join('');
+      catPrev.querySelectorAll('[data-dash-cat-edit]').forEach((b) => {
+        b.addEventListener('click', () => openCatalogModal(state.catalogs.find((c) => String(c.id) === b.dataset.dashCatEdit)));
+      });
+      catPrev.querySelectorAll('[data-dash-cat-del]').forEach((b) => {
+        b.addEventListener('click', async () => {
+          if (!confirm('Supprimer ce catalogue ?')) return;
+          try {
+            await api(`/api/admin/catalogs/${b.dataset.dashCatDel}`, { method: 'DELETE' });
+            state.catalogs = state.catalogs.filter((c) => String(c.id) !== b.dataset.dashCatDel);
+            renderOverview(); renderCatalogs(); toast('Catalogue supprimé');
+          } catch (err) { toast(err.message, 'err'); }
+        });
+      });
     }
 
-    // Visual project preview (first 6 real photos)
+    // Visual project preview (first 6 real photos) with inline Edit / Delete right on Dashboard
     const projPrev = $('dashProjectPreview');
     if (projPrev) {
       projPrev.innerHTML = state.projects.slice(0, 6).map((p) => `
-        <a class="adm-mini-card" href="index.html#projets" target="_blank" rel="noopener">
+        <div class="adm-mini-card">
           <img src="${esc(p.photo || 'assets/images/logo.png')}" alt="" loading="lazy" onerror="this.src='assets/images/logo.png'" />
           <div class="adm-mini-card-body">
             <div class="adm-mini-card-title">${esc(p.title)}</div>
             <div class="adm-mini-card-sub">${esc([p.client, p.location].filter(Boolean).join(' · '))}</div>
           </div>
-        </a>
+          <div class="adm-mini-actions">
+            <button type="button" class="adm-btn adm-btn--outline adm-btn--sm" data-dash-proj-edit="${esc(p.id)}" title="Modifier"><i class="bi bi-pencil"></i></button>
+            <button type="button" class="adm-btn adm-btn--ghost-danger adm-btn--sm" data-dash-proj-del="${esc(p.id)}" title="Supprimer"><i class="bi bi-trash3"></i></button>
+          </div>
+        </div>
       `).join('');
+      projPrev.querySelectorAll('[data-dash-proj-edit]').forEach((b) => {
+        b.addEventListener('click', () => openProjectModal(state.projects.find((p) => String(p.id) === b.dataset.dashProjEdit)));
+      });
+      projPrev.querySelectorAll('[data-dash-proj-del]').forEach((b) => {
+        b.addEventListener('click', async () => {
+          if (!confirm('Supprimer ce projet ?')) return;
+          try {
+            await api(`/api/admin/projects/${b.dataset.dashProjDel}`, { method: 'DELETE' });
+            state.projects = state.projects.filter((p) => String(p.id) !== b.dataset.dashProjDel);
+            renderOverview(); renderProjects(); toast('Projet supprimé');
+          } catch (err) { toast(err.message, 'err'); }
+        });
+      });
     }
 
     const tbody = $('overviewRecentLeads');
@@ -828,7 +868,157 @@
     });
   }
   $('addProjectBtn').addEventListener('click', () => openProjectModal(null));
+  if ($('dashAddCatalogBtn')) $('dashAddCatalogBtn').addEventListener('click', () => openCatalogModal(null));
+  if ($('dashAddProjectBtn')) $('dashAddProjectBtn').addEventListener('click', () => openProjectModal(null));
   $('projectsSearch').addEventListener('input', renderProjects);
+
+  // Clients / Partners CRUD
+  function renderClients() {
+    const q = ($('clientsSearch') ? $('clientsSearch').value : '').toLowerCase();
+    const rows = state.clients.filter((c) => !q || `${c.name} ${c.sector} ${c.logo}`.toLowerCase().includes(q));
+    const tbody = $('clientsTableBody');
+    if (!tbody) return;
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="6" class="adm-empty">Aucun partenaire trouvé.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = rows.map((c) => `
+      <tr>
+        <td><img src="${esc(c.logo || 'assets/images/logo.png')}" alt="" class="adm-thumb" style="object-fit:contain;padding:4px;background:#fff;" onerror="this.src='assets/images/logo.png'" /></td>
+        <td>#${esc(c.id)}</td>
+        <td><strong>${esc(c.name)}</strong></td>
+        <td>${esc(c.sector || 'BTP & Industrie')}</td>
+        <td style="font-size:0.75rem;color:#64748b;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(c.logo)}</td>
+        <td style="white-space:nowrap">
+          <button type="button" class="adm-btn adm-btn--outline adm-btn--sm" data-cli-edit="${esc(c.id)}"><i class="bi bi-pencil"></i></button>
+          <button type="button" class="adm-btn adm-btn--ghost-danger adm-btn--sm" data-cli-del="${esc(c.id)}"><i class="bi bi-trash3"></i></button>
+        </td>
+      </tr>
+    `).join('');
+    tbody.querySelectorAll('[data-cli-edit]').forEach((b) => {
+      b.addEventListener('click', () => openClientModal(state.clients.find((c) => String(c.id) === b.dataset.cliEdit)));
+    });
+    tbody.querySelectorAll('[data-cli-del]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        if (!confirm('Supprimer ce client / logo ?')) return;
+        try {
+          await api(`/api/admin/clients/${b.dataset.cliDel}`, { method: 'DELETE' });
+          state.clients = state.clients.filter((c) => String(c.id) !== b.dataset.cliDel);
+          renderOverview(); renderClients(); toast('Client supprimé');
+        } catch (err) { toast(err.message, 'err'); }
+      });
+    });
+  }
+  function openClientModal(item) {
+    const isEdit = !!item;
+    openModal(isEdit ? 'Modifier le client / logo' : 'Ajouter un client / logo', `
+      <form id="cliForm">
+        <div class="adm-field"><label class="adm-label">Nom de la société *</label><input name="name" class="adm-input" value="${esc(item ? item.name : '')}" required /></div>
+        <div class="adm-field"><label class="adm-label">Secteur</label><input name="sector" class="adm-input" value="${esc(item ? item.sector : 'BTP & Industrie')}" /></div>
+        <div class="adm-field"><label class="adm-label">Chemin ou URL du logo *</label><input name="logo" class="adm-input" value="${esc(item ? item.logo : 'assets/images/clients/')}" required /></div>
+        <div class="adm-modal-foot">
+          <button type="button" class="adm-btn adm-btn--outline" id="cancelModalBtn">Annuler</button>
+          <button type="submit" class="adm-btn adm-btn--danger">${isEdit ? 'Enregistrer' : 'Ajouter'}</button>
+        </div>
+      </form>
+    `);
+    $('cancelModalBtn').addEventListener('click', closeModal);
+    $('cliForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const body = { name: fd.get('name'), sector: fd.get('sector'), logo: fd.get('logo') };
+      try {
+        if (isEdit) {
+          const res = await api(`/api/admin/clients/${item.id}`, { method: 'PUT', body: JSON.stringify(body) });
+          const idx = state.clients.findIndex((c) => c.id === item.id);
+          if (idx > -1) state.clients[idx] = res.item;
+        } else {
+          const res = await api('/api/admin/clients', { method: 'POST', body: JSON.stringify(body) });
+          state.clients.push(res.item);
+        }
+        closeModal(); renderOverview(); renderClients(); toast(isEdit ? 'Client mis à jour' : 'Client ajouté');
+      } catch (err) { toast(err.message, 'err'); }
+    });
+  }
+  if ($('addClientBtn')) $('addClientBtn').addEventListener('click', () => openClientModal(null));
+  if ($('clientsSearch')) $('clientsSearch').addEventListener('input', renderClients);
+
+  // Videos CRUD
+  function renderVideos() {
+    const tbody = $('videosTableBody');
+    if (!tbody) return;
+    if (!state.videos.length) {
+      tbody.innerHTML = '<tr><td colspan="6" class="adm-empty">Aucune vidéo enregistrée.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = state.videos.map((v) => `
+      <tr>
+        <td><img src="${esc(v.poster || 'assets/images/logo.png')}" alt="" class="adm-thumb" onerror="this.src='assets/images/logo.png'" /></td>
+        <td><strong>${esc(v.title)}</strong></td>
+        <td>${esc(v.client)}<br><small style="color:#64748b">${esc(v.location)}</small></td>
+        <td>${esc(v.duration || '—')}</td>
+        <td>${esc(v.systems || '—')}</td>
+        <td style="white-space:nowrap">
+          <button type="button" class="adm-btn adm-btn--outline adm-btn--sm" data-vid-edit="${esc(v.id)}"><i class="bi bi-pencil"></i></button>
+          <button type="button" class="adm-btn adm-btn--ghost-danger adm-btn--sm" data-vid-del="${esc(v.id)}"><i class="bi bi-trash3"></i></button>
+        </td>
+      </tr>
+    `).join('');
+    tbody.querySelectorAll('[data-vid-edit]').forEach((b) => {
+      b.addEventListener('click', () => openVideoModal(state.videos.find((v) => String(v.id) === b.dataset.vidEdit)));
+    });
+    tbody.querySelectorAll('[data-vid-del]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        if (!confirm('Supprimer cette vidéo ?')) return;
+        try {
+          await api(`/api/admin/videos/${b.dataset.vidDel}`, { method: 'DELETE' });
+          state.videos = state.videos.filter((v) => String(v.id) !== b.dataset.vidDel);
+          renderOverview(); renderVideos(); toast('Vidéo supprimée');
+        } catch (err) { toast(err.message, 'err'); }
+      });
+    });
+  }
+  function openVideoModal(item) {
+    const isEdit = !!item;
+    openModal(isEdit ? 'Modifier la vidéo' : 'Ajouter une vidéo chantier', `
+      <form id="vidForm">
+        <div class="adm-field"><label class="adm-label">Titre *</label><input name="title" class="adm-input" value="${esc(item ? item.title : '')}" required /></div>
+        <div class="adm-form-grid">
+          <div class="adm-field"><label class="adm-label">Client</label><input name="client" class="adm-input" value="${esc(item ? item.client : '')}" /></div>
+          <div class="adm-field"><label class="adm-label">Localisation</label><input name="location" class="adm-input" value="${esc(item ? item.location : '')}" /></div>
+        </div>
+        <div class="adm-form-grid">
+          <div class="adm-field"><label class="adm-label">Durée / Format</label><input name="duration" class="adm-input" value="${esc(item ? item.duration : 'Full HD 1080p')}" /></div>
+          <div class="adm-field"><label class="adm-label">Systèmes ACROW</label><input name="systems" class="adm-input" value="${esc(item ? item.systems : '')}" /></div>
+        </div>
+        <div class="adm-field"><label class="adm-label">Chemin vidéo MP4</label><input name="src" class="adm-input" value="${esc(item ? item.src : 'assets/videos/')}" /></div>
+        <div class="adm-field"><label class="adm-label">Image miniature (poster)</label><input name="poster" class="adm-input" value="${esc(item ? item.poster : 'assets/images/projects/')}" /></div>
+        <div class="adm-modal-foot">
+          <button type="button" class="adm-btn adm-btn--outline" id="cancelModalBtn">Annuler</button>
+          <button type="submit" class="adm-btn adm-btn--danger">${isEdit ? 'Enregistrer' : 'Ajouter'}</button>
+        </div>
+      </form>
+    `);
+    $('cancelModalBtn').addEventListener('click', closeModal);
+    $('vidForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const body = {};
+      for (const [k, v] of fd.entries()) body[k] = v;
+      try {
+        if (isEdit) {
+          const res = await api(`/api/admin/videos/${item.id}`, { method: 'PUT', body: JSON.stringify(body) });
+          const idx = state.videos.findIndex((v) => v.id === item.id);
+          if (idx > -1) state.videos[idx] = res.item;
+        } else {
+          const res = await api('/api/admin/videos', { method: 'POST', body: JSON.stringify(body) });
+          state.videos.push(res.item);
+        }
+        closeModal(); renderOverview(); renderVideos(); toast(isEdit ? 'Vidéo mise à jour' : 'Vidéo ajoutée');
+      } catch (err) { toast(err.message, 'err'); }
+    });
+  }
+  if ($('addVideoBtn')) $('addVideoBtn').addEventListener('click', () => openVideoModal(null));
 
   // Settings & Password
   function renderSettings() {
@@ -867,11 +1057,13 @@
 
   // Load all data
   async function loadAllData() {
-    const [overview, leads, catalogs, projects, settings, live] = await Promise.all([
+    const [overview, leads, catalogs, projects, clients, videos, settings, live] = await Promise.all([
       api('/api/admin/overview'),
       api('/api/admin/leads'),
       api('/api/admin/catalogs'),
       api('/api/admin/projects'),
+      api('/api/admin/clients'),
+      api('/api/admin/videos'),
       api('/api/admin/settings'),
       api('/api/admin/live')
     ]);
@@ -879,6 +1071,8 @@
     state.leads = Array.isArray(leads) ? leads : [];
     state.catalogs = Array.isArray(catalogs) ? catalogs : [];
     state.projects = Array.isArray(projects) ? projects : [];
+    state.clients = Array.isArray(clients) ? clients : [];
+    state.videos = Array.isArray(videos) ? videos : [];
     state.settings = settings || {};
     state.live = live || { active: false };
     renderOverview();
@@ -886,6 +1080,8 @@
     renderLiveForm();
     renderCatalogs();
     renderProjects();
+    renderClients();
+    renderVideos();
     renderSettings();
   }
 

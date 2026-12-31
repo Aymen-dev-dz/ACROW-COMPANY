@@ -34,6 +34,8 @@ const FILES = {
   leads: path.join(DATA_DIR, 'leads.json'),
   catalogs: path.join(DATA_DIR, 'catalogs.json'),
   projects: path.join(DATA_DIR, 'projects.json'),
+  clients: path.join(DATA_DIR, 'clients.json'),
+  videos: path.join(DATA_DIR, 'videos.json'),
   settings: path.join(DATA_DIR, 'settings.json'),
   live: path.join(DATA_DIR, 'live.json'),
   analytics: path.join(DATA_DIR, 'analytics.json')
@@ -112,6 +114,52 @@ function seedDefaults() {
       embedUrl: '',
       updatedAt: new Date().toISOString()
     });
+  }
+  if (!fs.existsSync(FILES.clients)) {
+    const clients = [];
+    try {
+      const idxHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+      const imgTags = idxHtml.match(/<img[^>]*class="client-logo"[^>]*>/g) || [];
+      imgTags.forEach((tag, i) => {
+        const srcM = tag.match(/src="([^"]+)"/i);
+        const altM = tag.match(/alt="([^"]*)"/i);
+        if (srcM && srcM[1]) {
+          clients.push({
+            id: i + 1,
+            name: (altM && altM[1]) ? altM[1].trim() : `Partenaire ${i + 1}`,
+            logo: srcM[1].trim(),
+            sector: 'BTP & Industrie'
+          });
+        }
+      });
+    } catch (_) {}
+    writeJson(FILES.clients, clients);
+  }
+  if (!fs.existsSync(FILES.videos)) {
+    writeJson(FILES.videos, [
+      {
+        id: 1,
+        key: 'oran',
+        title: "Silos Céréaliers Stratégiques d'Oran — COSIDER",
+        client: 'COSIDER Construction',
+        location: 'Oran, Algérie',
+        duration: '2:13 · Full HD 1080p',
+        src: 'assets/videos/oran-silos-1080p.mp4',
+        poster: 'assets/images/projects/silos-oran-cosider/photo_2.png',
+        systems: 'Circulaire Grimpant · H20 · Ring-Lock'
+      },
+      {
+        id: 2,
+        key: 'simustapha',
+        title: 'Silos Portuaires & Agricoles 100 000 T — Si Mustapha',
+        client: 'GCB',
+        location: 'Si Mustapha, Algérie',
+        duration: '2:56 · Full HD 1080p',
+        src: 'assets/videos/si-mustapha-1080p.mp4',
+        poster: 'assets/images/projects/silos-cereales-si-mustapha/silo-acrow-banner.webp',
+        systems: 'Circulaire Glissant · Ring-Lock'
+      }
+    ]);
   }
   if (!fs.existsSync(FILES.analytics)) {
     writeJson(FILES.analytics, {
@@ -477,9 +525,21 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    // 2. Public API: Public settings
+    // 2. Public API: Public settings & content lists
     if (pathname === '/api/public/settings' && req.method === 'GET') {
       return sendJson(res, 200, readJson(FILES.settings, {}));
+    }
+    if (pathname === '/api/public/catalogs' && req.method === 'GET') {
+      return sendJson(res, 200, readJson(FILES.catalogs, []));
+    }
+    if (pathname === '/api/public/projects' && req.method === 'GET') {
+      return sendJson(res, 200, readJson(FILES.projects, []));
+    }
+    if (pathname === '/api/public/clients' && req.method === 'GET') {
+      return sendJson(res, 200, readJson(FILES.clients, []));
+    }
+    if (pathname === '/api/public/videos' && req.method === 'GET') {
+      return sendJson(res, 200, readJson(FILES.videos, []));
     }
 
     // 2b. Public API: Lightweight Visit Analytics (ignores bots & /admin)
@@ -577,13 +637,13 @@ const server = http.createServer(async (req, res) => {
         const leads = readJson(FILES.leads, []);
         const catalogs = readJson(FILES.catalogs, []);
         const projects = readJson(FILES.projects, []);
+        const clients = readJson(FILES.clients, []);
+        const videos = readJson(FILES.videos, []);
         const live = readJson(FILES.live, { active: false });
-        let clientLogosCount = 59;
         let models3dCount = 11;
         let pdfFilesCount = 0;
         try {
           const idxHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-          clientLogosCount = (idxHtml.match(/class="client-logo"/g) || []).length || 59;
           models3dCount = (idxHtml.match(/class="acrow-3d-preset"/g) || []).length || 11;
         } catch (_) {}
         try {
@@ -600,8 +660,8 @@ const server = http.createServer(async (req, res) => {
           catalogsCount: catalogs.length,
           projectsCount: projects.length,
           advancedProjectsCount: 2,
-          videosInProgressCount: 2,
-          clientLogosCount,
+          videosInProgressCount: videos.length,
+          clientLogosCount: clients.length,
           models3dCount,
           pdfFilesCount,
           languagesCount: 3,
@@ -761,6 +821,89 @@ const server = http.createServer(async (req, res) => {
         if (req.method === 'DELETE') {
           projects.splice(idx, 1);
           writeJson(FILES.projects, projects);
+          return sendJson(res, 200, { ok: true });
+        }
+      }
+
+      // Clients / Partners CRUD
+      if (pathname === '/api/admin/clients' && req.method === 'GET') {
+        return sendJson(res, 200, readJson(FILES.clients, []));
+      }
+      if (pathname === '/api/admin/clients' && req.method === 'POST') {
+        const body = parseFormPayload(await readBody(req), req.headers['content-type']);
+        const clients = readJson(FILES.clients, []);
+        const nextId = clients.reduce((m, c) => Math.max(m, Number(c.id) || 0), 0) + 1;
+        const item = {
+          id: nextId,
+          name: String(body.name || 'Nouveau Partenaire').trim(),
+          logo: String(body.logo || 'assets/images/logo.png').trim(),
+          sector: String(body.sector || 'BTP & Industrie').trim()
+        };
+        clients.push(item);
+        writeJson(FILES.clients, clients);
+        return sendJson(res, 201, { ok: true, item });
+      }
+      const cliMatch = pathname.match(/^\/api\/admin\/clients\/([^/]+)$/);
+      if (cliMatch) {
+        const id = Number(cliMatch[1]);
+        const clients = readJson(FILES.clients, []);
+        const idx = clients.findIndex((c) => Number(c.id) === id);
+        if (idx === -1) return sendJson(res, 404, { ok: false, error: 'Partenaire introuvable.' });
+        if (req.method === 'PUT' || req.method === 'PATCH') {
+          const body = parseFormPayload(await readBody(req), req.headers['content-type']);
+          ['name', 'logo', 'sector'].forEach((k) => {
+            if (typeof body[k] === 'string') clients[idx][k] = body[k].trim();
+          });
+          writeJson(FILES.clients, clients);
+          return sendJson(res, 200, { ok: true, item: clients[idx] });
+        }
+        if (req.method === 'DELETE') {
+          clients.splice(idx, 1);
+          writeJson(FILES.clients, clients);
+          return sendJson(res, 200, { ok: true });
+        }
+      }
+
+      // Videos in Progress CRUD
+      if (pathname === '/api/admin/videos' && req.method === 'GET') {
+        return sendJson(res, 200, readJson(FILES.videos, []));
+      }
+      if (pathname === '/api/admin/videos' && req.method === 'POST') {
+        const body = parseFormPayload(await readBody(req), req.headers['content-type']);
+        const videos = readJson(FILES.videos, []);
+        const nextId = videos.reduce((m, v) => Math.max(m, Number(v.id) || 0), 0) + 1;
+        const item = {
+          id: nextId,
+          key: String(body.key || `vid-${nextId}`).trim(),
+          title: String(body.title || 'Nouvelle Vidéo Chantier').trim(),
+          client: String(body.client || 'ACROW DZ').trim(),
+          location: String(body.location || 'Algérie').trim(),
+          duration: String(body.duration || 'Full HD 1080p').trim(),
+          src: String(body.src || '').trim(),
+          poster: String(body.poster || 'assets/images/logo.png').trim(),
+          systems: String(body.systems || '').trim()
+        };
+        videos.push(item);
+        writeJson(FILES.videos, videos);
+        return sendJson(res, 201, { ok: true, item });
+      }
+      const vidMatch = pathname.match(/^\/api\/admin\/videos\/([^/]+)$/);
+      if (vidMatch) {
+        const id = Number(vidMatch[1]);
+        const videos = readJson(FILES.videos, []);
+        const idx = videos.findIndex((v) => Number(v.id) === id);
+        if (idx === -1) return sendJson(res, 404, { ok: false, error: 'Vidéo introuvable.' });
+        if (req.method === 'PUT' || req.method === 'PATCH') {
+          const body = parseFormPayload(await readBody(req), req.headers['content-type']);
+          ['key', 'title', 'client', 'location', 'duration', 'src', 'poster', 'systems'].forEach((k) => {
+            if (typeof body[k] === 'string') videos[idx][k] = body[k].trim();
+          });
+          writeJson(FILES.videos, videos);
+          return sendJson(res, 200, { ok: true, item: videos[idx] });
+        }
+        if (req.method === 'DELETE') {
+          videos.splice(idx, 1);
+          writeJson(FILES.videos, videos);
           return sendJson(res, 200, { ok: true });
         }
       }
